@@ -29,9 +29,14 @@
     <div class="hub-header-text">
       <div class="hub-eyebrow" style="color:var(--danger);">ASSIGNMENTS HUB</div>
       <h1>What's due, at a glance</h1>
-      <p>Every assignment, by course and unit. This page tells you what you need to do; open an assignment for the full instructions on how to do it. Student accounts and file submission are coming in a future update.</p>
+      <p>Every assignment, by course and unit. This page tells you what you need to do; open an assignment for the full instructions on how to do it. File submission is coming in a future update.</p>
     </div>
     <div class="hub-header-meta" id="hubStats"></div>
+  </div>
+
+  <div class="asn-filter" id="asnFilter" hidden>
+    <label for="asnShow">Show</label>
+    <select id="asnShow"></select>
   </div>
 
   <div id="registryMount"></div>
@@ -46,6 +51,7 @@
 <script src="../js/deadlines.js"></script>
 <script src="../js/nav-data.js"></script>
 <script src="../js/nav.js"></script>
+<script src="../js/student-account.js"></script>
 <script>
   function daysUntil(dateStr){
     const due = new Date(dateStr + 'T00:00:00');
@@ -56,11 +62,56 @@
     return new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' });
   }
 
-  const allAssignments = COURSE_CATALOG.flatMap(c => c.units.filter(u => u.assignment).map(u => ({ course:c, unit:u })));
-  document.getElementById('hubStats').innerHTML = `
-    <div class="hub-stat"><b>${allAssignments.length}</b><span>Assignments</span></div>
-    <div class="hub-stat"><b>${allAssignments.filter(x=>x.unit.assignment.requiredStatus==='required').length}</b><span>Required</span></div>
+  /* Which assignments to show. A signed-in student who chose courses sees "My courses" first (their courses and groups);
+     everyone can switch to all courses or to one course or group. An assignment with a groups list (for example
+     groups: ['TBM'] in js/course-catalog.js) is only for those groups. */
+  const A = window.HubAccount;
+  const mine = (A && A.cached() && A.cached().courses) || [];
+  const MODE_KEY = 'hub_asn_filter';
+  let mode = mine.length ? 'mine' : 'all';
+  if (!mine.length) { try { const v = localStorage.getItem(MODE_KEY); if (v && v !== 'mine') mode = v; } catch(e){} }
+  function allowed(course, a, entry){
+    const [id, g] = entry.split(':');
+    return course.courseId === id && (!a.groups || !g || a.groups.includes(g));
+  }
+  function shows(course, unit){
+    if (mode === 'all') return true;
+    const a = unit.assignment;
+    return mode === 'mine' ? mine.some(e => allowed(course, a, e)) : allowed(course, a, mode);
+  }
+  function courseLabel(entry){
+    const [id, g] = entry.split(':'), c = COURSE_CATALOG.find(x => x.courseId === id);
+    return (c ? c.course.replace('English for ', '') : id) + (g ? ' ' + g : '');
+  }
+  function buildFilter(){
+    const sel = document.getElementById('asnShow'), opts = [];
+    if (mine.length) opts.push(['mine', 'My courses (' + mine.map(e => courseLabel(e).replace(' ', ' ')).join(', ') + ')']);
+    opts.push(['all', 'All courses']);
+    COURSE_CATALOG.forEach(c => {
+      const groups = (A && A.groupsOf(c.courseId)) || [];
+      if (groups.length) groups.forEach(g => opts.push([c.courseId + ':' + g, courseLabel(c.courseId + ':' + g)]));
+      else opts.push([c.courseId, courseLabel(c.courseId)]);
+    });
+    sel.innerHTML = opts.map(([v, t]) => '<option value="' + v + '">' + t.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</option>').join('');
+    sel.value = mode;
+    if (!sel.dataset.wired) sel.addEventListener('change', () => {
+      mode = sel.value;
+      if (mode !== 'mine') { try { localStorage.setItem(MODE_KEY, mode); } catch(e){} }
+      renderHub();
+    });
+    sel.dataset.wired = '1';
+    document.getElementById('asnFilter').hidden = false;
+  }
+  buildFilter();
+  if (A) { window.addEventListener('hub-classes', buildFilter); A.loadClasses(false).catch(() => {}); }
+
+  function updateStats(){
+    const all = COURSE_CATALOG.flatMap(c => c.units.filter(u => u.assignment && shows(c, u)));
+    document.getElementById('hubStats').innerHTML = `
+    <div class="hub-stat"><b>${all.length}</b><span>Assignments</span></div>
+    <div class="hub-stat"><b>${all.filter(u => u.assignment.requiredStatus==='required').length}</b><span>Required</span></div>
   `;
+  }
 
   function renderAssignmentRow(course, unit){
     const a = unit.assignment;
@@ -84,8 +135,10 @@
 
   const mount = document.getElementById('registryMount');
   function renderHub(){
+    updateStats();
     mount.innerHTML = COURSE_CATALOG.map(course => {
-      const withAssignments = course.units.filter(u => u.assignment);
+      const withAssignments = course.units.filter(u => u.assignment && shows(course, u));
+      if (mode !== 'all' && !withAssignments.length && !(mode === 'mine' ? mine.some(e => e.split(':')[0] === course.courseId) : mode.split(':')[0] === course.courseId)) return '';
       return `
     <div class="course-block">
       <div class="course-block-head">

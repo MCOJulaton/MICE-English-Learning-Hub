@@ -1016,6 +1016,14 @@ const TeacherBackend = (function(){
     // Unit activity (Local Demo Mode has none: students' pages save to the live Firestore only).
     async listUnitActivity(unitKey){ return []; },
     async deleteUnitActivityFor(unitKey, studentId){ },
+    // Student accounts (Google sign-in) live in the real Firestore only.
+    async listStudentAccounts(){ return []; },
+    async deleteStudentAccount(uid, studentId){ },
+    // Classes and codes (local demo keeps them in this browser only; students never see them).
+    async getClasses(){ try{ return JSON.parse(localStorage.getItem('teacherClasses_v1') || '[]'); }catch(e){ return []; } },
+    async setClasses(list, publicList){ localStorage.setItem('teacherClasses_v1', JSON.stringify(list)); return list; },
+    // Gradebook import: publishes attendance and points into the students' own records (live Firestore only).
+    async publishGradebook(items){ return 0; },
     // Release results to students (Local Demo Mode keeps this in the browser only; students do not see it).
     async getMakeupModel(doc){
       try{ return JSON.parse(localStorage.getItem('teacherMakeupModel_v1' + (doc && doc !== 'makeupModel' ? '_' + doc : '')) || '{}'); } catch(e){ return {}; }
@@ -1269,6 +1277,50 @@ const TeacherBackend = (function(){
       const snap = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'unitActivity'), fsMod.where('unitKey', '==', unitKey), fsMod.where('studentId', '==', String(studentId))));
       await Promise.all(snap.docs.map(d => fsMod.deleteDoc(d.ref)));
     },
+    // Student accounts: students/{uid} (profile, study days, units; written by the student's own browser after Google
+    // sign-in) and studentIds/{id in lower case} (one Student ID, one account). Reset deletes both so the student can sign up again.
+    async listStudentAccounts(){
+      const { db, fsMod } = await ensureFirebase();
+      const snap = await fsMod.getDocs(fsMod.collection(db, 'students'));
+      return snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    },
+    async deleteStudentAccount(uid, studentId){
+      const { db, fsMod } = await ensureFirebase();
+      await fsMod.deleteDoc(fsMod.doc(db, 'students', String(uid)));
+      if(studentId) await fsMod.deleteDoc(fsMod.doc(db, 'studentIds', String(studentId).toLowerCase()));
+    },
+    // Classes and codes. teacherSettings/classCodes (teacher only) holds the plain codes: [{ course, group, code }].
+    // siteSettings/classes (public) holds only [{ course, group, label, hash }] with hash = SHA-256('mice-class|' + CODE),
+    // so students can check a code they type but nobody can read the codes off the site.
+    async getClasses(){
+      const { db, fsMod } = await ensureFirebase();
+      const snap = await fsMod.getDoc(fsMod.doc(db, 'teacherSettings', 'classCodes'));
+      return snap.exists() ? (snap.data().classes || []) : [];
+    },
+    // Gradebook import. items: [{ uid, attendance: [..] | null, results: [..] | null }]. A null removes that part from the student's
+    // record, so students stop seeing it. Written with the teacher's own sign-in; students can only read their own record.
+    async publishGradebook(items){
+      const { db, fsMod } = await ensureFirebase();
+      const now = Date.now();
+      for(let i = 0; i < items.length; i += 400){
+        const batch = fsMod.writeBatch(db);
+        items.slice(i, i + 400).forEach(it => {
+          batch.update(fsMod.doc(db, 'students', String(it.uid)), {
+            attendance: it.attendance ? it.attendance : fsMod.deleteField(),
+            results: it.results ? it.results : fsMod.deleteField(),
+            gradebookAt: now
+          });
+        });
+        await batch.commit();
+      }
+      return items.length;
+    },
+    async setClasses(list, publicList){
+      const { db, fsMod } = await ensureFirebase();
+      await fsMod.setDoc(fsMod.doc(db, 'teacherSettings', 'classCodes'), { classes: list, updatedAt: Date.now() });
+      await fsMod.setDoc(fsMod.doc(db, 'siteSettings', 'classes'), { classes: publicList, updatedAt: Date.now() });
+      return list;
+    },
     // Released results: makeupReleased/{receipt}. The teacher writes it when pressing Release; a student can read ONLY
     // the one document whose id they know (their receipt code). The model answers for Parts 3 and 5 the teacher
     // pastes live in teacherSettings/makeupModel (teacher only) and are copied into each released document.
@@ -1493,6 +1545,11 @@ const TeacherBackend = (function(){
     setMakeup: backend.setMakeup.bind(backend),
     listUnitActivity: backend.listUnitActivity.bind(backend),
     deleteUnitActivityFor: backend.deleteUnitActivityFor.bind(backend),
+    listStudentAccounts: backend.listStudentAccounts.bind(backend),
+    deleteStudentAccount: backend.deleteStudentAccount.bind(backend),
+    getClasses: backend.getClasses.bind(backend),
+    setClasses: backend.setClasses.bind(backend),
+    publishGradebook: backend.publishGradebook.bind(backend),
     getMakeupModel: backend.getMakeupModel.bind(backend),
     setMakeupModel: backend.setMakeupModel.bind(backend),
     setMakeupReleased: backend.setMakeupReleased.bind(backend),

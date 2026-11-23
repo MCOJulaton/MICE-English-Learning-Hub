@@ -9,7 +9,7 @@
    existing topbar untouched. */
 const NAV_ITEMS = [
   { key:'home',         label:'Home',          href:'/index.html' },
-  { key:'courses',      label:'Courses',       href:'/index.html#courses' },
+  { key:'courses',      label:'Courses',       href:'/courses/index.html' },
   { key:'practice',     label:'Practice',      href:'/practice/index.html' },
   { key:'downloads',    label:'Downloadables', href:'/downloads/index.html' },
   { key:'quizzes',      label:'Quiz Hub',      href:'/quizzes/index.html' },

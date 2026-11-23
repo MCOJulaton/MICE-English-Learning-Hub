@@ -146,6 +146,12 @@ function parseHash(){
     route.view = 'makeupQuiz'; route.quiz = parts[1] === 'wellness' ? 'wellness' : 'mice';
   } else if(parts[0] === 'unit-activity'){
     route.view = 'unitActivity';
+  } else if(parts[0] === 'students'){
+    route.view = 'studentAccounts';
+  } else if(parts[0] === 'classes'){
+    route.view = 'classes';
+  } else if(parts[0] === 'gradebook'){
+    route.view = 'gradebook';
   } else if(parts[0] === 'makeup-results'){
     route.view = 'makeupResults'; route.quiz = parts[1] === 'wellness' ? 'wellness' : 'mice';
   }
@@ -217,6 +223,9 @@ function renderTopbar(){
           <div class="tm-group">Assignments</div>
           <a class="tm-item${/^#\/deadlines/.test(location.hash) ? ' on' : ''}" href="#/deadlines"><b>Deadlines</b><span>Change due dates students see</span></a>
           <div class="tm-group">Student work</div>
+          <a class="tm-item${/^#\/gradebook/.test(location.hash) ? ' on' : ''}" href="#/gradebook"><b>Gradebook Import</b><span>Send attendance and points to students</span></a>
+          <a class="tm-item${/^#\/classes/.test(location.hash) ? ' on' : ''}" href="#/classes"><b>Classes and Codes</b><span>Groups and the code students type</span></a>
+          <a class="tm-item${/^#\/students/.test(location.hash) ? ' on' : ''}" href="#/students"><b>Student Accounts</b><span>Who signed in, days studied, units finished</span></a>
           <a class="tm-item${/^#\/unit-activity/.test(location.hash) ? ' on' : ''}" href="#/unit-activity"><b>Unit Activity</b><span>Who finished what in each unit</span></a>
           <div class="tm-group">Make-up quizzes</div>
           <a class="tm-item${/^#\/makeup-quiz/.test(location.hash) ? ' on' : ''}" href="#/makeup-quiz"><b>Open, close, and codes</b><span>MICE and Wellness quizzes</span></a>
@@ -2968,6 +2977,39 @@ service cloud.firestore {
                             && request.resource.data.studentId is string && request.resource.data.studentId.size() < 40;
     }
 
+    // Student accounts (Google sign-in). A signed-in student can read and change only their OWN document.
+    // The name and Student ID are fixed after the first save; only the nickname, study days and units can change.
+    match /students/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.auth.token.email_verified == true
+                    && request.resource.data.keys().hasOnly(['uid','studentId','firstName','lastName','nickname','email','createdAt','lastSeen','studyDays','units','courses'])
+                    && request.resource.data.courses is list && request.resource.data.courses.size() >= 1 && request.resource.data.courses.size() <= 6
+                    && request.resource.data.uid == uid
+                    && request.resource.data.email == request.auth.token.email
+                    && request.resource.data.firstName.matches("^[A-Za-z][A-Za-z .'-]{0,39}$")
+                    && request.resource.data.lastName.matches("^[A-Za-z][A-Za-z .'-]{0,39}$")
+                    && request.resource.data.nickname.matches("^[A-Za-z][A-Za-z .'-]{0,39}$")
+                    && request.resource.data.studentId.matches("^[A-Za-z0-9-]{5,20}$")
+                    && get(/databases/$(database)/documents/studentIds/$(request.resource.data.studentId.lower())).data.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname','studyDays','units','lastSeen','courses'])
+                    && (!('courses' in request.resource.data) || (request.resource.data.courses is list && request.resource.data.courses.size() <= 6))
+                    && request.resource.data.nickname.matches("^[A-Za-z][A-Za-z .'-]{0,39}$")
+                    && request.resource.data.studyDays.size() < 400
+                    && request.resource.data.units.keys().size() < 120;
+    }
+
+    // One Student ID, one account: the first account to claim an ID keeps it. Only that account can read its own claim. You can delete a claim to free an ID.
+    match /studentIds/{id} {
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['uid','studentId','at'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.studentId.matches("^[A-Za-z0-9-]{5,20}$")
+                    && request.resource.data.studentId.lower() == id;
+      allow get: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
     // Everything else: only you.
     match /{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == "${typeof TEACHER_UID === 'string' ? TEACHER_UID : 'YOUR_TEACHER_UID'}";
@@ -3015,7 +3057,7 @@ function allCatalogAssignments(){
   const rows = [];
   (typeof COURSE_CATALOG === 'undefined' ? [] : COURSE_CATALOG).forEach(c => c.units.forEach(u => {
     if(u.assignment) rows.push({ id: u.assignment.id, course: c.course, unit: u.short, title: u.assignment.title,
-      defaultDate: u.assignment.dueDate || '', defaultNote: u.assignment.dueTimeNote || '' });
+      groups: u.assignment.groups || null, defaultDate: u.assignment.dueDate || '', defaultNote: u.assignment.dueTimeNote || '' });
   }));
   return rows;
 }
@@ -3085,7 +3127,7 @@ async function renderDeadlines(){
             const v = valueFor(r), live = !!saved[r.id], w = whenInfo(v.dueDate), ch = chipFor(live, v.dueDate);
             return `
             <div class="deadline-row" data-id="${escHtml(r.id)}">
-              <div class="dl-main"><div class="deadline-title">${escHtml(r.title)}</div><div class="dl-unit">${escHtml(r.unit)}</div></div>
+              <div class="dl-main"><div class="deadline-title">${escHtml(r.title)}</div><div class="dl-unit">${escHtml(r.unit)}${r.groups ? ' &middot; ' + escHtml(r.groups.join(', ')) + ' only' : ''}</div></div>
               <label class="dl-field"><span>Date</span><input type="date" data-field="dueDate" value="${escHtml(v.dueDate || '')}"></label>
               <label class="dl-field"><span>Time note</span><input type="text" data-field="dueTimeNote" value="${escHtml(v.dueTimeNote || '')}" placeholder="11:59 PM"></label>
               <div class="dl-state"><span class="dl-chip ${ch.cls}" data-chip>${ch.text}</span><span class="dl-when ${w.cls}" data-when>${escHtml(w.text)}</span></div>
@@ -3638,6 +3680,308 @@ async function renderUnitActivity(){
   load();
 }
 
+/* ===================== STUDENT ACCOUNTS =====================
+   Students sign in with their university Google account on the Account page (account/index.html) and write their
+   English name, nickname and Student ID once. Each student's browser then keeps one Firestore document, students/{uid}
+   (profile, studyDays, units). This screen reads them. "On roster" compares the Student ID with your class lists.
+   Reset deletes the account document and the ID claim so the student can sign up again (use it for a typo in the ID
+   or name). The student's Google sign-in itself is not removed; they just see the sign-up form again. */
+async function renderStudentAccounts(){
+  el('app').innerHTML = `
+    ${renderTopbar()}
+    <main class="teacher-main">
+      <nav class="crumbs"><a href="#/">Dashboard</a> <span>&rsaquo;</span> <span>Student Accounts</span></nav>
+      <h1>Student Accounts</h1>
+      <p class="field-hint">Students who signed in with Google on the website. A study day counts when a signed-in student opens a unit. A unit is finished when the student reaches its last step. Students on your class lists who have not signed up are listed at the bottom.</p>
+      <div class="ua-pick"><label class="dl-field"><span>Show</span><select id="saFilter"><option value="all">All accounts</option><option value="roster">On this term's class list</option><option value="other">Not on this term's class list (for example, students from before)</option></select></label><label class="dl-field"><span>Search</span><input type="search" id="saSearch" placeholder="Name, nickname, ID, or email"></label><button type="button" class="btn-ghost btn-small" id="saReload">Refresh</button></div>
+      <p class="field-hint">Nothing is deleted when you change the filter. Old accounts stay, so students from before can keep using theirs.</p>
+      <div id="saBody"><p class="field-hint">Loading…</p></div>
+    </main>`;
+  wireTopbar();
+  const body = document.getElementById('saBody'), search = document.getElementById('saSearch');
+  const filter = document.getElementById('saFilter');
+  try{ filter.value = localStorage.getItem('teacherStudentAccountsFilter') || 'all'; }catch(e){}
+  if(!filter.value) filter.value = 'all';
+  let all = [], err = '';
+  const ms = v => v && typeof v.toMillis === 'function' ? v.toMillis() : (v ? Date.parse(v) || 0 : 0);
+  const dayStr = t => new Date(t + 7 * 3600e3).toISOString().slice(0, 10);
+  const addDay = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  function streakOf(days){
+    const set = new Set(days), t = dayStr(Date.now()); let d = set.has(t) ? t : addDay(t, -1), n = 0;
+    while(set.has(d)){ n++; d = addDay(d, -1); }
+    return n;
+  }
+  const rosterIds = new Map();
+  if(ROSTER && ROSTER.courses) ROSTER.courses.forEach(c => c.groups.forEach(g => g.students.forEach(s => { rosterIds.set(String(s.studentId).toLowerCase(), { name: s.name, course: c.courseId, group: g.groupName || g.groupId }); })));
+  const when = t => t ? new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+
+  function view(){
+    const q = search.value.trim().toLowerCase();
+    const rows = all.map(a => {
+      const days = Array.isArray(a.studyDays) ? a.studyDays : [], units = a.units || {};
+      const keys = Object.keys(units);
+      return { a, days: days.length, streak: streakOf(days), opened: keys.length, done: keys.filter(k => units[k] && units[k].done).length, seen: ms(a.lastSeen), onRoster: rosterIds.get(String(a.studentId || '').toLowerCase()) };
+    }).filter(r => filter.value === 'all' || (filter.value === 'roster' ? !!r.onRoster : !r.onRoster))
+      .filter(r => !q || [r.a.firstName, r.a.lastName, r.a.nickname, r.a.studentId, r.a.email].join(' ').toLowerCase().includes(q))
+      .sort((x, y) => (x.a.firstName || '').localeCompare(y.a.firstName || ''));
+    const week = Date.now() - 7 * 86400e3;
+    const signed = new Set(all.map(a => String(a.studentId || '').toLowerCase()));
+    const missing = [];
+    rosterIds.forEach((v, id) => { if(!signed.has(id)) missing.push({ id, name: v.name, group: v.group }); });
+    missing.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    body.innerHTML = `
+      ${err ? `<div class="signin-error">${escHtml(err)}</div>` : ''}
+      <div class="dl-summary">
+        <div class="dl-stat"><b>${all.length}</b><span>Accounts</span></div>
+        <div class="dl-stat"><b>${all.filter(a => ms(a.lastSeen) > week).length}</b><span>Active in 7 days</span></div>
+        <div class="dl-stat none"><b>${all.filter(a => !rosterIds.has(String(a.studentId || '').toLowerCase())).length}</b><span>Not on a class list</span></div>
+        <div class="dl-stat none"><b>${missing.length}</b><span>Class list, not signed up</span></div>
+      </div>
+      ${rows.length ? `<p><button type="button" class="btn-ghost btn-small" id="saCsv">Download as a spreadsheet (CSV)</button></p>
+      <div class="ua-wrap"><table class="ua-table"><thead><tr><th class="ua-sticky">Student</th><th>Nickname</th><th>Email</th><th>Courses</th><th>Days studied</th><th>Days in a row</th><th>Units opened</th><th>Units finished</th><th>Last active</th><th>Class list</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><th class="ua-sticky"><div class="ua-name">${escHtml((r.a.firstName || '') + ' ' + (r.a.lastName || ''))}</div><div class="ua-id">${escHtml(r.a.studentId || '')} <button type="button" class="ua-del" data-reset="${escHtml(r.a.id)}" title="Reset this account so the student can sign up again">reset</button></div></th>
+          <td>${escHtml(r.a.nickname || '')}</td><td>${escHtml(r.a.email || '')}</td><td>${escHtml((Array.isArray(r.a.courses) ? r.a.courses : []).map(x => String(x).replace(':', ' ')).join(', '))}</td><td class="ua-score ${r.days ? 'good' : ''}">${r.days}</td><td>${r.streak}</td><td>${r.opened}</td><td class="ua-score ${r.done ? 'good' : ''}">${r.done}</td><td>${escHtml(when(r.seen))}</td>
+          <td>${r.onRoster ? escHtml(r.onRoster.name) : '<em>not found</em>'}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="field-hint">No accounts yet. They appear here after a student signs in on the website and saves the sign-up form. Press Refresh to see new ones.</p>'}
+      ${missing.length ? `<details class="mr-det"><summary>On a class list but not signed up (${missing.length})</summary><p class="ua-ns">${missing.map(s => `<span>${escHtml(s.name)} <em>${escHtml(String(s.id))}</em></span>`).join('')}</p></details>` : ''}`;
+    body.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', async () => {
+      const a = all.find(x => x.id === b.dataset.reset); if(!a) return;
+      if(!confirm('Reset the account of ' + (a.firstName || '') + ' ' + (a.lastName || '') + ' (ID ' + a.studentId + ')? Their study days and units are deleted. They will see the sign-up form again.')) return;
+      try{ await TeacherBackend.deleteStudentAccount(a.id, a.studentId); load(); }
+      catch(e){ alert((e && e.message) ? e.message : 'Could not reset.'); }
+    }));
+    const csv = document.getElementById('saCsv');
+    if(csv) csv.addEventListener('click', () => {
+      const q2 = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const lines = [['Student ID', 'First name', 'Last name', 'Nickname', 'Email', 'Courses', 'Days studied', 'Days in a row', 'Units opened', 'Units finished', 'Last active', 'Class list name'].map(q2).join(',')]
+        .concat(rows.map(r => [r.a.studentId, r.a.firstName, r.a.lastName, r.a.nickname, r.a.email, (Array.isArray(r.a.courses) ? r.a.courses : []).map(x => String(x).replace(':', ' ')).join(' | '), r.days, r.streak, r.opened, r.done, when(r.seen), r.onRoster ? r.onRoster.name : ''].map(q2).join(',')));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'student_accounts.csv'; a.click();
+    });
+  }
+  async function load(){
+    body.innerHTML = '<p class="field-hint">Loading…</p>';
+    err = '';
+    try{ all = await TeacherBackend.listStudentAccounts(); }
+    catch(e){ all = []; err = (e && e.code === 'permission-denied') ? 'Not allowed to read. Sign in again.' : (e && e.message ? e.message : 'Could not load.'); }
+    view();
+  }
+  search.addEventListener('input', view);
+  filter.addEventListener('change', () => { try{ localStorage.setItem('teacherStudentAccountsFilter', filter.value); }catch(e){} view(); });
+  document.getElementById('saReload').addEventListener('click', load);
+  load();
+}
+
+/* ===================== CLASSES AND CODES =====================
+   One row per class (a course plus a group, for example English for MICE + TBM). Each class has a code that you give
+   students. At sign-up a student types the code, and the site saves their course and group, so Due Now, the calendar
+   and the Assignments page show only the work for their group. The group name is also what you write in an assignment's
+   groups list in js/course-catalog.js (for example groups: ['TBM']), so keep it short and write it the same way.
+   Saved in two places: teacherSettings/classCodes (teacher only, the plain codes) and siteSettings/classes (public: the
+   course, group, a label, and a SHA-256 hash of the code, so the codes are not readable on the site). */
+const CL_COURSES = [['mice', 'English for MICE'], ['communication', 'English for Communication'], ['wellness', 'English for Wellness Tourism'], ['writing', 'Principles of English Writing'], ['business-communication', 'Business Communication']];
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function newClassCode(group){
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let r = '';
+  const bytes = crypto.getRandomValues(new Uint8Array(4)); bytes.forEach(b => { r += A[b % A.length]; });
+  return (String(group || 'CLASS').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'CLASS') + '-' + r;
+}
+async function renderClasses(){
+  el('app').innerHTML = `
+    ${renderTopbar()}
+    <main class="teacher-main">
+      <nav class="crumbs"><a href="#/">Dashboard</a> <span>&rsaquo;</span> <span>Classes and Codes</span></nav>
+      <h1>Classes and Codes</h1>
+      <p class="field-hint">Make one class for each group, for example English for MICE and group TBM. Give students the class code. When a student signs in the first time, they type the code and the site saves their course and group. Then the home page, the calendar and the Assignments page show only the work for their group. Use the same group name in an assignment's <b>groups</b> list in the course file (for example groups: ['TBM']). A student with no code can still choose a course; they see every group's work for it.</p>
+      <div id="clBody"><p class="field-hint">Loading…</p></div>
+    </main>`;
+  wireTopbar();
+  const body = document.getElementById('clBody');
+  let rows = [], loadErr = '';
+  try{ rows = (await TeacherBackend.getClasses()).map(r => ({ course: r.course, group: r.group || '', code: r.code || '' })); }
+  catch(e){ loadErr = (e && e.message) ? e.message : 'Could not load the classes.'; }
+
+  function draw(msg, bad){
+    body.innerHTML = `
+      ${loadErr ? `<div class="signin-error">${escHtml(loadErr)}</div>` : ''}
+      <div class="ua-wrap"><table class="ua-table cl-table"><thead><tr><th>Course</th><th>Group name</th><th>Class code</th><th></th></tr></thead>
+      <tbody>${rows.length ? rows.map((r, i) => `<tr>
+        <td><select data-f="course" data-i="${i}">${CL_COURSES.map(([id, n]) => `<option value="${id}"${r.course === id ? ' selected' : ''}>${escHtml(n)}</option>`).join('')}</select></td>
+        <td><input type="text" data-f="group" data-i="${i}" value="${escHtml(r.group)}" maxlength="20" placeholder="Example: TBM"></td>
+        <td><input type="text" data-f="code" data-i="${i}" value="${escHtml(r.code)}" maxlength="24" style="text-transform:uppercase"> <button type="button" class="btn-ghost btn-small" data-new="${i}">New code</button></td>
+        <td><button type="button" class="ua-del" data-del="${i}">delete</button></td></tr>`).join('') : '<tr><td colspan="4"><em>No classes yet. Press Add a class.</em></td></tr>'}</tbody></table></div>
+      <p><button type="button" class="btn-ghost btn-small" id="clAdd">Add a class</button> <button type="button" class="btn-primary" id="clSave">Save classes</button></p>
+      ${msg ? `<div class="${bad ? 'signin-error' : 'mk-reach ok'}">${escHtml(msg)}</div>` : ''}
+      <p class="field-hint">Saving makes the codes work right away. Deleting a class stops its code from working; students who already used it keep their group. Only the group names and a scrambled form of each code are placed on the website, never the codes themselves.</p>`;
+    body.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener('input', () => {
+      const r = rows[+inp.dataset.i]; r[inp.dataset.f] = inp.dataset.f === 'code' ? inp.value.toUpperCase() : inp.value;
+    }));
+    body.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', () => { const r = rows[+b.dataset.new]; r.code = newClassCode(r.group); draw(); }));
+    body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+      const r = rows[+b.dataset.del];
+      if(!confirm('Delete the class ' + (r.group || '(no name)') + '? Its code will stop working.')) return;
+      rows.splice(+b.dataset.del, 1); draw();
+    }));
+    document.getElementById('clAdd').addEventListener('click', () => { rows.push({ course: 'mice', group: '', code: '' }); draw(); });
+    document.getElementById('clSave').addEventListener('click', save);
+  }
+  async function save(){
+    const seenCode = new Set(), seenKey = new Set(), clean = [];
+    for(const r of rows){
+      const group = String(r.group).trim(), code = String(r.code).trim().toUpperCase();
+      if(!/^[A-Za-z0-9-]{1,20}$/.test(group)) return draw('Each group name needs 1 to 20 letters or numbers, with no spaces. Example: TBM', true);
+      if(!/^[A-Z0-9-]{4,24}$/.test(code)) return draw('The code for ' + group + ' needs 4 to 24 letters or numbers. Press New code to make one.', true);
+      if(seenCode.has(code)) return draw('The code ' + code + ' is used twice. Each class needs its own code.', true);
+      if(seenKey.has(r.course + ':' + group.toLowerCase())) return draw('There are two classes for the same course and group (' + group + ').', true);
+      seenCode.add(code); seenKey.add(r.course + ':' + group.toLowerCase());
+      clean.push({ course: r.course, group, code });
+    }
+    try{
+      const pub = [];
+      for(const c of clean){
+        const n = (CL_COURSES.find(x => x[0] === c.course) || [])[1] || c.course;
+        pub.push({ course: c.course, group: c.group, label: n + ' (' + c.group + ')', hash: await sha256Hex('mice-class|' + c.code) });
+      }
+      await TeacherBackend.setClasses(clean, pub);
+      rows = clean; draw('Saved. Students can use these codes now.');
+    }catch(e){ draw((e && e.message) ? e.message : 'Could not save.', true); }
+  }
+  draw();
+}
+
+/* ===================== GRADEBOOK IMPORT =====================
+   The teacher keeps attendance and scores in her Excel gradebook (one sheet per class). This screen reads that file in
+   the browser (nothing is uploaded), matches each row to a student account by Student ID, and publishes the parts she
+   chooses into the student's own record: students/{uid}.attendance (counts and absent dates, per class) and .results
+   (the chosen points, per class). The student sees them on My Progress; nobody else can. Publishing again replaces the
+   earlier numbers. "Hide from students" removes them. The dashboard's own gradebook data is not touched. Chrome can
+   remember the file (File System Access API), so next time one button re-reads the same file. */
+const GB_HANDLE_DB = 'teacherGradebookHandle';
+function gbHandleStore(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(GB_HANDLE_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('h');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function gbHandleGet(){ try{ const db = await gbHandleStore(); return await new Promise(res => { const q = db.transaction('h').objectStore('h').get('file'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }catch(e){ return null; } }
+async function gbHandleSet(h){ try{ const db = await gbHandleStore(); await new Promise(res => { const t = db.transaction('h', 'readwrite'); t.objectStore('h').put(h, 'file'); t.oncomplete = res; t.onerror = res; }); }catch(e){} }
+
+async function renderGradebookImport(){
+  el('app').innerHTML = `
+    ${renderTopbar()}
+    <main class="teacher-main">
+      <nav class="crumbs"><a href="#/">Dashboard</a> <span>&rsaquo;</span> <span>Gradebook Import</span></nav>
+      <h1>Gradebook Import</h1>
+      <p class="field-hint">Choose your Excel gradebook (the file with one sheet per class). It is read in this browser only. Then choose what students can see on their My Progress page, and press Publish. Students need an account; they are matched by Student ID. Run it again any time to update the numbers. Your gradebook data in this dashboard is not changed.</p>
+      <div class="ua-pick">
+        <button type="button" class="btn-primary" id="gbPick">Choose gradebook file</button>
+        <button type="button" class="btn-ghost" id="gbSame" hidden>Use the same file as last time</button>
+        <input type="file" id="gbFile" accept=".xlsx,.xls" hidden>
+      </div>
+      <div id="gbBody"></div>
+    </main>`;
+  wireTopbar();
+  const body = document.getElementById('gbBody'), fileInput = document.getElementById('gbFile');
+  let book = null, accounts = [], fileName = '';
+  const opts = { att: true, status: false, items: {} };
+
+  const handle = await gbHandleGet();
+  if(handle) document.getElementById('gbSame').hidden = false;
+
+  async function loadBuffer(buf, name){
+    body.innerHTML = '<p class="field-hint">Reading the file…</p>';
+    try{
+      book = await GradebookImport.parse(buf);
+      accounts = await TeacherBackend.listStudentAccounts();
+      fileName = name;
+      opts.items = {};
+      book.sheets.forEach(sh => sh.items.forEach(it => { if(!(it.key in opts.items)) opts.items[it.key] = it.defaultOn; }));
+      draw();
+    }catch(e){ body.innerHTML = '<div class="signin-error">' + escHtml((e && e.message) ? e.message : 'Could not read this file.') + '</div>'; }
+  }
+  document.getElementById('gbPick').addEventListener('click', async () => {
+    if(window.showOpenFilePicker){
+      try{
+        const [h] = await window.showOpenFilePicker({ types: [{ description: 'Excel gradebook', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }] });
+        await gbHandleSet(h);
+        const f = await h.getFile(); document.getElementById('gbSame').hidden = false;
+        return loadBuffer(await f.arrayBuffer(), f.name);
+      }catch(e){ if(e && e.name === 'AbortError') return; }
+    }
+    fileInput.click();
+  });
+  fileInput.addEventListener('change', async () => { const f = fileInput.files[0]; if(f) loadBuffer(await f.arrayBuffer(), f.name); });
+  document.getElementById('gbSame').addEventListener('click', async () => {
+    try{
+      const h = await gbHandleGet(); if(!h) return;
+      if((await h.queryPermission({ mode: 'read' })) !== 'granted' && (await h.requestPermission({ mode: 'read' })) !== 'granted') return;
+      const f = await h.getFile(); loadBuffer(await f.arrayBuffer(), f.name);
+    }catch(e){ body.innerHTML = '<div class="signin-error">Could not open the saved file. Press Choose gradebook file.</div>'; }
+  });
+
+  const byId = () => { const m = new Map(); accounts.forEach(a => m.set(String(a.studentId || '').toLowerCase(), a)); return m; };
+  function chosenItems(sh){ return sh.items.filter(it => opts.items[it.key]); }
+
+  function draw(msg, bad){
+    const ids = byId(), seen = new Set();
+    let inFile = 0;
+    const sheetRows = book.sheets.map(sh => {
+      const matched = sh.rows.filter(r => ids.has(r.id.toLowerCase()));
+      sh.rows.forEach(r => seen.add(r.id.toLowerCase()));
+      inFile += sh.rows.length;
+      return `<tr><td>${escHtml(sh.name)}</td><td>${sh.rows.length}</td><td>${matched.length}</td><td>${sh.hasAttendance ? 'yes' : 'no'}</td></tr>`;
+    }).join('');
+    const unique = new Map();
+    book.sheets.forEach(sh => sh.items.forEach(it => { if(!unique.has(it.key)) unique.set(it.key, it); }));
+    const groups = new Map();
+    unique.forEach(it => { const k = it.kind === 'grade' ? 'Final grade (keep hidden until you are ready)' : it.group; if(!groups.has(k)) groups.set(k, []); groups.get(k).push(it); });
+    const notInFile = accounts.filter(a => !seen.has(String(a.studentId || '').toLowerCase())).length;
+    body.innerHTML = `
+      <p class="field-hint">File: <b>${escHtml(fileName)}</b></p>
+      <div class="ua-wrap"><table class="ua-table"><thead><tr><th>Sheet (class)</th><th>Students in file</th><th>With an account</th><th>Has attendance</th></tr></thead><tbody>${sheetRows}</tbody></table></div>
+      <p class="field-hint">${accounts.length} students have an account. ${notInFile} account${notInFile === 1 ? '' : 's'} not found in this file. Students in the file without an account will see nothing until they sign up; publish again after they do.</p>
+      <h2 class="gb-h">What students can see</h2>
+      <label class="gb-check"><input type="checkbox" id="gbAtt"${opts.att ? ' checked' : ''}> <b>Attendance</b>: classes held, present, absent, excused, and the dates they were absent</label>
+      <label class="gb-check"><input type="checkbox" id="gbStatus"${opts.status ? ' checked' : ''}> Also show the absence status written in your sheet</label>
+      ${Array.from(groups.entries()).map(([g, its], gi) => `<div class="gb-group"><div class="gb-gtitle">${escHtml(g)}</div>${its.map(it => `<label class="gb-check"><input type="checkbox" data-key="${escHtml(it.key)}"${opts.items[it.key] ? ' checked' : ''}> ${escHtml(it.name)}${it.max != null ? ' <em>/ ' + it.max + '</em>' : ''}</label>`).join('')}</div>`).join('')}
+      <p class="field-hint">Midterm and Final exam points are ticked for you. Tick quizzes and tasks when you want students to see them. Points are shown as plain numbers (for example 38 / 50), with no percentages and no letter grades.</p>
+      <p><button type="button" class="btn-primary" id="gbPublish">Publish to students</button> <button type="button" class="btn-ghost" id="gbHide">Hide everything from students</button></p>
+      ${msg ? `<div class="${bad ? 'signin-error' : 'mk-reach ok'}">${escHtml(msg)}</div>` : ''}`;
+    document.getElementById('gbAtt').addEventListener('change', e => { opts.att = e.target.checked; });
+    document.getElementById('gbStatus').addEventListener('change', e => { opts.status = e.target.checked; });
+    body.querySelectorAll('[data-key]').forEach(cb => cb.addEventListener('change', () => { opts.items[cb.dataset.key] = cb.checked; }));
+    document.getElementById('gbPublish').addEventListener('click', publish);
+    document.getElementById('gbHide').addEventListener('click', hide);
+  }
+
+  async function publish(){
+    const ids = byId(), per = new Map();
+    book.sheets.forEach(sh => {
+      const label = GradebookImport.classLabel(sh.name), its = chosenItems(sh);
+      sh.rows.forEach(r => {
+        const acc = ids.get(r.id.toLowerCase()); if(!acc) return;
+        if(!per.has(acc.id)) per.set(acc.id, { uid: acc.id, attendance: [], results: [] });
+        const e = per.get(acc.id);
+        if(opts.att && sh.hasAttendance) e.attendance.push(Object.assign({ c: label }, GradebookImport.attendanceOf(r, opts.status)));
+        GradebookImport.resultsOf(r, its).forEach(x => { x.c = label; e.results.push(x); });
+      });
+    });
+    const items = Array.from(per.values()).map(e => ({ uid: e.uid, attendance: e.attendance.length ? e.attendance : null, results: e.results.length ? e.results : null }));
+    if(!items.length) return draw('No student in this file has an account yet.', true);
+    if(!confirm('Publish to ' + items.length + ' students? They will see it on My Progress.')) return;
+    try{ const n = await TeacherBackend.publishGradebook(items); draw('Published to ' + n + ' students.'); }
+    catch(e){ draw((e && e.message) ? e.message : 'Could not publish.', true); }
+  }
+  async function hide(){
+    if(!confirm('Remove attendance and points from every student account? Students will no longer see them. Your gradebook file is not changed.')) return;
+    try{ const list = await TeacherBackend.listStudentAccounts(); await TeacherBackend.publishGradebook(list.map(a => ({ uid: a.id, attendance: null, results: null }))); draw('Hidden from all ' + list.length + ' accounts.'); }
+    catch(e){ draw((e && e.message) ? e.message : 'Could not hide.', true); }
+  }
+}
+
 /* ===================== ROUTER ===================== */
 function renderRoute(){
   if(!SESSION){ renderSignIn(); return; }
@@ -3658,6 +4002,9 @@ function renderRoute(){
   else if(route.view === 'makeupQuiz') renderMakeupQuiz(route.quiz);
   else if(route.view === 'makeupResults') renderMakeupResults(route.quiz);
   else if(route.view === 'unitActivity') renderUnitActivity();
+  else if(route.view === 'studentAccounts') renderStudentAccounts();
+  else if(route.view === 'classes') renderClasses();
+  else if(route.view === 'gradebook') renderGradebookImport();
   else renderDashboard();
 }
 

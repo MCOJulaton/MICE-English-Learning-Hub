@@ -12,7 +12,22 @@
   const FS_KEY = 'AIzaSyDpmwdnYvY9JguBE-Bi97l2J6DlEfo_lpU';
   const PENDING = 'mice_activity_pending';
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  if (isLocal || !window.fetch || !window.crypto || !crypto.subtle) return;
+  if (isLocal && window.fetch) {
+    /* On localhost nothing is copied to Firestore (test data stays out of the dashboard), but a signed-in test student
+       still gets "unit finished" in My Progress, so the whole account flow can be tried locally. */
+    const plainFetch = window.fetch.bind(window);
+    window.fetch = function (url, opts) {
+      try {
+        if (typeof url === 'string' && url.indexOf(SHEET_PREFIX) === 0 && opts && typeof opts.body === 'string') {
+          const r = JSON.parse(opts.body);
+          if (r && r.activity === 'Lesson Complete' && window.HubAccount) HubAccount.finished();
+        }
+      } catch (e) { /* never block the real send */ }
+      return plainFetch(url, opts);
+    };
+    return;
+  }
+  if (!window.fetch || !window.crypto || !crypto.subtle) return;
 
   // 'mice/unit-4' from /courses/mice/unit-4/index.html
   const m = location.pathname.match(/\/courses\/([^/]+)\/([^/]+)/);
@@ -42,6 +57,7 @@
   }
   async function mirror(rec) {
     if (!rec || !rec.studentId || !rec.activity || !unitKey) return;
+    if (rec.activity === 'Lesson Complete' && window.HubAccount) { try { HubAccount.finished(); } catch (e) { /* never block */ } }
     const d = {
       studentId: String(rec.studentId).trim().slice(0, 40), studentName: String(rec.studentName || '').slice(0, 120),
       course: String(rec.course || '').slice(0, 120), unit: String(rec.unit || '').slice(0, 200), unitKey,

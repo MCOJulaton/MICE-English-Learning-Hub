@@ -52,6 +52,12 @@
 
    downloads.materials[]   { title, type, file, icon } — one row per real file.
 
+   assignment.groups   OPTIONAL list of group names the assignment is for, for example groups: ['TBM'] or
+                  groups: ['WTM'] (the group names are the ones the teacher makes on the dashboard Classes screen, for
+                  example TBM and WTM for MICE; write them exactly the same here). Leave it out and the assignment is for every group of that course. When two groups have
+                  different assignments or different deadlines, add one assignment per group (own id, same course,
+                  its own groups list); each gets its own date on the Teacher Dashboard Deadlines screen. The home
+                  page "Due Now" and calendar use it for signed-in students.
    assignment   { id, title, type, requiredStatus, dueDate, dueTimeNote, submissionType,
                   description, instructions[], detailUrl } or null if the unit has no
                   assignment yet.

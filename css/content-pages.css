@@ -214,3 +214,13 @@
    currently viewing), so no unit ever feels like a separate website.
    ============================================================ */
 .unit-quicklinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+
+/* Assignments page: which courses to show */
+.asn-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:var(--sp-5) 0 0;}
+.asn-filter[hidden]{display:none;}
+.asn-filter label{font-weight:700;font-size:14.5px;color:var(--navy);}
+.asn-filter select{
+  min-height:var(--touch-min);padding:8px 38px 8px 14px;border:1.5px solid var(--line);border-radius:var(--radius-sm);
+  background:#fff;font:inherit;font-size:15px;color:var(--ink);max-width:100%;
+}
+.asn-filter select:focus-visible{outline:none;box-shadow:var(--focus-ring);}

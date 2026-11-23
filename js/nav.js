@@ -31,7 +31,7 @@ function renderSiteNav(){
   function isActive(item){
     const [itemPathRaw, itemHash] = item.href.split('#');
     const itemPath = resolvedItemPath(itemPathRaw);
-    // Hash-only links (e.g. Courses -> /index.html#courses) only ever highlight
+    // Hash-only links (e.g. a link to /page.html#section) only ever highlight
     // via an exact hash match — otherwise they'd always tie with Home on '/'.
     if(itemHash) return path === itemPath && location.hash === `#${itemHash}`;
     // Home has no hash of its own — don't let it also light up when a

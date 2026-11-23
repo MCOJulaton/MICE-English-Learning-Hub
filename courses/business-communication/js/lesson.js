@@ -630,6 +630,7 @@
       <div class="say ${e.right === e.total && e.conf >= 3 ? 'good' : 'info'}">${exitMessage()}</div></section>${doneCard()}`;
   }
   function doneCard() {
+    try { if (window.HubAccount) HubAccount.finished(); } catch (e) { /* never block the lesson */ }
     return `<section class="card done-card"><h2>Great work!</h2>
       <p>You finished Unit ${U.number}. Now do your output in class. You are ready.</p>
       <a class="btn" href="../index.html">Back to all units</a></section>`;

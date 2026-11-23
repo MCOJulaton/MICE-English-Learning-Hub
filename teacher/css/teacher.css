@@ -484,3 +484,10 @@ body{ background:var(--cream); }
 .mr-un:first-of-type{ border-top:0; }
 .mr-un-head{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
 .mr-un .mr-sub{ display:inline; }
+
+/* Gradebook Import */
+.gb-h{margin:var(--sp-5, 24px) 0 8px;font-size:18px;}
+.gb-check{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px;cursor:pointer;}
+.gb-check input{width:18px;height:18px;flex-shrink:0;}
+.gb-group{margin-top:12px;padding:10px 12px;border:1px solid var(--line, #D8D2C2);border-radius:10px;background:#fff;}
+.gb-gtitle{font-weight:700;margin-bottom:4px;color:var(--navy, #122A46);}

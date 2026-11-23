@@ -1,8 +1,8 @@
-/* Principles of English Writing: shared lesson engine for all 15 units.
+/* Principles of English Writing: shared lesson engine for all 7 units (the course syllabus units).
    A unit page loads js/data.js (which defines UNIT) and then this file.
    The engine draws the steps, checks the answers on the page, and keeps progress
    (which steps are done) on this device only, in localStorage. Nothing is sent anywhere.
-   Students do their own writing in the workbook. The page only prepares them for it.
+   Students do their own writing in class and in their coursebook. The page only prepares them for it.
 
    Step types (set `type` in data.js):
      learn     key ideas, tap-through models, language box, optional table
@@ -10,7 +10,8 @@
      pick      tap all the sentences or words that match, then Check
      order     tap the lines in the right order
      plan      build a planner from choices
-     yourturn  the workbook task: topics, frames, levels, checklist, self-study
+     yourturn  the writing task: topics, frames, levels, checklist, self-study
+     game      a scored round game: points, streak bonus, a title at the end (rounds: q, lead, options, answer, why, hint)
    Every step can have: id, title, sub, bloom (shown as a small "Thinking" chip), does (one line for the cover).
    The first step (cover) and the exit check are added automatically.
    Student-facing text: American English, A1 wording, no dashes. */
@@ -18,11 +19,19 @@
   'use strict';
 
   const U = UNIT; // defined by the unit's js/data.js
-  const STORE_KEY = 'pow-unit' + U.number + '-v2';
-  const P1 = 12 + 3 * (U.number - 1); // first workbook page of the unit (see the contents page)
-  /* Fixed workbook pages (64-page student workbook, 2026 edition). If pages move, change them here. */
-  const PAGES = { p1: P1, p2: P1 + 1, p3: P1 + 2, range: P1 + ' to ' + (P1 + 2),
-    ai: 5, rules: 9, errlog: 10, rubric: 11, port: 57, peer: 58, timed: 59 };
+  /* Weekly lessons: a unit can have `weeks` (each with its own steps, plan, and exit check). The page opens one week: ?week=1, ?week=2.
+     Steps carry `week: N` (1-based, within the unit). Units without `weeks` work as one lesson. */
+  const WEEKS = U.weeks || null;
+  let W = 1;
+  try { W = Math.max(1, Math.min(WEEKS ? WEEKS.length : 1, parseInt(new URLSearchParams(location.search).get('week'), 10) || 1)); } catch (e) { W = 1; }
+  const WK = WEEKS ? WEEKS[W - 1] : null;
+  const wkStr = WK ? 'Week ' + WK.weekNo : '';
+  /* Lesson names: Unit 1 (first week), Unit 1.2 (second week), Unit 7.3 (third week). */
+  const lessonName = (n, w) => 'Unit ' + n + (w > 1 ? '.' + w : '');
+  const LN = U.label || lessonName(U.number, W);
+  const STORE_KEY = 'pow-unit' + U.number + (WEEKS ? '-w' + W : '') + '-v2';
+  /* Coursebook pages of the unit are set in data.js as `book` (for example '1 to 17'). */
+  const PAGES = { range: U.book || '', symbols: 'the last page of the coursebook (Correction Symbols)' };
 
   const app = document.getElementById('app');
   const dots = document.getElementById('progressWrap');
@@ -30,7 +39,7 @@
   const btnBack = document.getElementById('btnBack');
   const btnNext = document.getElementById('btnNext');
 
-  /* {p1} {p2} {p3} {range} {rules} {errlog} {peer} {timed} {port} {ai} {rubric} in any text become workbook page numbers. */
+  /* {range} and {symbols} in any text become the coursebook pages of the unit and the symbols page. */
   const sub = (s) => String(s).replace(/\{([a-z0-9]+)\}/g, (m, k) => (k in PAGES ? PAGES[k] : m));
   const esc = (s) => sub(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
@@ -50,7 +59,7 @@
   const think = (s) => (s.bloom ? `<span class="think">Thinking: ${esc(s.bloom)}</span>` : '');
   /* Same intro block every hub unit uses: eyebrow, title, one italic line. */
   const intro = (s, n, total) => `<div class="section-head">
-      <div class="section-eyebrow">STEP ${n} OF ${total}</div>
+      <div class="section-eyebrow">${s.optional ? 'OPTIONAL EXTRA · ' : ''}STEP ${n} OF ${total}</div>
       <h1 class="section-title">${esc(s.title)}</h1>
       ${s.sub ? `<p class="section-sub">${esc(s.sub)}</p>` : ''}
       ${think(s)}
@@ -60,7 +69,7 @@
   const photoHtml = (s) => {
     const list = s.photos || (s.photo ? [s.photo] : []);
     if (!list.length) return '';
-    return `<div class="photos${list.length > 1 ? ' two' : ''}">${list.map((p) => `<figure class="photo">
+    return `<div class="photos${list.length > 1 ? ' two' : ''}">${list.map((p) => `<figure class="photo${p.tall ? ' tall' : ''}">
       <img src="../../../assets/images/${p.file}" alt="${esc(p.alt)}" loading="lazy">
       ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
   };
@@ -329,7 +338,7 @@
           <table class="planner"><tbody>${s.rows.map((r, n) => r.fixed != null
             ? `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.fixed)}</td></tr>`
             : `<tr><th scope="row">${esc(r.label)}</th><td data-row="${n}" class="empty">${esc(r.wait || 'Finish the step above')}</td></tr>`).join('')}</tbody></table>
-          <p class="after" data-planner-done hidden>${esc(s.afterText || 'Your planner is ready. Now do your own planner in your workbook, page {p2}.')}</p>
+          <p class="after" data-planner-done hidden>${esc(s.afterText || 'Your planner is ready. Now make your own planner on paper or in your coursebook.')}</p>
         </section>`;
     },
     wire(root, s) {
@@ -385,7 +394,8 @@
   const yourturn = {
     render(s) {
       const card = (title, body) => body ? `<section class="card"><h2>${esc(title)}</h2>${body}</section>` : '';
-      return card('Your task', s.task ? `<p>${esc(s.task)}</p>` : '')
+      return (s.assignment ? `<section class="card assign"><h2>Course assignment</h2><p><b>${esc(s.assignment)}</b></p><p class="hint">This is the writing task from your course syllabus. Do it in class. Your teacher will tell you which topic choices you have.</p></section>` : '')
+        + card('Your task', s.task ? `<p>${esc(s.task)}</p>` : '')
         + card('Choose a topic', s.topics ? `<ul class="learn">${s.topics.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '')
         + card(s.framesTitle || 'Useful frames', s.frames ? `<ul class="frames">${s.frames.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '')
         + card('How much to write', s.levels ? `<ul class="levels">${s.levels.map((l) => `<li><b>${esc(l.level)}</b> ${esc(l.text)}</li>`).join('')}</ul>` : '')
@@ -406,33 +416,125 @@
     }
   };
 
+
+  /* ---------- step type: game ---------- */
+  /* rounds: [{ lead (optional big line), q, options:[...], answer (text or index), why, hint }]
+     Scoring: 10 points for a right answer on the first try, 5 on the second try, 0 after that.
+     3 or more right in a row (first try) adds 5 bonus points. The final title depends on the share of the best score. */
+  const GAME_TITLES = [[1, 'Perfect Round'], [0.8, 'Writing Hero'], [0.5, 'Sharp Writer'], [0, 'Rising Writer']];
+  const game = {
+    prep(s, stepIndex) {
+      if (s._rounds) return s._rounds;
+      s._rounds = shuffled(s.rounds, 4271 * (stepIndex + 3)).map((r, n) => {
+        const base = r.options.map((t, i) => ({ label: t, ok: (typeof r.answer === 'number' ? i === r.answer : t === r.answer) }));
+        const opts = r.noShuffle ? base : shuffled(base, 6007 * (stepIndex + 1) + 17 * (n + 1));
+        if (opts.findIndex((o) => o.ok) < 0) throw new Error('No right answer in game "' + s.id + '", round ' + (n + 1));
+        return { lead: r.lead, q: r.q, opts, why: r.why || '', hint: r.hint || 'Not this one. Read it again.' };
+      });
+      return s._rounds;
+    },
+    render(s, i) {
+      const rounds = game.prep(s, i);
+      return `<section class="card game" data-game>
+        ${s.intro ? `<p class="hint">${esc(s.intro)}</p>` : ''}
+        <div class="scoreboard" aria-live="polite">
+          <span class="sb"><b data-pts>0</b> points</span>
+          <span class="sb">Round <b data-round>1</b> of ${rounds.length}</span>
+          <span class="sb">Streak <b data-streak>0</b></span>
+        </div>
+        <div data-stage></div>
+      </section>`;
+    },
+    wire(root, s, i) {
+      const rounds = game.prep(s, i), max = rounds.length * 10 + Math.max(0, rounds.length - 2) * 5;
+      const stage = root.querySelector('[data-stage]');
+      const el = { pts: root.querySelector('[data-pts]'), round: root.querySelector('[data-round]'), streak: root.querySelector('[data-streak]') };
+      let n, pts, streak, best = 0, bestKey = 'game-' + s.id;
+      try { best = +(JSON.parse(localStorage.getItem(STORE_KEY + '-games') || '{}')[bestKey] || 0); } catch (e) { best = 0; }
+      function saveBest() { try { const all = JSON.parse(localStorage.getItem(STORE_KEY + '-games') || '{}'); all[bestKey] = best; localStorage.setItem(STORE_KEY + '-games', JSON.stringify(all)); } catch (e) { /* ignore */ } }
+      function start() { n = 0; pts = 0; streak = 0; paint(); show(); }
+      function paint() { el.pts.textContent = pts; el.round.textContent = Math.min(n + 1, rounds.length); el.streak.textContent = streak; }
+      function show() {
+        const r = rounds[n]; let tries = 0, locked = false;
+        stage.innerHTML = `<div class="q">
+            ${r.lead ? `<p class="game-lead">${esc(r.lead)}</p>` : ''}
+            <p class="q-text">${esc(r.q)}</p>
+            <div class="stack" role="group" aria-label="Round ${n + 1}">${r.opts.map((o, k) => `<button type="button" class="option" data-k="${k}">${esc(o.label)}</button>`).join('')}</div>
+            <div class="say" role="status" aria-live="polite"></div>
+            <div data-next></div>
+          </div>`;
+        const box = stage.querySelector('.say');
+        stage.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => {
+          if (locked) return;
+          const o = r.opts[+b.dataset.k]; tries += 1;
+          if (o.ok) {
+            locked = true; b.classList.add('right'); stage.querySelectorAll('.option').forEach((x) => { x.disabled = true; });
+            let gain = tries === 1 ? 10 : tries === 2 ? 5 : 0;
+            if (tries === 1) { streak += 1; if (streak >= 3) gain += 5; } else { streak = 0; }
+            pts += gain; paint();
+            say(box, 'good', `<b>${gain ? '+' + gain + ' points.' : 'Right.'}</b> <span>${esc(r.why)}</span>`);
+            const last = n === rounds.length - 1;
+            stage.querySelector('[data-next]').innerHTML = `<button type="button" class="btn" data-go>${last ? 'See my result' : 'Next round'}</button>`;
+            stage.querySelector('[data-go]').addEventListener('click', () => { if (last) finish(); else { n += 1; paint(); show(); } });
+          } else {
+            b.classList.add('wrong'); b.disabled = true; streak = 0; paint();
+            say(box, 'bad', esc(r.hint));
+          }
+        }));
+      }
+      function finish() {
+        if (pts > best) { best = pts; saveBest(); }
+        const share = pts / max, title = (GAME_TITLES.find((t) => share >= t[0]) || GAME_TITLES[3])[1];
+        stage.innerHTML = `<div class="game-result"><h2>${esc(title)}</h2>
+          <p>You scored <b>${pts}</b> points. The best possible score is ${max}.</p>
+          <p class="hint">Your best score on this device: ${best} points.</p>
+          <button type="button" class="btn ghost" data-again>Play again</button></div>`;
+        stage.querySelector('[data-again]').addEventListener('click', start);
+        el.round.textContent = rounds.length; markDone(s.id);
+      }
+      start();
+    }
+  };
+
   /* ---------- the cover (first step) and the exit check (last step) ---------- */
+  function planTotals(plan) {
+    const core = plan.filter((r) => r[3] !== 'optional').reduce((n, r) => n + r[0], 0);
+    const opt = plan.filter((r) => r[3] === 'optional').reduce((n, r) => n + r[0], 0);
+    const hm = (m) => Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '');
+    return `Core class: about ${hm(core)}${opt ? '. Optional: up to ' + opt + ' more minutes.' : '.'}`;
+  }
   const cover = {
     render() {
-      const does = U.steps.filter((s) => s.does).map((s) => `<li>${esc(s.does)}</li>`).join('');
+      const mine = U.steps.filter((s) => !WEEKS || (s.week || 1) === W);
+      const does = mine.filter((s) => s.does).map((s) => `<li>${esc(s.does)}</li>`).join('');
+      const planHtml = WK && WK.plan ? `<section class="panel plan-cover">
+          <div class="section-eyebrow">YOUR CLASS TODAY</div>
+          <table class="table2 plan3"><tbody>${WK.plan.map((r) => `<tr class="${r[3] || ''}"><th scope="row">${r[0]} min</th><td>${r[3] === 'optional' ? '<span class="opt-tag">Optional</span> ' : ''}${esc(r[1])}${r[2] ? ` <span class="think">${esc(r[2])}</span>` : ''}</td></tr>`).join('')}</tbody></table>
+          <p class="hint">${planTotals(WK.plan)} The writing assignment is the most important part. Optional activities are for extra time.</p>
+        </section>` : '';
       return `<section class="cover">
-          <div class="cover-badge">PRINCIPLES OF ENGLISH WRITING · UNIT ${U.number}</div>
-          <h1>${esc(U.title).replace(/^(\S+)/, '<span>$1</span>')}</h1>
-          <p>This unit’s output: ${esc(U.output)}</p>
+          <div class="cover-badge">PRINCIPLES OF ENGLISH WRITING · ${LN.toUpperCase()}</div>
+          <h1>${esc(WK ? WK.title : U.title).replace(/^(\S+)/, '<span>$1</span>')}</h1>
+          <p>${WK ? 'This week’s output: ' + esc(WK.output) : 'This unit’s output: ' + esc(U.output)}</p>
           <button type="button" class="startbtn" id="coverStart">START THE LESSON <span aria-hidden="true">→</span></button>
         </section>
         <section class="panel">
           <div class="section-eyebrow">YOUR GOAL THIS UNIT</div>
-          <p class="big">I can ${esc(U.can)}</p>
-          <p class="hint">Thinking skills: ${esc(U.bloom.split(', ').join(' \u00b7 '))}</p>
+          <p class="big">I can ${esc(WK ? WK.can : U.can)}</p>
+          <p class="hint">Thinking skills: ${esc((WK && WK.bloom ? WK.bloom : U.bloom).split(', ').join(' \u00b7 '))}</p>
         </section>
         <section class="panel">
           <div class="section-eyebrow">WHAT YOU WILL DO</div>
-          <ol class="plain-list">${does}<li>Write your output in your workbook.</li><li>Check what you learned.</li></ol>
-          <p class="note">It takes about ${U.minutes || 20} minutes. Keep your workbook open at pages {range}.</p>
-        </section>`.replace('{range}', PAGES.range);
+          <ol class="plain-list">${does}<li>Write your output in class.</li><li>Check what you learned.</li></ol>
+          <p class="note">This page takes about ${(WK && WK.minutes) || U.minutes || 20} minutes. Open your coursebook at pages ${WK && WK.book ? WK.book : '{range}'}.</p>
+        </section>${planHtml}`.replace('{range}', PAGES.range);
     },
     wire(root) { markDone('start'); const b = root.querySelector('#coverStart'); if (b) b.addEventListener('click', () => go(1)); }
   };
 
   const exitStep = {
     render(s, i, total) {
-      const X = U.exit;
+      const X = (WK && WK.exit) || U.exit;
       const body = state.exit
         ? exitResultHtml()
         : `<section class="card">
@@ -458,7 +560,7 @@
     },
     wire(root, s) {
       if (state.exit) { markDone(s.id); return; }
-      const X = U.exit, answered = {}; let conf = 0;
+      const X = (WK && WK.exit) || U.exit, answered = {}; let conf = 0;
       const send = root.querySelector('#exitSend');
       const ready = () => { send.disabled = !(Object.keys(answered).length >= X.questions.length && conf); };
       root.querySelectorAll('.q').forEach((q) => {
@@ -503,16 +605,48 @@
       <div class="say ${e.right === e.total && e.conf >= 3 ? 'good' : 'info'}">${exitMessage()}</div></section>${doneCard()}`;
   }
   function doneCard() {
+    const lastWeek = !WEEKS || W === WEEKS.length;
+    try { if (lastWeek && window.HubAccount) HubAccount.finished(); } catch (e) { /* never block the lesson */ }
     return `<section class="card done-card"><h2>Great work!</h2>
-      <p>You finished Unit ${U.number}. Now write your output in your workbook. Remember to write your tool-use declaration.</p>
-      <a class="btn" href="../index.html">Back to all units</a></section>`;
+      <p>${U.doneText ? esc(U.doneText) : `You finished ${LN}. Now do your writing task in class. Check your work with the correction symbols.`}</p>
+      ${U.nextLink ? `<a class="btn" href="${U.nextLink[0]}">${esc(U.nextLink[1])}</a> ` : ''}
+      ${FIRST_OPT > 0 ? `<p class="hint">Do you have more time? Try the optional extras: more exercises, a bonus game, and a team challenge.</p><button type="button" class="btn" data-goopt>Try the optional extras</button> ` : ''}
+      ${WEEKS && W < WEEKS.length ? `<a class="btn" href="index.html?week=${W + 1}">Go to ${lessonName(U.number, W + 1)}</a> ` : ''}<a class="btn ghost" href="../index.html">Back to all units</a></section>`;
   }
 
   /* ---------- assemble the steps ---------- */
-  const TYPES = { learn, choose, pick, order, plan, yourturn };
+  const TYPES = { learn, choose, pick, order, plan, yourturn, game };
   const STEPS = [Object.assign({ id: 'start', title: 'Start', type: 'cover' }, { impl: cover })];
-  U.steps.forEach((s) => { if (!TYPES[s.type]) throw new Error('Unknown step type: ' + s.type); STEPS.push(Object.assign({}, s, { impl: TYPES[s.type] })); });
-  if (U.exit) STEPS.push({ id: 'exit', title: 'Exit check', sub: 'Two quick questions and one rating. It takes 2 minutes. It helps you, and it stays on your device.', bloom: 'Evaluate', impl: exitStep });
+  /* Core steps, then the exit check, then the optional extras (steps with optional:true). Students can skip the extras. */
+  const lessonSteps = U.steps.filter((s) => !WEEKS || (s.week || 1) === W);
+  const addStep = (s) => { if (!TYPES[s.type]) throw new Error('Unknown step type: ' + s.type); STEPS.push(Object.assign({}, s, { impl: TYPES[s.type] })); };
+  lessonSteps.filter((s) => !s.optional).forEach(addStep);
+  if ((WK && WK.exit) || U.exit) STEPS.push({ id: 'exit', title: 'Exit check', sub: 'Two quick questions and one rating. It takes 2 minutes. It helps you, and it stays on your device.', bloom: 'Evaluate', impl: exitStep });
+  lessonSteps.filter((s) => s.optional).forEach(addStep);
+  const FIRST_OPT = STEPS.findIndex((s) => s.optional);
+
+  /* ---------- side panels (wide screens only) ----------
+     Left: the steps of this lesson (tap to jump). Right: where you are, your 3 hours, the coursebook pages,
+     and the correction symbols. Both are hidden on phones (the cover shows the plan there). */
+  const SYMBOLS = [['C', 'capitalization'], ['P', 'punctuation'], ['¶', 'new paragraph'], ['sp', 'spelling'], ['WF', 'word form'], ['pl/sg', 'plural or singular'], ['s/v', 'subject-verb agreement'], ['VT', 'verb tense'], ['ww', 'wrong word'], ['#', 'count or non-count'], ['conj.', 'conjunction'], ['wo', 'word order'], ['~', 'reverse word order'], ['/', 'separate these words'], ['‿', 'should be one word'], ['delete', 'circle with a line'], ['^', 'add something'], ['RW', 'rewrite']];
+  const shell = document.createElement('div'); shell.id = 'lessonShell';
+  const sideL = document.createElement('aside'); sideL.className = 'side side-left'; sideL.setAttribute('aria-label', 'Lesson steps');
+  const sideR = document.createElement('aside'); sideR.className = 'side side-right'; sideR.setAttribute('aria-label', 'Lesson information');
+  app.parentNode.insertBefore(shell, app); shell.appendChild(sideL); shell.appendChild(app); shell.appendChild(sideR);
+  function paintSide() {
+    sideL.innerHTML = `<section class="side-card"><h2>${esc(LN)}</h2>
+      <p class="side-title">${esc(WK ? WK.title : U.title)}</p>
+      <ol class="side-steps">${STEPS.map((st, i) => `<li><button type="button" data-side="${i}" class="${i === state.step ? 'now' : ''}${state.done[st.id] ? ' done' : ''}"><span class="n">${state.done[st.id] ? '✓' : i + 1}</span><span>${st.optional ? '<em class="opt-tag">Optional</em> ' : ''}${esc(st.title)}</span></button></li>`).join('')}</ol></section>`;
+    sideL.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.side)));
+    const plan = WK && WK.plan ? `<section class="side-card"><h2>Your class</h2>
+        <table class="side-plan"><tbody>${WK.plan.map((r) => `<tr class="${r[3] || ''}"><th scope="row">${r[0]}'</th><td>${esc(String(r[1]).replace(/^[^:]+:\s*/, ''))}<span>${esc(String(r[1]).split(':')[0])}</span></td></tr>`).join('')}</tbody></table><p class="side-small">${planTotals(WK.plan)}</p></section>` : '';
+    sideR.innerHTML = `<section class="side-card"><h2>Your goal</h2><p class="side-goal">I can ${esc(WK ? WK.can : U.can)}</p>
+        <p class="side-small">Coursebook: pages ${esc(WK && WK.book ? WK.book : U.book || '')}</p></section>
+      ${plan}
+      <section class="side-card"><details><summary>Correction symbols</summary>
+        <ul class="side-sym">${SYMBOLS.map((r) => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul><p class="side-small" style="margin-top:8px"><a href="../symbols/index.html">See examples and fixes</a></p></details></section>
+      ${WK ? `<p class="side-week">${esc(wkStr)}</p>` : ''}`;
+  }
 
   /* ---------- navigation and chrome ---------- */
   function paintChrome() {
@@ -520,9 +654,10 @@
     dots.innerHTML = STEPS.map((s, i) =>
       `<span class="dot-wrap"><button type="button" class="dot${i === state.step ? ' active' : ''}${state.done[s.id] ? ' done' : ''}" data-go="${i}" aria-label="Step ${i + 1}: ${esc(s.title)}${state.done[s.id] ? ', done' : ''}"${i === state.step ? ' aria-current="step"' : ''}></button></span>`).join('');
     dots.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
-    brandSub.textContent = `Principles of English Writing · Unit ${U.number} · Step ${state.step + 1} of ${total}`;
+    brandSub.textContent = `Principles of English Writing · ${LN} · Step ${state.step + 1} of ${total}`;
     btnBack.disabled = state.step === 0;
     btnNext.innerHTML = state.step === total - 1 ? 'All units' : 'Next →';
+    paintSide();
   }
   function go(i) {
     state.step = Math.max(0, Math.min(STEPS.length - 1, i));
@@ -536,6 +671,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
     app.focus({ preventScroll: true });
   }
+  app.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-goopt]') && FIRST_OPT > 0) go(FIRST_OPT); });
   btnBack.addEventListener('click', () => go(state.step - 1));
   btnNext.addEventListener('click', () => {
     if (state.step === STEPS.length - 1) { window.location.href = '../index.html'; return; }
@@ -543,10 +679,10 @@
   });
   const reset = document.getElementById('btnReset');
   if (reset) reset.addEventListener('click', () => {
-    if (!window.confirm('Start Unit ' + U.number + ' again? Your steps will be cleared on this device.')) return;
+    if (!window.confirm('Start ' + LN + ' again? Your steps will be cleared on this device.')) return;
     state = { step: 0, done: {}, exit: null }; save(); go(0);
   });
 
-  document.title = 'Unit ' + U.number + ' · ' + U.title + ' · Principles of English Writing';
+  document.title = LN + ' · ' + (WK ? WK.title : U.title) + ' · Principles of English Writing';
   go(Math.min(state.step, STEPS.length - 1));
 })();

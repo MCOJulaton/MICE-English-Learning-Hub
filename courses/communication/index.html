@@ -22,6 +22,8 @@
 <div class="page-crumbs"><div class="page-crumbs-inner">
   <a href="../../index.html">Home</a>
   <span class="sep">›</span>
+  <a href="../index.html">Courses</a>
+  <span class="sep">›</span>
   <span class="current">English for Communication</span>
 </div></div>
 
@@ -58,7 +60,11 @@
       <p class="pick-sub">Coming soon.</p>
       <span class="pick-status locked">${lockSvg} Coming soon</span>
     </div>`;
-  let html = '';
+  let html = `<a class="pick-card is-active" href="unit-0/index.html">
+      <div class="pick-title">Start here</div>
+      <p class="pick-sub">Course Walk-Through. See the 11 units, how a class works, how you get points, and the class rules.</p>
+      <span class="pick-status active">● Before Unit 1</span>
+    </a>`;
   for(let n = 1; n <= 4; n++){
     const u = course.units.find(x => x.unitId === 'unit-' + n);
     html += u ? renderPickCard(u) : soon(n);

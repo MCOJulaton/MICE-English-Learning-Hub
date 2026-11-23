@@ -21,3 +21,37 @@
   --w-cs:#B86E00;  --w-cs-bg:#FFF0D2;   /* concluding sentence */
   --w-bad:#B3362F; --w-bad-bg:#FDE6E3;  /* wrong answer */
 }
+
+/* weekly lesson links on the hub */
+.unit-card{cursor:default;}
+.week-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.week-link{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border:2px solid var(--line, #d9dcf0);border-radius:10px;background:#fff;color:inherit;text-decoration:none;}
+.week-link:hover{border-color:var(--orange, #F26B21);}
+.week-link b{white-space:nowrap;color:var(--navy, #2B2F77);}
+.week-link span{font-size:14px;line-height:1.3;}
+
+.week-link em{display:block;font-style:normal;font-size:12px;color:#6A6E9B;margin-top:2px;}
+
+.card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.card-week{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6A6E9B;}
+
+/* correction symbols page */
+.sym-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 22px;}
+.sym-step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+.sym-step b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy,#2B2F77);color:#fff;text-align:center;line-height:30px;font-family:var(--font-display);}
+.sym-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;}
+.sym-table{border-collapse:collapse;width:100%;min-width:620px;font-size:16px;}
+.sym-table th,.sym-table td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+.sym-table thead th{background:#EAECFB;color:var(--navy,#2B2F77);font-size:13px;letter-spacing:.06em;text-transform:uppercase;}
+.sym-table tbody th{font-family:var(--font-display);font-size:20px;color:var(--orange,#F26B21);white-space:nowrap;}
+.sym-note{margin:18px 4px;color:var(--muted);}
+
+.hub-extra{margin:22px 4px 0;font-weight:600;}
+.hub-extra a{color:var(--navy,#2B2F77);}
+
+.sym-wrap{overflow-x:auto;}
+.sym-table{width:100%;}
+
+.photo.tall{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.photo.tall img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;}
+.photo.tall figcaption{padding:8px 12px;font-size:13px;color:var(--muted);}
