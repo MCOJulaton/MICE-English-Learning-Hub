@@ -1,24 +1,25 @@
-/* ===================== UNIT 1 CONTENT DATA — HELLO! GREETINGS & INTRODUCTIONS =====================
-   English for Communication, first real class. Focus of the whole unit: turn
-   English on paper into English students can SAY and UNDERSTAND by ear.
-   Every section follows the same ladder:
-     see it (a frame on the page) -> hear it (computer voice, American English)
-     -> say it (repeat, then pairs) -> use it with no paper (speaking games).
-   The support fades on purpose: full sentences, then frames with blanks, then
-   keywords only, then nothing.
-   All content is ORIGINAL, written for this site. A1 language, American
-   English, no dashes. The computer voice is the browser's own text-to-speech
-   (en-US), so there are no audio files to host.
-   Planned for about 90 minutes in a 2-hour class slot (30 minutes spare). */
+/* ===================== UNIT 1 CONTENT DATA, HELLO! GREETINGS & SELF-INTRODUCTIONS =====================
+   English for Communication. A 2 hour, speaking-first lesson for A1 students:
+   LISTEN -> LEARN -> PRACTICE -> COMMUNICATE -> DEMONSTRATE.
+   Parts (minutes): 1 Warm-up (12), 2 Point & Say (15), 3 Listening (20), 4 Build
+   Your Introduction (20), 5 Introduction Card Challenge (15), 6 Meet Your
+   Classmates (25), 7 Self-check and Exit Ticket (10). 3 minutes spare.
+   Unit output (course plan): introduce yourself to a group of 4 or 5. Try with no paper (key words are OK).
+   The four success criteria (CRITERIA) are the SAME in the partner checklist, the
+   self-check and the teacher's rating (Met / Almost / Not yet, formative).
+   A1 American English, no dashes. Pictures: assets/images/efc-u1/ (drawn for this
+   unit; the faces come from the Unit 1 mystery game). "Meet My Friend" uses a real
+   recording (assets/audio/efc-u1/); other listening uses the browser's voice.
+   OPTIONAL items are extra practice and never needed to reach the output. */
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},
-  {key:'s1', label:'Warm-Up: Hello Mingle'},
-  {key:'s2', label:'Say Hello'},
-  {key:'s3', label:"Who's Talking?"},
-  {key:'s4', label:'Say It!'},
-  {key:'s5', label:'Fun Facts'},
-  {key:'s6', label:'Speaking Task: Introduce Yourself'},
+  {key:'s1', label:'Warm-Up: English Feud'},
+  {key:'s2', label:'Point & Say'},
+  {key:'s3', label:'Listening: Meet My Friend'},
+  {key:'s4', label:'Build Your Introduction'},
+  {key:'s5', label:'Introduction Card Challenge'},
+  {key:'s6', label:'Speaking Task: Meet Your Classmates'},
   {key:'s7', label:'Self-Check'},
   {key:'exit', label:'Exit Ticket'},
   {key:'complete', label:'Complete'}
@@ -31,14 +32,40 @@ const COURSE_META = {
   unitCode: 'unit-1'
 };
 
+const IMG = '../../../assets/images/';
+const ART = 'efc-u1/';
+
 const LESSON_OBJECTIVES = [
-  'Greet people and say how you are.',
-  'Say your name, where you are from, and what you study.',
-  'Say one fun fact about yourself.',
-  'Introduce yourself to a group with no paper.'
+  'Say hello with a greeting.',
+  'Say your name.',
+  'Say where you are from.',
+  'Say what you study.',
+  'Say one hobby or fun fact.',
+  'End with "Nice to meet you!"'
+];
+const LESSON_GOAL = 'At the end, you can introduce yourself in 5 or more sentences.';
+
+const CRITERIA = [
+  'I said my name, where I am from, what I study, and one hobby.',
+  'I started with "Hello" and ended with "Nice to meet you!"',
+  'My classmate understood me.',
+  'I joined in and tried my best. It is OK to use key words or ask for help.'
 ];
 
-/* ===== Section 1: Warm-Up, Hello Mingle (class game, no paper) ===== */
+/* ===== Part 1: Warm-Up, English Feud (team alphabet game, 10 to 12 minutes) ===== */
+const FEUD = {
+  name: 'English Feud',
+  tagline: 'The Ultimate Alphabet Challenge!',
+  teams: 5,
+  letters: ['A','B','C','F','G','H','I','M','N','P','S','T'],
+  turnSeconds: 5,
+  topics: ['Greetings', 'Introductions', 'Names and personal information', 'People and family', 'Hobbies and interests', 'University life and study'],
+  teamSteps: ['Make 5 teams. About 9 students are in a team.', 'Stand with your team in your team area.'],
+  letterSteps: ['One student from each team comes to the box.', 'Take one letter card. Do not look in the box.', 'Show your letter to your team.'],
+  thinkSteps: ['Think of words that start with your letter.', 'Work with your team. Help each other.', 'No phones. No dictionary. No translation app.'],
+  battleSteps: ['One team plays at a time.', 'Say one word. You have 5 seconds.', 'Everyone says one word first. Then you can speak again.', 'Do not say the same word two times.', 'Each correct word is 1 point.'],
+  example: {letter: 'H', words: ['Hello', 'Hi', 'Hometown', 'Hobby', 'Happy']}
+};
 const MINGLE = {
   steps: [
     'Stand up with your phone or notebook put away.',
@@ -50,7 +77,40 @@ const MINGLE = {
   helpers: ['Hello!', 'Hi!', 'I’m ___.', 'Nice to meet you.', 'Nice to meet you, too.']
 };
 
-/* ===== Section 2: Say Hello ===== */
+/* ===== Part 2: Point & Say (six picture groups) ===== */
+function pic(word, say, file){ return {word, say, img:file}; }
+const VOCAB = [
+  {key:'greetings', title:'Greetings', items:[
+    pic('Hello!', 'Hello!', ART+'hello.svg'),
+    pic('Good morning!', 'Good morning!', 'efc-u1-morning.jpg'),
+    pic('Good afternoon!', 'Good afternoon!', 'efc-u1-afternoon.jpg'),
+    pic('Good evening!', 'Good evening!', 'efc-u1-evening.jpg')
+  ]},
+  {key:'names', title:'Names', items:['Mina','Ben','Fon','Tom','Dao','Nick'].map(n=>pic(n, `My name is ${n}.`, ART+`face-${n.toLowerCase()}.webp`))},
+  {key:'hometowns', title:'Hometowns', items:[
+    ['Phuket','phuket'],['Krabi','krabi'],['Trang','trang'],['Bangkok','bangkok'],['Chiang Mai','chiang-mai'],['Songkhla','songkhla']
+  ].map(([w,f])=>pic(w, `I am from ${w}.`, ART+f+'.svg'))},
+  {key:'majors', title:'University majors', items:[
+    ['tourism','tourism'],['business','business'],['English','english'],['IT','it'],['nursing','nursing'],['design','design']
+  ].map(([w,f])=>pic(w, `I study ${w}.`, ART+f+'.svg'))},
+  {key:'hobbies', title:'Hobbies', items:[
+    ['football','football'],['music','music'],['cooking','cooking'],['reading','reading'],['swimming','swimming'],['movies','movies']
+  ].map(([w,f])=>pic(w, `In my free time, I like ${w}.`, ART+f+'.svg'))},
+  {key:'closing', title:'Polite endings', items:[
+    pic('Nice to meet you!', 'Nice to meet you!', ART+'meet.svg'),
+    pic('See you!', 'See you!', ART+'see-you.svg'),
+    pic('Goodbye!', 'Goodbye!', ART+'goodbye.svg'),
+    pic('Have a nice day!', 'Have a nice day!', ART+'nice-day.svg')
+  ]}
+];
+const POINT_AND_SAY = {
+  steps: [
+    'Work with a partner.',
+    'Student A points to a picture.',
+    'Student B says the words.',
+    'Change after 3 pictures.'
+  ]
+};
 const GREETINGS_BY_TIME = [
   {say:'Good morning.', when:'Before 12:00 p.m.', img:'efc-u1-morning.jpg', alt:'A student walking to campus in the morning sunrise with a coffee'},
   {say:'Good afternoon.', when:'12:00 p.m. to 5:00 p.m.', img:'efc-u1-afternoon.jpg', alt:'A student relaxing on campus in the bright afternoon sun'},
@@ -62,86 +122,71 @@ const TIME_QUIZ = [
   {time:'7:00 p.m.', options:['Good morning.','Good afternoon.','Good evening.'], correct:2}
 ];
 const GREETING_TIP = '"Good night" is not a greeting. We say "Good night" when we say goodbye at night.';
-
 const HOW_ARE_YOU = {
   ask: 'How are you?',
   answers: ['I’m fine, thank you.', 'I’m good.', 'Not bad.', 'I’m tired.'],
   back: 'And you?'
 };
 
-const INTRO_FRAMES = [
-  {frame:'Hello. My name is ___.', example:'Hello. My name is Nok.'},
-  {frame:'I’m from ___.', example:'I’m from Phuket.'},
-  {frame:'I study ___.', example:'I study tourism.'},
-  {frame:'Nice to meet you.', example:'Nice to meet you.'},
-  {frame:'Nice to meet you, too.', example:'Nice to meet you, too.'}
+/* ===== Part 3: Listening ===== */
+const MEET_FRIEND = {
+  intro: 'Kate and Sam are university students. They meet for the first time. Listen two times.',
+  audio: '../../../assets/audio/efc-u1/meet-my-friend.mp3',
+  lines: [
+    {who:'Kate', say:'Hello! My name is Kate. What’s your name?'},
+    {who:'Sam', say:'Hi, Kate. My name is Sam. I’m from Trang. I study English. I like music. Nice to meet you!'},
+    {who:'Kate', say:'Nice to meet you too, Sam.'}
+  ],
+  questions: [
+    {q:'What is the man’s name?', options:['Tom','Sam','Ben'], correct:1},
+    {q:'Where is Sam from?', options:['Trang','Phuket','Krabi'], correct:0},
+    {q:'What does Sam study?', options:['tourism','business','English'], correct:2},
+    {q:'What does Sam like?', options:['football','music','cooking'], correct:1},
+    {q:'What does Kate say at the end?', options:['Good night.','See you tomorrow.','Nice to meet you too.'], correct:2}
+  ],
+  moreAudio: '../../../assets/audio/efc-u1/kate-questions.mp3',
+  moreLines: [
+    {who:'Kate', say:'Where are you from, Sam?'}, {who:'Sam', say:'I’m from Trang.'},
+    {who:'Kate', say:'What do you study?'}, {who:'Sam', say:'I study English.'},
+    {who:'Kate', say:'What do you like?'}, {who:'Sam', say:'I like music.'}
+  ]
+};
+/* Who's Talking? The computer voice reads an introduction. Options differ by one detail. */
+const WHO_TALKING = [
+  {say:'Hello, my name is Ben. I’m from Phuket. I study tourism.', pitch:0.8,
+    options:[{name:'Ben', from:'Phuket', study:'tourism'},{name:'Ben', from:'Phuket', study:'business'},{name:'Ben', from:'Krabi', study:'tourism'}], correct:0, key:['Ben','Phuket','tourism']},
+  {say:'Good morning. I’m Anna. I’m from Germany. I study English.', pitch:1.1,
+    options:[{name:'Anna', from:'Germany', study:'art'},{name:'Anna', from:'Germany', study:'English'},{name:'Anna', from:'Japan', study:'English'}], correct:1, key:['Anna','Germany','English']},
+  {say:'Hi! I’m Tom. I have two dogs. I can play the guitar.', pitch:0.8,
+    options:[{name:'Tom', from:'', study:'', fact:'two cats, guitar'},{name:'Tom', from:'', study:'', fact:'two dogs, piano'},{name:'Tom', from:'', study:'', fact:'two dogs, guitar'}], correct:2, key:['two dogs','guitar']},
+  {say:'Good evening. My name is Fon. I’m from Hat Yai. I speak three languages.', pitch:1.1,
+    options:[{name:'Fon', from:'Hat Yai', study:'', fact:'2 languages'},{name:'Fon', from:'Hat Yai', study:'', fact:'3 languages'},{name:'Fon', from:'Hua Hin', study:'', fact:'3 languages'}], correct:1, key:['Hat Yai','three languages']}
 ];
 
+/* ===== Part 4: Build Your Introduction ===== */
+const FRAMES = [
+  {key:'greet', frame:'Hello! Good ___!', say:'Hello! Good morning!', choices:['morning','afternoon','evening']},
+  {key:'name', frame:'My name is ___.', say:'My name is Mai.'},
+  {key:'from', frame:'I am from ___.', say:'I am from Krabi.', pics:'hometowns'},
+  {key:'study', frame:'I study ___.', say:'I study business.', pics:'majors'},
+  {key:'like', frame:'In my free time, I like ___.', say:'In my free time, I like music.', pics:'hobbies'},
+  {key:'close', frame:'Nice to meet you!', say:'Nice to meet you!'}
+];
+const BECAUSE = {frame:'I like ___ because it is ___.', say:'I like music because it is fun.', words:['fun','relaxing','exciting','interesting']};
+const MODEL_INTRO = ['Hello! Good morning!', 'My name is Mai.', 'I am from Krabi.', 'I study business.', 'In my free time, I like music.', 'Nice to meet you!'];
+const KEYWORDS = ['Hello', 'name', 'from', 'study', 'free time', 'Nice to meet you'];
 /* Build it: tap the words in order, then say the sentence out loud. */
 const BUILD_IT = [
   {words:['My','name','is','Mai.'], answer:'My name is Mai.'},
-  {words:['I’m','from','Phuket.'], answer:'I’m from Phuket.'},
+  {words:['I','am','from','Phuket.'], answer:'I am from Phuket.'},
   {words:['I','study','English.'], answer:'I study English.'},
-  {words:['Nice','to','meet','you.'], answer:'Nice to meet you.'}
-];
-
-/* ===== Section 3: Who's Talking? (listening game) =====
-   The computer voice reads an introduction. Students pick the right card.
-   Options differ by ONE detail, so they must listen for the key word. */
-const WHO_TALKING = [
-  {
-    say:'Hello, my name is Ben. I’m from Phuket. I study tourism.',
-    pitch:0.8,
-    options:[
-      {name:'Ben', from:'Phuket', study:'tourism'},
-      {name:'Ben', from:'Phuket', study:'business'},
-      {name:'Ben', from:'Krabi', study:'tourism'}
-    ], correct:0, key:['Ben','Phuket','tourism']
-  },
-  {
-    say:'Good morning. I’m Anna. I’m from Germany. I study English.',
-    pitch:1.1,
-    options:[
-      {name:'Anna', from:'Germany', study:'art'},
-      {name:'Anna', from:'Germany', study:'English'},
-      {name:'Anna', from:'Japan', study:'English'}
-    ], correct:1, key:['Anna','Germany','English']
-  },
-  {
-    say:'Hi! I’m Tom. I have two dogs. I can play the guitar.',
-    pitch:0.8,
-    options:[
-      {name:'Tom', from:'', study:'', fact:'two cats, guitar'},
-      {name:'Tom', from:'', study:'', fact:'two dogs, piano'},
-      {name:'Tom', from:'', study:'', fact:'two dogs, guitar'}
-    ], correct:2, key:['two dogs','guitar']
-  },
-  {
-    say:'Good evening. My name is Fon. I’m from Hat Yai. I speak three languages.',
-    pitch:1.1,
-    options:[
-      {name:'Fon', from:'Hat Yai', study:'', fact:'2 languages'},
-      {name:'Fon', from:'Hat Yai', study:'', fact:'3 languages'},
-      {name:'Fon', from:'Hua Hin', study:'', fact:'3 languages'}
-    ], correct:1, key:['Hat Yai','three languages']
-  }
-];
-
-/* ===== Section 4: Say It! (the speaking ladder) ===== */
-const MODEL_INTRO = [
-  'Hello! My name is Nok.',
-  'I’m from Phuket.',
-  'I study tourism.',
-  'Nice to meet you.'
+  {words:['In','my','free','time,','I','like','music.'], answer:'In my free time, I like music.'},
+  {words:['Nice','to','meet','you!'], answer:'Nice to meet you!'}
 ];
 const SOUND_TIPS = {
-  contractions: [
-    {full:'I am', short:'I’m'},
-    {full:'It is', short:'It’s'},
-    {full:'What is', short:'What’s'}
-  ],
-  contractionNote: 'In speaking, we say the short form. "I’m" is one quick sound.',
-  stress: {text:'My NAME is Nok.', note:'Say the important word a little louder and longer.'},
+  contractions: [{full:'I am', short:'I’m'},{full:'It is', short:'It’s'},{full:'What is', short:'What’s'}],
+  contractionNote: 'In speaking, we often say the short form. "I’m" is one quick sound.',
+  stress: {text:'My NAME is Mai.', note:'Say the important word a little louder and longer.'},
   intonation: [
     {text:'How are you?', arrow:'down', note:'The voice goes down at the end.'},
     {text:'And you?', arrow:'up', note:'The voice goes up at the end.'}
@@ -151,18 +196,16 @@ const ECHO_RACE = {
   steps: [
     'Make 2 teams. Each team sits in a line.',
     'Your teacher says a sentence. Team 1 says it back together.',
-    'The teacher gives points: 1 point for correct words, 1 point for a clear, loud voice.',
+    'The teacher gives points: 1 point for correct words, 1 point for clear speaking.',
     'Next, Team 2 says the next sentence. Keep going.',
-    'Last round: one student from each team says the sentence alone.'
+    'Last round: one student from each team says the sentence. Friends can help.'
   ]
 };
-
-/* ===== Section 5: Fun Facts ===== */
 const FUN_FACT_FRAME = 'A fun fact about me: I ___.';
 const WORD_BANK = [
   {group:'I have ...', items:['a cat','a dog','two sisters','a brother','a big family']},
   {group:'I can ...', items:['swim','cook','sing','dance','draw','play the guitar','speak 2 languages']},
-  {group:'I like ...', items:['coffee','music','soccer','cats','spicy food']},
+  {group:'I like ...', items:['coffee','music','football','cats','spicy food']},
   {group:'I live ...', items:['in Phuket','near the beach','with my family']}
 ];
 const TRUE_FALSE_GAME = {
@@ -175,6 +218,71 @@ const TRUE_FALSE_GAME = {
   ],
   guessFrames: ['I think number 1 is false.', 'I think number 2 is false.', 'I think number 3 is false.']
 };
+
+/* ===== Part 5: Introduction Card Challenge (printed color cards) ===== */
+const CARD_GAME = {
+  steps: [
+    'Take one card. Look at the face.',
+    'Stand up. Say your sentence.',
+    'Find 5 classmates with the same face.',
+    'Stand in a line in the right order.',
+    'Say the introduction. Each student says one sentence.',
+    'Give your card to your teacher. Take a new card. Play again.'
+  ],
+  checker: 'No card? You are a checker. Listen to a group. Say "Correct!" or "Try again." Next game, take a card.',
+  helpers: ['Who has Mina?', 'I have Mina!', 'You are number 2.', 'I am after you.'],
+  /* On-screen practice before the real cards. */
+  practice: {face:ART+'face-mina.webp', lines:['Hello! Good morning!','My name is Mina.','I am from Krabi.','I study tourism.','In my free time, I like football.','Nice to meet you!']}
+};
+
+/* ===== Part 6: Meet Your Classmates ===== */
+const CONVERSATION = [
+  {who:'A', say:'Hello! What’s your name?', key:'name?'},
+  {who:'B', say:'Hi! My name is ___. What’s your name?', key:'name ___ ?'},
+  {who:'A', say:'I’m ___. Where are you from?', key:'___ , from?'},
+  {who:'B', say:'I’m from ___. How about you?', key:'from ___ , you?'},
+  {who:'A', say:'I’m from ___. What do you study?', key:'from ___ , study?'},
+  {who:'B', say:'I study ___.', key:'study ___'},
+  {who:'A', say:'What’s your hobby?', key:'hobby?'},
+  {who:'B', say:'I like ___.', key:'like ___'},
+  {who:'A', say:'Nice! I like ___.', key:'Nice! like ___'},
+  {who:'A + B', say:'Nice to meet you!', key:'Nice to meet ___'}
+];
+const MEET = {
+  steps: [
+    'Stand up. Find a classmate you do not know well.',
+    'Have the conversation. Then change A and B.',
+    'Write 4 short words about your classmate.',
+    'Meet 4 classmates.',
+    'First look at the words. Later, hide them and try alone.'
+  ],
+  more: [
+    'Ask: "How are you?" Answer: "I’m fine, thank you. And you?"',
+    'Say why: "I like ___ because it is ___."',
+    'Say goodbye: "See you!"'
+  ]
+};
+const PARTNER_FIELDS = [
+  {key:'name', label:'Name'},
+  {key:'from', label:'From'},
+  {key:'study', label:'Studies'},
+  {key:'hobby', label:'Hobby'}
+];
+const INTRODUCE_SELF = {
+  title:'Introduce yourself to your group',
+  steps:[
+    'Make a group of 4 or 5. Stand or sit together.',
+    'Round 1: you can look at your 4 key words.',
+    'Round 2: join a new group. Try without key words. You can look if you need help.',
+    'Listen. Remember one thing about one classmate.'
+  ]
+};
+const SELF_KEYWORDS = [
+  {key:'k1', label:'My name', ph:'Mai'},
+  {key:'k2', label:'I am from', ph:'Krabi'},
+  {key:'k3', label:'I study', ph:'business'},
+  {key:'k4', label:'I like', ph:'music'}
+];
 const FIND_SOMEONE = {
   intro: 'You get a printed paper from your teacher. Walk around. Ask questions. Write a name.',
   questions: [
@@ -186,102 +294,28 @@ const FIND_SOMEONE = {
   rule: 'One name for each box. Ask: "Do you have a pet?" Do not just point at the paper. Say the question!'
 };
 
-/* ===== Section 6: Speaking Task ===== */
-const SPEED_MEETING = {
-  title:'Speed Meeting',
-  steps:[
-    'Sit face to face with a new partner. You have 1 minute.',
-    'Greet: "Hello! How are you?"',
-    'Say your name, where you are from, and what you study.',
-    'Say your fun fact: "A fun fact about me: I ___."',
-    'Ask back: "And you? What’s your name?"',
-    'Listen. Write short notes about your partner on your notes card.',
-    'Move to a new partner. Do this 3 times.'
-  ]
-};
-const PARTNER_CARD_FIELDS = [
-  {key:'pname', label:'Partner’s name'},
-  {key:'pfrom', label:'From'},
-  {key:'pstudy', label:'Studies'},
-  {key:'pfact', label:'Fun fact'}
-];
-const SELF_KEYWORDS = [
-  {key:'k1', label:'My name', ph:'Mai'},
-  {key:'k2', label:'I am from', ph:'Krabi'},
-  {key:'k3', label:'I study', ph:'business'},
-  {key:'k4', label:'My fun fact', ph:'two cats'}
-];
-const INTRODUCE_SELF = {
-  title:'Introduce Yourself',
-  steps:[
-    'Make a group of 4 or 5. Stand up. Look at your classmates, not at your paper.',
-    'Round 1: write 4 keywords on your keyword card. Use only the keywords to introduce yourself.',
-    'Say: "Hello, everyone. My name is ___. I’m from ___. I study ___. A fun fact about me: ___. Nice to meet you."',
-    'Listen to the others. Remember one fun fact from each classmate.',
-    'Round 2: join a new group. Press "Hide my keywords". Introduce yourself with no keywords.'
-  ],
-  model:[
-    'Hello, everyone. My name is Mai.',
-    'I’m from Krabi.',
-    'I study business.',
-    'A fun fact about me: I have two cats.',
-    'Nice to meet you.'
-  ]
-};
-const PEER_CHECKLIST = [
-  'Started with a greeting: "Hello."',
-  'Said my name.',
-  'Said where I am from.',
-  'Said what I study.',
-  'Said a fun fact.',
-  'Ended with "Nice to meet you."',
-  'My classmates understood me the first time.',
-  'Round 2: no keywords, eyes up.'
-];
-
-/* ===== Section 7: Self-Check ===== */
-const CAN_DO = [
-  'I can greet someone: Good morning, Hello, Hi.',
-  'I can ask and answer: How are you?',
-  'I can say my name, where I’m from, and what I study.',
-  'I can understand a short introduction when I listen.',
-  'I can say one fun fact about me.',
-  'I can introduce myself with no paper.'
-];
+/* ===== Part 7: Self-check and Exit Ticket ===== */
 const SCALE = [
   {v:1, label:'Not yet'},
   {v:2, label:'Almost'},
   {v:3, label:'Yes!'}
 ];
-
-/* ===== Extra practice (take-home, separate site) ===== */
 const EXTRA = {
   label:'Extra practice: English Expedition, Station 1 "Meet the World"',
   note:'Hello, names, "I am / you are", and likes. About 12 minutes, on your phone.',
   href:'https://wonder-library.vercel.app/#/english'
 };
-
-/* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
-const EXIT_CFG = {
-  "outcome": "I can introduce myself with no paper.",
-  "questions": [
-    {
-      "q": "You meet a new classmate. What do you say first?",
-      "options": [
-        "See you tomorrow.",
-        "Hello. My name is Nok. Nice to meet you.",
-        "I am fine, thank you."
-      ],
-      "correct": 1
-    },
-    {
-      "q": "Which sentence is a fun fact about you?",
-      "options": [
-        "I study tourism.",
-        "I am from Phuket.",
-        "I have two cats."
-      ],
-      "correct": 2
-    }
-  ]
+/* "find" only helps the student check; the teacher reads the writing on the progress sheet. */
+const EXIT_WRITE = {
+  steps: 'Write your introduction. Write 5 sentences or more. Do not copy a friend.',
+  parts: [
+    {label:'My name', find:/\b(my name is|i am(?! from)|i[’']m(?! from))\b/i},
+    {label:'Where I am from', find:/\bfrom\b/i},
+    {label:'What I study', find:/\b(study|major)\b/i},
+    {label:'A hobby or fun fact', find:/\b(like|love|can|have|fun fact|free time)\b/i},
+    {label:'A polite ending', find:/(nice to meet you|see you|good ?bye|bye\b|have a nice day)/i}
+  ],
+  outcome: 'I can introduce myself in English.',
+  checkNote: 'Word check: the computer only looks for key words. Your teacher reads your English.',
+  minWords: 12
 };

@@ -1,22 +1,27 @@
 /* ===================== UNIT 2 CONTENT DATA, SMALL TALK =====================
-   English for Communication, second class. Same speaking-first ladder as
-   Unit 1: see it, hear it, say it, then use it with no paper, and the paper
-   support fades on purpose.
-   The core idea of the unit is one simple pattern students can use in any
-   chat:   ASK  ->  ANSWER  ->  ADD  ->  ASK BACK   (and react in between).
-   All content is ORIGINAL, written for this site. A1 language, American
-   English, no dashes. The computer voice is the browser's own text-to-speech
-   (en-US), so there are no audio files to host.
-   Planned for about 90 minutes in a 2-hour class slot. */
+   English for Communication, Unit 2. A 2 hour, speaking-first lesson for A1.
+   The central pattern:  ASK -> ANSWER -> ADD -> ASK BACK  (react in between).
+   Lesson (minutes): start 5, Stand Up Sit Down 8, Pattern 14, Listen 12,
+   Say It and the Because Bridge 12, Open Close and Rescue 8, Spin & Talk with
+   new partners 22, Meet Someone New (assessment) 27, self-check 5, exit
+   ticket 5, spare 2.
+   Output (course plan): meet someone new and chat for about 2 minutes: greet,
+   say your name, chat, say goodbye. No paper. Heard live or recorded on video.
+   The four success criteria are the SAME in the cover objectives, the peer
+   checklist, the self-check and the teacher's checklist.
+   A1 American English, no dashes. The computer voice is the browser's own
+   text-to-speech. OPTIONAL items are extra practice and never needed.
+   Classroom slides: present.js. Teacher notes and answer keys for marking are
+   private files, not part of the website. */
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},
   {key:'s1', label:'Warm-Up: Stand Up, Sit Down'},
   {key:'s2', label:'The Small Talk Pattern'},
   {key:'s3', label:'Listen to the Chat'},
-  {key:'s4', label:'Say It!'},
-  {key:'s5', label:'Games: Spin & Talk'},
+  {key:'s4', label:'Say It! and the Because Bridge'},
   {key:'s5b', label:'Open, Close and Rescue'},
+  {key:'s5', label:'Spin & Talk'},
   {key:'s6', label:'Speaking Task: Meet Someone New'},
   {key:'s7', label:'Self-Check'},
   {key:'exit', label:'Exit Ticket'},
@@ -31,12 +36,12 @@ const COURSE_META = {
 };
 
 const LESSON_OBJECTIVES = [
-  'Say hello and introduce yourself to someone new.',
+  'Start and end a chat with a new classmate.',
+  'Ask at least 2 questions.',
   'Answer with a full sentence and add one more idea.',
-  'Ask back: "What about you?" and react with "Really?" or "Me too".',
-  'Ask for help: "Sorry? Can you say that again?"',
-  'Chat for 2 minutes, then say goodbye.'
+  'Ask back: "What about you?"'
 ];
+const LESSON_GOAL = 'At the end, you chat for about 2 minutes. No paper.';
 
 /* ===== Section 1: Warm-Up, Stand Up, Sit Down ===== */
 const STAND_UP = {
@@ -58,6 +63,11 @@ const PATTERN = [
   {key:'ADD', name:'Add', ex:'I listen to music every day.', note:'Give one more idea. This keeps the chat alive.'},
   {key:'ASKBACK', name:'Ask back', ex:'What about you?', note:'Give the question back.'}
 ];
+const ADD_MENU = {
+  title:'Ideas for the Add',
+  items:['every day', 'on weekends', 'at home', 'with my friends', 'in Phuket'],
+  example:'Do you like music? Yes, I do. I listen to music every day.'
+};
 const MODEL_CHAT = [
   {who:'A', text:'What do you do on weekends?', role:'ASK'},
   {who:'B', text:'I play soccer with my friends.', role:'ANSWER'},
@@ -102,6 +112,30 @@ const PICK_QUESTION = [
   {goal:'You want to know the reason.', options:['Why do you like it?','Do you like why?','What like it?'], correct:0}
 ];
 
+/* Safe topics for a first chat. "ok": good to start. false: be careful. */
+const SAFE_TOPICS = [
+  {t:'Weather', ok:true}, {t:'Money problems', ok:false}, {t:'Food', ok:true}, {t:'Politics', ok:false}, {t:'Hobbies', ok:true},
+  {t:'Salary', ok:false}, {t:'Music', ok:true}, {t:'Boyfriend or girlfriend', ok:false}, {t:'University life', ok:true}, {t:'Personal problems', ok:false}
+];
+const SAFE_NOTE = 'Age and family can be OK. It depends on the person and the place.';
+
+/* Two chats: students decide which one is friendly. */
+const CHAT_A = [
+  {who:'A', text:'Hi. How are you?'}, {who:'B', text:'Fine.'}, {who:'A', text:'What do you do on weekends?'},
+  {who:'B', text:'Nothing.'}, {who:'A', text:'Oh. Okay.'}, {who:'B', text:'...'}
+];
+const CHAT_B = [
+  {who:'A', text:'Hi! How’s your day going?', move:'Greeting'},
+  {who:'B', text:'Pretty good, thanks. How about you?', move:'Ask back'},
+  {who:'A', text:'I’m good! What do you like doing on weekends?', move:'Question'},
+  {who:'B', text:'I like watching movies.', move:'Answer'},
+  {who:'A', text:'Really? What kind of movies?', move:'Ask more'},
+  {who:'B', text:'Comedy movies. They’re funny!', move:'Add'},
+  {who:'A', text:'Oh, nice! It was great talking to you.', move:'Goodbye'},
+  {who:'B', text:'You too!', move:'Goodbye'}
+];
+const BETTER = ['They say more than one word.', 'They ask more questions.', 'They say "Really?" and "Oh, nice!"', 'They say goodbye.'];
+
 /* ===== Section 3: Listen to the Chat =====
    Part A: pattern detective. Students hear a chat, then find the lines.
    Part B: pick the best reaction to a short sentence. */
@@ -123,6 +157,7 @@ const CHATS = [
   },
   {
     title:'Chat 2: Weather',
+    optional:true,
     lines:[
       {who:'A', text:'I don’t like rainy days.'},
       {who:'B', text:'Me neither!'},
@@ -140,7 +175,7 @@ const CHATS = [
 const REACTION_LISTEN = [
   {say:'I have three sisters.', pitch:1.15, options:['Really? Wow!','Me neither.','Oh, no.'], correct:0},
   {say:'I don’t like spicy food.', pitch:0.8, options:['Me too.','Me neither.','That’s cool!'], correct:1},
-  {say:'I went to the beach on Sunday.', pitch:1.15, options:['Me neither.','That’s nice!','Why not?'], correct:1}
+  {say:'I go to the beach on Sundays.', pitch:1.15, options:['Me neither.','That’s nice!','Why not?'], correct:1}
 ];
 
 /* ===== Section 4: Say It! ===== */
@@ -149,7 +184,7 @@ const SOUND_TIPS = {
     {full:'Do you', fast:'"D’you"', ex:'Do you like music?'},
     {full:'What do you', fast:'"Whaddaya"', ex:'What do you do on weekends?'}
   ],
-  linkingNote:'In fast speech, words join together. Listen first, then try it. It is OK to say it slowly at first.',
+  linkingNote:'In fast speech, words join together. Just listen. You do not need to say it this way.',
   intonation: [
     {text:'Do you like music?', arrow:'up', note:'Yes or no questions: the voice goes up at the end.'},
     {text:'What do you do on weekends?', arrow:'down', note:'What, where, why questions: the voice goes down at the end.'},
@@ -173,6 +208,14 @@ const ECHO_RACE = {
   ]
 };
 
+/* ===== The Because Bridge: one way to ADD. Helpful, not required. ===== */
+const BECAUSE = [
+  'I like music because it’s relaxing.', 'I like soccer because it’s exciting.',
+  'I like rainy days because I can sleep.', 'I like traveling because I can see new places.'
+];
+const BRIDGE = ['I like coffee because ___.', 'I like weekends because ___.', 'I enjoy music because ___.', 'I like traveling because ___.'];
+const BRIDGE_WORDS = ['it’s fun', 'it’s delicious', 'it’s relaxing', 'it’s interesting', 'I can sleep', 'I can see my friends'];
+
 /* ===== Section 5: Games ===== */
 const SPIN_TOPICS = [
   {topic:'Weekend', q:'What do you do on weekends?'},
@@ -181,15 +224,29 @@ const SPIN_TOPICS = [
   {topic:'Sports', q:'Do you play any sports?'},
   {topic:'Weather', q:'Do you like hot weather?'},
   {topic:'Free time', q:'What do you do in your free time?'},
-  {topic:'Phones', q:'How often do you use your phone?'},
+  {topic:'Phones', q:'Do you like your phone?'},
   {topic:'Coffee or tea', q:'Do you like coffee or tea?'}
 ];
 const SPIN_CHECKS = ['Ask', 'Answer', 'Add', 'Ask back', 'React'];
 const SPIN_RULES = [
-  'Sit with a partner. Press "Spin" to get a topic and a first question.',
-  'Your partner answers and adds one more idea. Then your partner asks back.',
-  'Chat for 1 minute. Check each box when you do it.',
-  'Press "Next topic" and switch roles. Do 2 topics at least.'
+  'Sit with a partner. Spin to get a topic and a first question.',
+  'Ask, answer, add, ask back. React!',
+  'When time is up, one row moves. Meet a new partner.',
+  'There are 4 rounds. Each round is a little longer.'
+];
+const ROUNDS = [
+  {sec:60, time:'1 minute', note:'New partner. You can use the help words.', help:true},
+  {sec:60, time:'1 minute', note:'New partner. Start with "Hi!" and your name.', help:true},
+  {sec:90, time:'1 and a half minutes', note:'New partner. Add one idea every time.', help:true},
+  {sec:120, time:'2 minutes', note:'New partner. No help. Start, chat, say goodbye.', help:false}
+];
+const HELP = [
+  {head:'Start', items:['Hi! I’m ___.', 'Nice to meet you.']},
+  {head:'Ask', items:['Do you like ___?', 'What do you do on weekends?']},
+  {head:'React', items:['Really?', 'That’s cool!', 'Me too.']},
+  {head:'Keep going', items:['What about you?', 'Why?', 'What kind?']},
+  {head:'Need help?', items:['Sorry? Can you say that again?']},
+  {head:'Finish', items:['Nice talking to you. See you!']}
 ];
 const SNAKES = {
   title:'Game: Small Talk Snakes & Ladders',
@@ -253,37 +310,51 @@ const OC_PRACTICE = {
 const CHAT_TASK = {
   title:'Meet Someone New',
   steps:[
-    'Find a classmate you do not know well. Pretend you meet for the first time.',
-    'Open: say hello and your name. Say "Nice to meet you."',
-    'Chat for 2 minutes. Use the pattern: Ask, Answer, Add, Ask back.',
-    'Use at least 2 reactions: Really? That’s cool! Me too. Me neither.',
-    'If you do not understand, use a rescue phrase. Do not stop.',
-    'Close: say "Nice talking to you. See you!"',
-    'Look at your partner, not at your paper. Smile!'
+    'Work with a classmate you do not know well.',
+    'Say hello and your name. Say "Nice to meet you."',
+    'Ask, answer, add, ask back. React.',
+    'Chat for about 2 minutes. No paper.',
+    'Say "Nice talking to you. See you!"'
   ],
-  starters:['Hi! How are you today?', 'Do you like this weather?', 'What did you do last weekend?', 'Do you have any plans for the weekend?'],
-  video: 'Record your chat as a short video on a phone (about 2 minutes). Your teacher will tell you where to send it. Do not post it online.'
+  starters:['Hi! How are you today?', 'Do you like this weather?', 'What do you do on weekends?', 'Do you play any sports?'],
+  how:'Your teacher hears you live, or you record a video.'
 };
-const PEER_CHECKLIST = [
-  'Opened: said hello and my name.',
-  'Asked 3 or more questions.',
-  'Added an idea 3 or more times.',
-  'Used 2 or more reactions.',
-  'Kept going for 2 minutes, with no silence over 5 seconds.',
-  'Used a rescue phrase when I was lost (or did not need one).',
-  'Closed: said "Nice talking to you."',
-  'Spoke clearly, with eyes up (not reading from paper).'
+/* Recording and privacy. The teacher shows their LINE QR code in class: it is not on the website. */
+const RECORD_STEPS = [
+  'Use your own phone. A classmate holds it. Show both faces.',
+  'Find a quiet place. Record a short test. Can you hear both people?',
+  'Chat for about 2 minutes. No paper.',
+  'Send your group, pair number, names and ID numbers.',
+  'Send the video to your teacher on LINE before 6:00 p.m. today. Do not send it to the OpenChat.',
+  'Wait for "Received." Then delete the video.'
 ];
-const TRACKER = ['Questions I asked', 'Answers I gave', 'Ideas I added', 'Reactions I used'];
+const PRIVACY = [
+  'Only your teacher marks your video.',
+  'Do not post it. Do not send it to a group.',
+  'Your teacher deletes it by April 30, 2027.',
+  'No video? Tell your teacher. You can speak live.'
+];
+const TRIO = [
+  'Chat for about 3 minutes.',
+  'A asks B. B asks C. C asks A.',
+  'Go around two times or more.',
+  'Everyone says hello, asks, answers, adds, asks back and says goodbye.'
+];
+const MYSTERY = ['Food and drinks', 'Music', 'Weather', 'Movies', 'Hobbies', 'Weekends', 'Sports', 'Travel', 'University life'];
+const PEER_CHECKLIST = [
+  'Started and ended the chat (hello and my name, then "Nice talking to you").',
+  'Asked at least 2 questions.',
+  'Answered with a full sentence and added an idea at least 2 times.',
+  'Asked back: "What about you?" at least 1 time.'
+];
+const TRACKER = ['Questions I asked', 'Answers with an idea', 'Times I asked back', 'Reactions I used'];
 
 /* ===== Section 7: Self-Check ===== */
 const CAN_DO = [
-  'I can say hello and introduce myself to someone new.',
+  'I can start and end a chat with a new classmate.',
+  'I can ask at least 2 questions.',
   'I can answer with a full sentence and add one more idea.',
-  'I can ask back: What about you?',
-  'I can use Really? That’s cool! Me too. Me neither.',
-  'I can ask for help: Sorry? Can you say that again?',
-  'I can meet someone new, chat for 2 minutes, and say goodbye.'
+  'I can ask back: What about you?'
 ];
 const SCALE = [
   {v:1, label:'Not yet'},
@@ -300,7 +371,7 @@ const EXTRA = {
 
 /* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can meet someone new and chat for 2 minutes.",
+  "outcome": "I can meet someone new and chat for about 2 minutes.",
   "questions": [
     {
       "q": "Your classmate asks, \"Do you like coffee?\" Which answer keeps the chat going?",

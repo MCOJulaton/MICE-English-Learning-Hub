@@ -28,7 +28,7 @@ function buildProgress(){
 /* ===================== DATA COLLECTION MODULE ===================== */
 const DATA_ENDPOINT = "https://script.google.com/macros/s/AKfycbxDECOuXf3HMxPVLT1fhfOHE5g-Gq1juG5enaCoUrShk9vEMfctgy-URKmqmvPGeoE/exec";
 
-const TRACKED_ACTIVITIES = ['s1','s2','s3','s4','s5','s5b','s6','s7','exit'];
+const TRACKED_ACTIVITIES = ['s1','s2','s3','s4','s5b','s5','s6','s7','exit'];
 
 const Progress = {
   studentId:'', firstName:'', lastName:'', studentName:'',
@@ -346,111 +346,91 @@ function pickRow(options, attr, idx){
   return `<div class="choices" ${attr}="${idx}">${options.map((o,oi)=>`<button type="button" class="choice-btn" data-v="${oi}"><span class="letter">${'ABC'[oi]}</span> ${esc(o)}</button>`).join('')}</div>`;
 }
 
-/* ===================== SECTION RENDERERS ===================== */
+/* ===================== SECTION RENDERERS =====================
+   Each part is a row of small screens ("steps"), shown one at a time, like the
+   classroom slides. Each screen uses the title of its slide and shows the same
+   slide number (present.js gives it). .u2-more = optional practice. */
+const OPT = '<span class="opt-badge">Optional</span>';
+function partHead(n, title){ return `<div class="u2-parthead"><span>${efcPartName(n)}</span><h2 class="section-title u2-sr">${title}</h2></div>`; }
+function screen(cls, title, body, hint, board){
+  return `<section class="u2-screen${cls}" data-slide="${efcSlideNo(board || title) || ''}" hidden><h3 class="u2-screen-title">${esc(title)}</h3>${hint ? `<p class="u2-screen-hint">${hint}</p>` : ''}${body}</section>`;
+}
+function step(title, body, hint, board){ return screen('', title, body, hint, board); }
+function more(title, body, board){ return screen(' u2-more', title, body, 'Optional practice.', board); }
+function sayList(lines){ return `<div class="u2-saylist">${lines.map(l=>`<button type="button" class="u2-sayline" data-say="${esc(l)}">${esc(l)}</button>`).join('')}</div>`; }
+function noteList(list){ return `<div class="u2-notes">${list.map(l=>`<div class="u2-frame"><span class="u2-frame-text">${esc(l.say)}</span>${sayBtn(l.say)}<span class="u2-frame-ex">${esc(l.note)}</span></div>`).join('')}</div>`; }
+function helpGrid(){ return `<div class="u2-help">${HELP.map(g=>`<div><b>${esc(g.head)}</b>${g.items.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div>`; }
+function timerRow(id, sec){ return `<div class="u2-timer-row"><button type="button" class="reveal-btn" data-clock="${id}" data-sec="${sec}">Start timer</button><span class="u2-timer" id="${id}">${fmtTime(sec)}</span></div>`; }
+function wireClocks(){
+  document.querySelectorAll('#app [data-clock]').forEach(b=> b.addEventListener('click', ()=>{
+    document.querySelectorAll('#app [data-clock]').forEach(x=> x.disabled = false);
+    b.disabled = true;
+    runTimer(document.getElementById(b.dataset.clock), +b.dataset.sec, ()=>{ b.disabled = false; speak('Time is up!'); });
+  }));
+}
+function checkRows(attr, items){ return items.map((c,i)=>`<div class="checklist-row" ${attr}="${i}"><div class="checklist-box">✓</div><div class="checklist-lbl">${esc(c)}</div></div>`).join(''); }
+function wireChecks(attr, key, onChange){
+  const set = new Set(getS(key, []));
+  document.querySelectorAll(`#app [${attr}]`).forEach(row=>{
+    const id = row.getAttribute(attr);
+    if(set.has(id)) row.classList.add('checked');
+    row.setAttribute('role','checkbox'); row.tabIndex = 0; row.setAttribute('aria-checked', set.has(id));
+    const flip = ()=>{ row.classList.toggle('checked'); const on = row.classList.contains('checked'); row.setAttribute('aria-checked', on); if(on) set.add(id); else set.delete(id); setS(key, [...set]); onChange(set); };
+    row.addEventListener('click', flip);
+    row.addEventListener('keydown', e=>{ if(e.key===' ' || e.key==='Enter'){ e.preventDefault(); flip(); } });
+  });
+  onChange(set);
+}
+
 function renderCover(){
-  const objectives = LESSON_OBJECTIVES.map(o=>`<li>${o}</li>`).join('');
   return `
-  <div class="cover">
-    <div class="cover-badge">ENGLISH FOR COMMUNICATION</div>
+  <div class="cover u2-cover">
     <h1>Let's chat! <span>Small talk.</span></h1>
-    <p>Unit 2: Start a chat, keep it going, and react.</p>
-    <img class="section-hero-photo" src="../../../assets/images/efc-u2-cover.jpg" alt="Two university students chatting happily on a bench on campus" loading="lazy">
+    <img class="section-hero-photo" src="../../../assets/images/efc-u2-cover.jpg" alt="Two university students chatting happily on a bench on campus">
     <div class="cover-objectives">
-      <b>By the end of this lesson, you can:</b>
-      <ul>${objectives}</ul>
+      <b>Today you can:</b>
+      <ul>${LESSON_OBJECTIVES.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
+      <p class="opt-note">${esc(LESSON_GOAL)}</p>
     </div>
-    <div class="signdock">
-      <div class="signchip"><span class="arrow">→</span> Chat pattern</div>
-      <div class="signchip"><span class="arrow">→</span> Listening and games</div>
-      <div class="signchip"><span class="arrow">→</span> 2-minute chat</div>
-    </div>
-    <button class="startbtn" onclick="goNext()">Let's begin →</button>
+    <button class="startbtn" onclick="goNext()">Start →</button>
   </div>`;
 }
 
-/* ===== Section 1: Warm-Up, Stand Up, Sit Down ===== */
+/* ===== Warm-Up: Stand Up, Sit Down ===== */
 function renderS1(){
-  const checks = ['I stood up for a sentence.', 'I said "Me too!" to a classmate.', 'I asked a classmate a question.'].map((t,i)=>`
-    <div class="checklist-row" data-su="${i}"><div class="checklist-box">✓</div><div class="checklist-lbl">${esc(t)}</div></div>`).join('');
-  return `
-  <div class="section-eyebrow">Section 1 · Warm-Up</div>
-  <h2 class="section-title">Stand Up, Sit Down</h2>
-  <p class="section-sub">A speaking game. Listen to your teacher. Put your phone away.</p>
-  <div class="panel">
-    <div class="assign-box"><h3>How to play</h3>${stepsList(STAND_UP.steps)}</div>
-    <h3 class="u2-h3">Practice these sentences. Say them out loud.</h3>
-    ${chipRow(STAND_UP.sentences)}
-    <h3 class="u2-h3" style="margin-top:16px;">You can say:</h3>
-    ${chipRow(STAND_UP.helpers)}
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">Check each one when you finish.</h3>
-    ${checks}
-  </div>`;
+  return partHead(1,'Stand Up, Sit Down') +
+    step('Stand Up, Sit Down', stepsList(STAND_UP.steps), 'Listen to your teacher.') +
+    step('Five sentences', `${sayList(STAND_UP.sentences)}<p class="u2-q">You can say:</p>${sayList(STAND_UP.helpers)}${checkRows('data-su', ['I stood up for a sentence.', 'I said "Me too!" to a classmate.', 'I asked a classmate a question.'])}`, 'Tap to listen. Check when you finish.');
 }
 function wireS1(){
   wireSay();
-  const done = new Set(getS('standup', []));
-  document.querySelectorAll('#app [data-su]').forEach(row=>{
-    if(done.has(row.dataset.su)) row.classList.add('checked');
-    row.addEventListener('click', ()=>{
-      row.classList.toggle('checked');
-      if(row.classList.contains('checked')) done.add(row.dataset.su); else done.delete(row.dataset.su);
-      setS('standup', [...done]);
-      if(done.size >= 3) markActivityComplete('s1', {completionStatus:'reached'});
-    });
-  });
+  wireChecks('data-su', 'standup', done=>{ if(done.size >= 3) markActivityComplete('s1', {completionStatus:'reached'}); });
 }
 
-/* ===== Section 2: The Small Talk Pattern ===== */
+/* ===== The Small Talk Pattern ===== */
+function patternHtml(){ return `<div class="u2-steps2">${PATTERN.map((p,i)=>`<div class="u2-step r-${p.key}"><div class="u2-step-n">${i+1}</div><div class="u2-step-main"><b>${esc(p.name)}</b><span class="u2-step-ex">${esc(p.ex)} ${sayBtn(p.ex)}</span><span class="u2-step-note">${esc(p.note)}</span></div></div>`).join('')}</div>`; }
 function renderS2(){
-  const pattern = PATTERN.map((p,i)=>`
-    <div class="u2-step r-${p.key}"><div class="u2-step-n">${i+1}</div>
-      <div class="u2-step-main"><b>${esc(p.name)}</b><span class="u2-step-ex">${esc(p.ex)} ${sayBtn(p.ex)}</span><span class="u2-step-note">${esc(p.note)}</span></div></div>`).join('');
-  const bank = QUESTION_BANK.map(g=>`
-    <div class="u2-bank-group"><div class="u2-bank-title">${esc(g.head)}</div>
-      ${g.items.map(it=>`<div class="u2-qa"><div class="u2-qa-q">${esc(it.q)} ${sayBtn(it.q)}</div><div class="u2-qa-a">${esc(it.short)}</div></div>`).join('')}</div>`).join('');
-  const reacts = REACTIONS.map(r=>`
-    <div class="u2-card"><div class="u2-card-main">${esc(r.say)}</div><div class="u2-card-sub">${esc(r.note)}</div>${sayBtn(r.say)}</div>`).join('');
-  const mt = ME_TOO_QUIZ.map((q,i)=>`
-    <div class="sit-card"><p class="u2-q">"${esc(q.line)}"</p>${pickRow(q.options,'data-mt',i)}</div>`).join('');
-  const pq = PICK_QUESTION.map((q,i)=>`
-    <div class="sit-card"><p class="u2-q">${esc(q.goal)}</p>${pickRow(q.options,'data-pq',i)}</div>`).join('');
-  return `
-  <div class="section-eyebrow">Section 2 · See It, Hear It, Say It</div>
-  <h2 class="section-title">The Small Talk Pattern</h2>
-  <p class="section-sub">Small talk is a short, friendly chat. Use these four steps. Click "Hear it" and say each sentence out loud.</p>
-  <div class="panel">
-    <h3 class="u2-h3">Ask, Answer, Add, Ask back</h3>
-    <div class="u2-steps2">${pattern}</div>
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">See the pattern in a chat</h3>
-    ${chatHtml(MODEL_CHAT, true)}
-    <button type="button" class="reveal-btn" id="hearModel" style="margin-top:12px;">Hear the whole chat</button>
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">Questions you can ask</h3>
-    <div class="u2-bank">${bank}</div>
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">Reactions</h3>
-    <div class="u2-cards">${reacts}</div>
-    <div class="rule-box" style="margin-top:14px;"><b>Tip</b><p style="margin:8px 0 0;">${esc(ME_TOO_TIP)}</p></div>
-    <h3 class="u2-h3" style="margin-top:20px;">Check: Me too or Me neither?</h3>
-    ${mt}
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">Choose the best question</h3>
-    ${pq}
-  </div>`;
+  const bank = QUESTION_BANK.map(g=>`<div class="u2-bank-group"><div class="u2-bank-title">${esc(g.head)}</div>${g.items.map(it=>`<div class="u2-qa"><div class="u2-qa-q">${esc(it.q)} ${sayBtn(it.q)}</div><div class="u2-qa-a">${esc(it.short)}</div></div>`).join('')}</div>`).join('');
+  return partHead(2,'The Small Talk Pattern') +
+    step('Ask, Answer, Add, Ask back', patternHtml()) +
+    step('Model chat', `${chatHtml(MODEL_CHAT, true)}<button type="button" class="reveal-btn" id="hearModel">Hear the chat</button>`) +
+    step('Safe topics', `<div class="u2-topics">${SAFE_TOPICS.map((x,i)=>`<button type="button" class="u2-topic" data-safe="${i}">${esc(x.t)}<small></small></button>`).join('')}</div><p class="u2-note">${esc(SAFE_NOTE)}</p>`, 'Good for a first chat? Think. Then tap.') +
+    step('Questions', `<div class="u2-bank">${bank}</div>`, 'Questions you can ask.') +
+    PICK_QUESTION.map((q,i)=> step('Which question?', `<p class="u2-bigq">${esc(q.goal)}</p>${pickRow(q.options,'data-pq',i)}`, `${i+1} of ${PICK_QUESTION.length}`)).join('') +
+    step('Add an idea', `${sayList(ADD_MENU.items)}<div class="rule-box"><b>Example</b><p style="margin:8px 0 0;">${esc(ADD_MENU.example)} ${sayBtn(ADD_MENU.example)}</p></div>`, 'Give one more idea.') +
+    step('Reactions', `<div class="u2-cards">${REACTIONS.map(r=>`<div class="u2-card"><div class="u2-card-main">${esc(r.say)}</div><div class="u2-card-sub">${esc(r.note)}</div>${sayBtn(r.say)}</div>`).join('')}</div>`) +
+    ME_TOO_QUIZ.map((q,i)=> step('Me too or Me neither?', `<p class="u2-bigq">"${esc(q.line)}"</p>${pickRow(q.options,'data-mt',i)}${i === 0 ? `<p class="u2-note">${esc(ME_TOO_TIP)}</p>` : ''}`, `${i+1} of ${ME_TOO_QUIZ.length}`)).join('');
 }
 function wireS2(){
   wireSay();
   document.getElementById('hearModel').addEventListener('click', ()=> speakChat(MODEL_CHAT));
+  document.querySelectorAll('#app [data-safe]').forEach(b=> b.addEventListener('click', ()=>{
+    const ok = SAFE_TOPICS[+b.dataset.safe].ok;
+    b.classList.add(ok ? 'yes' : 'care'); b.querySelector('small').textContent = ok ? 'Good to start' : 'Be careful';
+  }));
   const mtDone = new Set(), pqDone = new Set(); let mtScore = 0, pqScore = 0;
   function maybeFinish(){
-    if(mtDone.size >= ME_TOO_QUIZ.length && pqDone.size >= PICK_QUESTION.length){
+    if(mtDone.size >= ME_TOO_QUIZ.length){
       markActivityComplete('s2', {score:`Me too ${mtScore}/${ME_TOO_QUIZ.length} | Questions ${pqScore}/${PICK_QUESTION.length}`});
     }
   }
@@ -472,65 +452,58 @@ function wireS2(){
   wireQuiz('data-pq', PICK_QUESTION, pqDone, ()=>{ pqScore++; });
 }
 
-/* ===== Section 3: Listen to the Chat ===== */
+/* ===== Listen to the Chat ===== */
+function playBtn(attr, label){ return `<button type="button" class="startbtn u2-play u2-bigplay" ${attr}>${icon('play',{size:22})} ${esc(label || 'Listen')}</button>`; }
+function abScreen(key, title){
+  return step(title, `${playBtn(`data-hearab="${key}"`)}<div class="u2-opts" data-ab="${key}"><button type="button" class="u2-opt" data-v="Friendly">Friendly</button><button type="button" class="u2-opt" data-v="Awkward">Awkward</button></div><div class="feedback u2-msg"></div><div class="u2-after" hidden>${chatHtml(key === 'a' ? CHAT_A : CHAT_B, false)}</div>`, 'Listen. Is the chat friendly or awkward?');
+}
+function chatTasks(c, ci){
+  return c.tasks.map((t,ti)=> ({t, ti, html:`<p class="u2-bigq">${esc(t.q)}</p><div class="u2-numrow" data-task="${ci}-${ti}">${c.lines.map((l,li)=>`<button type="button" class="u2-num" data-v="${li}">${li+1}</button>`).join('')}</div>${playBtn(`data-hearchat="${ci}"`, 'Listen again')}<div class="feedback u2-msg"></div>`}));
+}
+function lineButtons(c, ci){ return `<div class="u2-lines">${c.lines.map((l,li)=>`<button type="button" class="u2-linebtn" data-hearline="${ci}-${li}" aria-label="Hear line ${li+1}">${li+1}</button>`).join('')}</div>`; }
 function renderS3(){
-  const chats = CHATS.map((c,ci)=>`
-    <div class="sit-card u2-chatcard" data-ch="${ci}">
-      <p class="u2-q">${esc(c.title)}</p>
-      <div class="u2-listen-row">
-        <button type="button" class="startbtn u2-play" data-hearchat="${ci}">${icon('play',{size:18})} Hear the chat</button>
-        <span class="u2-hint">Listen to each line. Click a number to hear one line.</span>
-      </div>
-      <div class="u2-lines">${c.lines.map((l,li)=>`<button type="button" class="u2-linebtn" data-hearline="${ci}-${li}" aria-label="Hear line ${li+1}">${li+1}</button>`).join('')}</div>
-      ${c.tasks.map((t,ti)=>`
-        <div class="u2-task"><p class="u2-q">${esc(t.q)}</p>
-          <div class="u2-numrow" data-task="${ci}-${ti}">${c.lines.map((l,li)=>`<button type="button" class="u2-num" data-v="${li}">${li+1}</button>`).join('')}</div></div>`).join('')}
-      <div class="feedback u2-msg"></div>
-      <div class="u2-transcript" id="tr${ci}" style="display:none;">${chatHtml(c.lines.map((l,i)=>l), false)}</div>
-    </div>`).join('');
-  const reacts = REACTION_LISTEN.map((r,i)=>`
-    <div class="sit-card"><div class="u2-listen-row"><button type="button" class="startbtn u2-play" data-hearreact="${i}">${icon('play',{size:18})} Listen</button><span class="u2-hint">Choose the best reaction.</span></div>
-      ${pickRow(r.options,'data-rl',i)}</div>`).join('');
-  return `
-  <div class="section-eyebrow">Section 3 · Listening</div>
-  <h2 class="section-title">Listen to the Chat</h2>
-  <p class="section-sub">Part A: find the lines in the pattern. You cannot see the words, so listen carefully! Part B: choose a good reaction.</p>
-  <div class="panel"><h3 class="u2-h3">Part A: Pattern detective</h3>${chats}</div>
-  <div class="panel"><h3 class="u2-h3">Part B: Best reaction</h3>${reacts}
-    <div class="u2-score" id="lcScore"></div></div>`;
+  const core = CHATS[0], extra = CHATS[1];
+  return partHead(3,'Listen to the Chat') +
+    abScreen('a', 'Chat A') +
+    abScreen('b', 'Chat B') +
+    step('What is better?', `<div class="u2-cols"><div>${checkRows('data-better', BETTER)}</div><div class="u2-moves">${CHAT_B.map(l=>`<p><em>${esc(l.move)}</em><b>${l.who}:</b> ${esc(l.text)}</p>`).join('')}</div></div>`, 'Why is Chat B friendly? Check.') +
+    step('Food chat', `${playBtn('data-hearchat="0"')}${lineButtons(core, 0)}`, 'Listen. Tap a number to hear one line.') +
+    chatTasks(core, 0).map(x=> step(`Food chat: question ${x.ti+1}`, x.html)).join('') +
+    REACTION_LISTEN.map((r,i)=> step(`Reaction ${i+1}`, `${playBtn(`data-hearreact="${i}"`)}${pickRow(r.options,'data-rl',i)}`, 'Choose the best reaction.')).join('') +
+    more(extra.title, `${playBtn('data-hearchat="1"')}${lineButtons(extra, 1)}${chatTasks(extra, 1).map(x=>x.html).join('')}`);
 }
 function wireS3(){
-  let total = 0, answered = 0, correct = 0;
-  const needed = CHATS.reduce((n,c)=>n + c.tasks.length, 0) + REACTION_LISTEN.length;
-  function bump(isRight){
+  wireSay();
+  let answered = 0, correct = 0;
+  const needed = CHATS[0].tasks.length + REACTION_LISTEN.length;
+  function bump(isRight, coreItem){
+    if(!coreItem) return;
     answered++; if(isRight) correct++;
-    if(answered >= needed){
-      document.getElementById('lcScore').textContent = `Your score: ${correct} / ${needed}`;
-      markActivityComplete('s3', {score:`${correct}/${needed}`});
-    }
+    if(answered >= needed) markActivityComplete('s3', {score:`${correct}/${needed}`});
   }
-  CHATS.forEach((c,ci)=>{
-    const card = document.querySelector(`[data-ch="${ci}"]`);
-    card.querySelector(`[data-hearchat="${ci}"]`).addEventListener('click', ()=> speakChat(c.lines));
-    card.querySelectorAll('[data-hearline]').forEach(b=> b.addEventListener('click', ()=>{
-      const li = +b.dataset.hearline.split('-')[1]; const l = c.lines[li]; speak(l.text, VOICE[l.who]);
-    }));
-    let doneTasks = 0;
-    c.tasks.forEach((t,ti)=>{
-      const row = card.querySelector(`[data-task="${ci}-${ti}"]`);
-      row.addEventListener('click', e=>{
-        const btn = e.target.closest('.u2-num'); if(!btn || row.dataset.done) return;
-        row.dataset.done = '1';
-        const kids = [...row.children]; const right = +btn.dataset.v === t.correct;
-        btn.classList.add(right ? 'correct' : 'wrong'); if(!right) kids[t.correct].classList.add('correct');
-        doneTasks++; bump(right);
-        if(doneTasks >= c.tasks.length){
-          document.getElementById('tr'+ci).style.display = '';
-          const msg = card.querySelector('.u2-msg'); msg.className = 'feedback show good'; msg.textContent = 'Now read the chat and listen again. Say each line out loud!';
-        }
-      });
-    });
-  });
+  document.querySelectorAll('#app [data-hearab]').forEach(b=> b.addEventListener('click', ()=> speakChat(b.dataset.hearab === 'a' ? CHAT_A : CHAT_B)));
+  document.querySelectorAll('#app [data-ab]').forEach(row=> row.addEventListener('click', e=>{
+    const btn = e.target.closest('button'); if(!btn) return;
+    const right = row.dataset.ab === 'a' ? 'Awkward' : 'Friendly', ok = btn.dataset.v === right;
+    row.querySelectorAll('button').forEach(x=> x.classList.toggle('sel', x === btn));
+    const box = row.parentElement, msg = box.querySelector('.u2-msg');
+    msg.className = 'feedback u2-msg show ' + (ok ? 'good' : 'meh'); msg.textContent = ok ? `Yes. This chat is ${right.toLowerCase()}.` : 'Listen again.';
+    if(ok) box.querySelector('.u2-after').hidden = false;
+  }));
+  wireChecks('data-better', 'better', ()=>{});
+  document.querySelectorAll('#app [data-hearchat]').forEach(b=> b.addEventListener('click', ()=> speakChat(CHATS[+b.dataset.hearchat].lines)));
+  document.querySelectorAll('#app [data-hearline]').forEach(b=> b.addEventListener('click', ()=>{
+    const [ci, li] = b.dataset.hearline.split('-').map(Number); const l = CHATS[ci].lines[li]; speak(l.text, VOICE[l.who]);
+  }));
+  document.querySelectorAll('#app [data-task]').forEach(row=> row.addEventListener('click', e=>{
+    const btn = e.target.closest('.u2-num'); if(!btn || row.dataset.done) return;
+    row.dataset.done = '1';
+    const [ci, ti] = row.dataset.task.split('-').map(Number), c = CHATS[ci], task = c.tasks[ti], right = +btn.dataset.v === task.correct;
+    btn.classList.add(right ? 'correct' : 'wrong'); if(!right) row.children[task.correct].classList.add('correct');
+    let msg = row.nextElementSibling; while(msg && !msg.classList.contains('u2-msg')) msg = msg.nextElementSibling;
+    const l = c.lines[task.correct]; msg.className = 'feedback u2-msg show ' + (right ? 'good' : 'meh'); msg.textContent = `Line ${task.correct+1}: ${l.who}: ${l.text}`;
+    bump(right, !c.optional);
+  }));
   REACTION_LISTEN.forEach((r,i)=>{
     document.querySelector(`[data-hearreact="${i}"]`).addEventListener('click', ()=> speak(r.say, {pitch:r.pitch}));
     const box = document.querySelector(`[data-rl="${i}"]`);
@@ -539,216 +512,68 @@ function wireS3(){
       box.dataset.done = '1';
       const kids = [...box.children]; const right = +btn.dataset.v === r.correct;
       btn.classList.add(right ? 'correct' : 'wrong'); if(!right) kids[r.correct].classList.add('correct');
-      bump(right);
+      bump(right, true);
     });
   });
 }
 
-/* ===== Section 4: Say It! ===== */
-const LADDER = [
-  {key:'L1', title:'Level 1', sub:'Read and repeat'},
-  {key:'L2', title:'Level 2', sub:'Fill the frame'},
-  {key:'L3', title:'Level 3', sub:'Keywords only'},
-  {key:'L4', title:'Level 4', sub:'No paper!'}
-];
+/* ===== Say It! and the Because Bridge ===== */
+const LADDER = [{key:'L1'}, {key:'L2'}, {key:'L3'}, {key:'L4'}];
 function myChat(){ return getS('myChat', {topic:'', ans:'Yes, I do.', add:''}); }
-function ladderPanel(i){
-  const my = myChat();
-  if(i === 0){
-    return `
-      <p class="section-sub" style="margin-top:0;">Listen to each line. Say it out loud. Then say the whole chat.</p>
-      ${LADDER_CHAT.map(l=>`<div class="u2-frame"><span class="u2-frame-text">${esc(l)}</span>${sayBtn(l)}</div>`).join('')}
-      <button type="button" class="reveal-btn" data-say="${esc(LADDER_CHAT.join(' '))}" style="margin-top:10px;">Hear the whole chat</button>
-      <button type="button" class="startbtn u2-did" data-did="L1">I said it out loud →</button>`;
-  }
-  if(i === 1){
-    return `
-      <p class="section-sub" style="margin-top:0;">Now use YOUR ideas. Fill the frame. Then click "Hear my chat".</p>
-      <div class="u2-form">
-        <label>Do you like <input type="text" class="u2-input" data-my="topic" value="${esc(my.topic)}" maxlength="30" placeholder="music" autocomplete="off"> ?</label>
-        <label>My answer
-          <select class="u2-input" data-my="ans"><option${my.ans==='Yes, I do.'?' selected':''}>Yes, I do.</option><option${my.ans==='No, I don’t.'?' selected':''}>No, I don’t.</option></select></label>
-        <label>I add one idea <input type="text" class="u2-input" data-my="add" value="${esc(my.add)}" maxlength="60" placeholder="I listen to music every day." autocomplete="off"></label>
-      </div>
-      <p class="u2-live" id="myChatText"></p>
-      <button type="button" class="reveal-btn" id="hearMine">Hear my chat</button>
-      <button type="button" class="startbtn u2-did" data-did="L2">I said it out loud →</button>`;
-  }
-  if(i === 2){
-    return `
-      <p class="section-sub" style="margin-top:0;">Look only at the keywords. Say a full chat with a partner.</p>
-      <div class="u2-keys"><span>ASK</span><span>ANSWER</span><span>ADD</span><span>ASK BACK</span><span>REACT</span></div>
-      <button type="button" class="startbtn u2-did" data-did="L3">I said it from the keywords →</button>`;
-  }
-  return `
-      <p class="section-sub" style="margin-top:0;">No words! Chat with a partner for 1 minute. Look at your partner, not the screen.</p>
-      <div class="u2-nopaper" id="noPaper">Words are hidden. Ready?</div>
-      <div class="u2-timer-row"><button class="reveal-btn" id="npBtn">Start 1 minute</button><span class="u2-timer" id="npTimer">1:00</span></div>
-      <button type="button" class="startbtn u2-did" data-did="L4">I chatted with no paper →</button>`;
-}
+function didBtn(key, label){ return `<button type="button" class="startbtn u2-did" data-did="${key}">${esc(label)}</button>`; }
 function renderS4(){
+  const my = myChat();
   const link = SOUND_TIPS.linking.map(l=>`<div class="u2-contr"><span>${esc(l.full)}</span><b>→</b><span class="u2-short">${esc(l.fast)}</span>${sayBtn(l.ex)}</div>`).join('');
   const into = SOUND_TIPS.intonation.map(t=>`<div class="u2-into"><span class="u2-into-text">${esc(t.text)}</span><span class="u2-arrow ${t.arrow}">${t.arrow==='up' ? '↗' : '↘'}</span><span class="u2-into-note">${esc(t.note)}</span>${sayBtn(t.text)}</div>`).join('');
-  const tabs = LADDER.map((l,i)=>`<button type="button" class="u2-lvl${i===0?' active':''}" data-lvl="${i}"><b>${l.title}</b><span>${l.sub}</span></button>`).join('');
-  return `
-  <div class="section-eyebrow">Section 4 · Say It!</div>
-  <h2 class="section-title">Say It!</h2>
-  <p class="section-sub">Each level has fewer words. At the end, you chat with no paper.</p>
-  <div class="panel">
-    <h3 class="u2-h3">Sound tips</h3>
-    <div class="u2-tip"><b>1. Words join together</b><p>${esc(SOUND_TIPS.linkingNote)}</p>${link}</div>
-    <div class="u2-tip"><b>2. Up or down?</b>${into}</div>
-    <div class="u2-tip"><b>3. Important words</b><p>${esc(SOUND_TIPS.stress.note)}</p><div class="u2-stress">${esc(SOUND_TIPS.stress.text)} ${sayBtn(SOUND_TIPS.stress.text)}</div></div>
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">The speaking ladder</h3>
-    <div class="u2-levels" id="lvlTabs">${tabs}</div>
-    <div class="u2-level-body" id="lvlBody"></div>
-    <div class="u2-progress" id="lvlProgress"></div>
-  </div>
-  <div class="panel">
-    <div class="assign-box"><h3>Class game: Echo Race</h3>${stepsList(ECHO_RACE.steps)}</div>
-  </div>`;
+  return partHead(4,'Say It!') +
+    step('Voice up and down', into, 'Listen. Then say it.') +
+    step('Say it', `${sayList(LADDER_CHAT)}<button type="button" class="reveal-btn" data-say="${esc(LADDER_CHAT.join(' '))}">Hear all</button>${didBtn('L1', 'I said it out loud')}`, 'Listen to each line. Say it.') +
+    step('Fewer words', `<div class="u2-form"><label>Do you like <input type="text" class="u2-input" data-my="topic" value="${esc(my.topic)}" maxlength="30" placeholder="music" autocomplete="off"> ?</label>
+      <label>My answer <select class="u2-input" data-my="ans"><option${my.ans==='Yes, I do.'?' selected':''}>Yes, I do.</option><option${my.ans==='No, I don’t.'?' selected':''}>No, I don’t.</option></select></label>
+      <label>I add one idea <input type="text" class="u2-input" data-my="add" value="${esc(my.add)}" maxlength="60" placeholder="I listen to music every day." autocomplete="off"></label></div>
+      <p class="u2-live" id="myChatText"></p><button type="button" class="reveal-btn" id="hearMine">Hear my chat</button>${didBtn('L2', 'I said it out loud')}`, 'Use your ideas.', 'Fewer words') +
+    step('Key words', `<div class="u2-keys"><span>ASK</span><span>ANSWER</span><span>ADD</span><span>ASK BACK</span><span>REACT</span></div>${didBtn('L3', 'I said it from the key words')}`, 'Look only at these words. Chat with a partner.', 'Fewer words') +
+    step('No words', `<p class="u2-huge">Chat with your partner.</p>${timerRow('npTimer', 60)}${didBtn('L4', 'I chatted with no paper')}`, 'It is OK to ask for help.') +
+    step('Because Bridge', sayList(BECAUSE), '"Because" gives a reason. It is one way to add.') +
+    step('Complete the bridge', `<div class="u2-bridge">${BRIDGE.map((b,i)=>`<label>${esc(b.replace(' ___.',''))} <input type="text" class="u2-input" data-bridge="${i}" maxlength="40" autocomplete="off" aria-label="${esc(b)}"></label>`).join('')}</div>${sayList(BRIDGE_WORDS)}`, 'Write your idea. Say it to your partner.') +
+    more('Sound tips', `<div class="u2-tip"><b>Words join together</b><p>${esc(SOUND_TIPS.linkingNote)}</p>${link}</div><div class="u2-tip"><b>Important words</b><p>${esc(SOUND_TIPS.stress.note)}</p><div class="u2-stress">${esc(SOUND_TIPS.stress.text)} ${sayBtn(SOUND_TIPS.stress.text)}</div></div>`) +
+    more('Echo Race', stepsList(ECHO_RACE.steps));
 }
 function wireS4(){
-  wireSay();
+  wireSay(); wireClocks();
   const done = new Set(getS('ladder', []));
-  let level = 0;
-  const body = document.getElementById('lvlBody'), prog = document.getElementById('lvlProgress');
-  function updProg(){
-    prog.textContent = `Levels finished: ${done.size} / ${LADDER.length}`;
-    document.querySelectorAll('#lvlTabs .u2-lvl').forEach((t,i)=>{
-      t.classList.toggle('active', i === level);
-      t.classList.toggle('finished', done.has(LADDER[i].key));
-    });
-  }
-  function show(i){
-    level = i; stopTimer(); body.innerHTML = ladderPanel(i);
-    wireSay();
-    function upd(){
-      const el = document.getElementById('myChatText'); if(!el) return;
-      const m = myChat();
-      el.innerHTML = `Do you like <b>${esc(m.topic || '___')}</b>? <b>${esc(m.ans)}</b> <b>${esc(m.add || '___')}</b> What about you?`;
-    }
-    body.querySelectorAll('[data-my]').forEach(inp=>{
-      const h = ()=>{ const m = myChat(); m[inp.dataset.my] = inp.value; setS('myChat', m); upd(); };
-      inp.addEventListener('input', h); inp.addEventListener('change', h);
-    });
-    upd();
-    const hm = document.getElementById('hearMine');
-    if(hm) hm.addEventListener('click', ()=>{
-      const m = myChat();
-      speak(`Do you like ${m.topic || 'music'}? ${m.ans} ${m.add || 'I listen to music every day.'} What about you?`);
-    });
-    const np = document.getElementById('npBtn');
-    if(np) np.addEventListener('click', ()=>{
-      np.disabled = true; document.getElementById('noPaper').textContent = 'Chat now!';
-      runTimer(document.getElementById('npTimer'), 60, ()=>{ np.disabled = false; document.getElementById('noPaper').textContent = 'Great! Time is up.'; speak('Time is up. Great job!'); });
-    });
-    body.querySelectorAll('[data-did]').forEach(b=> b.addEventListener('click', ()=>{
-      done.add(b.dataset.did); setS('ladder', [...done]); updProg();
+  document.querySelectorAll('#app [data-did]').forEach(b=>{
+    if(done.has(b.dataset.did)){ b.textContent = 'Done!'; b.classList.add('u2-isdone'); }
+    b.addEventListener('click', ()=>{
+      done.add(b.dataset.did); setS('ladder', [...done]); b.textContent = 'Done!'; b.classList.add('u2-isdone');
       if(done.size >= LADDER.length) markActivityComplete('s4', {completionStatus:'completed'});
-      if(level < LADDER.length - 1) show(level + 1);
-    }));
-    updProg();
-  }
-  document.querySelectorAll('#lvlTabs .u2-lvl').forEach(t=> t.addEventListener('click', ()=> show(+t.dataset.lvl)));
-  show(0);
+    });
+  });
+  function upd(){ const m = myChat(); document.getElementById('myChatText').innerHTML = `Do you like <b>${esc(m.topic || '___')}</b>? <b>${esc(m.ans)}</b> <b>${esc(m.add || '___')}</b> What about you?`; }
+  document.querySelectorAll('#app [data-my]').forEach(inp=>{
+    const h = ()=>{ const m = myChat(); m[inp.dataset.my] = inp.value; setS('myChat', m); upd(); };
+    inp.addEventListener('input', h); inp.addEventListener('change', h);
+  });
+  upd();
+  document.getElementById('hearMine').addEventListener('click', ()=>{ const m = myChat(); speak(`Do you like ${m.topic || 'music'}? ${m.ans} ${m.add || 'I listen to music every day.'} What about you?`); });
+  const bridge = getS('bridge', []);
+  document.querySelectorAll('#app [data-bridge]').forEach(inp=>{ inp.value = bridge[+inp.dataset.bridge] || ''; inp.addEventListener('input', ()=>{ bridge[+inp.dataset.bridge] = inp.value; setS('bridge', bridge); }); });
 }
 
-/* ===== Section 5: Games ===== */
-function renderS5(){
-  const checks = SPIN_CHECKS.map((c,i)=>`
-    <div class="checklist-row" data-sc="${i}"><div class="checklist-box">✓</div><div class="checklist-lbl">${esc(c)}</div></div>`).join('');
-  return `
-  <div class="section-eyebrow">Section 5 · Games</div>
-  <h2 class="section-title">Spin & Talk</h2>
-  <p class="section-sub">Three games. First, play Spin & Talk on your phone with a partner.</p>
-  <div class="panel">
-    <div class="assign-box"><h3>Game 1: Spin & Talk</h3>${stepsList(SPIN_RULES)}</div>
-    <div class="u2-spin">
-      <button type="button" class="startbtn" id="spinBtn">Spin!</button>
-      <div class="u2-spin-card" id="spinCard" aria-live="polite">Press "Spin" for a topic.</div>
-    </div>
-    <div class="u2-timer-row"><button class="reveal-btn" id="chatTimerBtn" disabled>Start 1 minute</button><span class="u2-timer" id="chatTimer">1:00</span></div>
-    <h3 class="u2-h3" style="margin-top:14px;">Check each one when you do it:</h3>
-    ${checks}
-    <button type="button" class="reveal-btn" id="nextTopic" disabled style="margin-top:10px;">Next topic and switch roles</button>
-    <div class="u2-score" id="spinCount"></div>
-  </div>
-  <div class="panel">
-    <div class="assign-box"><h3>${esc(SNAKES.title)}</h3><p style="margin:0 0 8px;">${esc(SNAKES.intro)}</p>${stepsList(SNAKES.steps)}</div>
-  </div>
-  <div class="panel">
-    <div class="assign-box"><h3>${esc(CHAT_CHAIN.title)}</h3>${stepsList(CHAT_CHAIN.steps)}</div>
-  </div>`;
-}
-function wireS5(){
-  wireSay();
-  let spins = getS('spins', 0), current = null, last = -1;
-  const card = document.getElementById('spinCard'), cnt = document.getElementById('spinCount');
-  const timerBtn = document.getElementById('chatTimerBtn'), nextBtn = document.getElementById('nextTopic');
-  const rows = [...document.querySelectorAll('#app [data-sc]')];
-  function showCount(){ cnt.textContent = spins ? `Topics finished: ${spins}` : ''; }
-  showCount();
-  document.getElementById('spinBtn').addEventListener('click', ()=>{
-    let i; do { i = Math.floor(Math.random()*SPIN_TOPICS.length); } while(i === last && SPIN_TOPICS.length > 1);
-    last = i; current = SPIN_TOPICS[i];
-    card.innerHTML = `<div class="u2-spin-topic">${esc(current.topic)}</div><div class="u2-spin-q">${esc(current.q)} ${sayBtn(current.q)}</div>`;
-    wireSay();
-    rows.forEach(r=> r.classList.remove('checked'));
-    timerBtn.disabled = false; nextBtn.disabled = false;
-    speak(current.q);
-  });
-  timerBtn.addEventListener('click', ()=>{
-    timerBtn.disabled = true;
-    runTimer(document.getElementById('chatTimer'), 60, ()=>{ timerBtn.disabled = false; speak('Time is up! Switch roles.'); });
-  });
-  rows.forEach(r=> r.addEventListener('click', ()=> r.classList.toggle('checked')));
-  nextBtn.addEventListener('click', ()=>{
-    if(!current) return;
-    spins++; setS('spins', spins); showCount();
-    nextBtn.disabled = true; card.textContent = 'Press "Spin" for a new topic.'; current = null;
-    rows.forEach(r=> r.classList.remove('checked'));
-    if(spins >= 2) markActivityComplete('s5', {completionStatus:'reached'});
-  });
-  if(spins >= 2) markActivityComplete('s5', {completionStatus:'reached'});
-}
-
-/* ===== Section 5b: Open, Close and Rescue ===== */
+/* ===== Open, Close and Rescue ===== */
 function renderS5b(){
-  const lines = list => list.map(l=>`<div class="u2-frame"><span class="u2-frame-text">${esc(l.say)}</span>${sayBtn(l.say)}<span class="u2-frame-ex">${esc(l.note)}</span></div>`).join('');
-  return `
-  <div class="section-eyebrow">Section 6 · Open, Close and Rescue</div>
-  <h2 class="section-title">Open, Close and Rescue</h2>
-  <p class="section-sub">A first meeting has a beginning and an end. And sometimes you need help. Hear it, then say it out loud.</p>
-  <div class="panel">
-    <h3 class="u2-h3">A first meeting in 3 steps</h3>
-    <div class="u2-chips">${OPEN_CLOSE.order.map(o=>`<span class="u2-chip" style="padding:6px 16px;">${esc(o)}</span>`).join('')}</div>
-    <h3 class="u2-h3" style="margin-top:16px;">1. Open</h3>${lines(OPEN_CLOSE.open)}
-    <h3 class="u2-h3" style="margin-top:16px;">3. Close</h3>${lines(OPEN_CLOSE.close)}
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">Rescue phrases: when you do not understand</h3>
-    <p class="section-sub" style="margin-top:0;">Do not go silent. Use one of these.</p>
-    ${lines(RESCUE)}
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">Check: what do you say?</h3>
-    ${OC_QUIZ.map((q,i)=>`<div class="sit-card"><p class="u2-q">${esc(q.q)}</p>${pickRow(q.options,'data-oc',i)}</div>`).join('')}
-  </div>
-  <div class="panel">
-    <div class="assign-box"><h3>Practice with a partner</h3>${stepsList(OC_PRACTICE.steps)}</div>
-    <div class="u2-timer-row"><button class="reveal-btn" id="ocBtn">Start 1 minute</button><span class="u2-timer" id="ocTimer">1:00</span></div>
-    <button type="button" class="reveal-btn" id="ocDone" style="margin-top:10px;">We practiced</button>
-    <div class="u2-score" id="ocScore"></div>
-  </div>`;
+  return partHead(5,'Open, Close and Rescue') +
+    step('Open', noteList(OPEN_CLOSE.open), 'Say hello and your name.') +
+    step('Close', noteList(OPEN_CLOSE.close), 'Finish politely.') +
+    step('Ask for help', noteList(RESCUE), 'Do not stop. Say one of these.') +
+    OC_QUIZ.map((q,i)=> step('What do you say?', `<p class="u2-bigq">${esc(q.q)}</p>${pickRow(q.options,'data-oc',i)}`, `${i+1} of ${OC_QUIZ.length}`)).join('') +
+    step('Partner practice', `${stepsList(OC_PRACTICE.steps)}${timerRow('ocTimer', 60)}<button type="button" class="startbtn" id="ocDone">We practiced</button><div class="u2-score" id="ocScore"></div>`);
 }
 function wireS5b(){
-  wireSay();
+  wireSay(); wireClocks();
   let practiced = getS('ocPracticed', false); const done = new Set(); let right = 0;
   function finish(){
-    document.getElementById('ocScore').textContent = (done.size >= OC_QUIZ.length ? `Check: ${right} / ${OC_QUIZ.length}. ` : '') + (practiced ? 'Partner practice done.' : '');
+    document.getElementById('ocScore').textContent = practiced ? 'Partner practice done.' : '';
     if(done.size >= OC_QUIZ.length && practiced) markActivityComplete('s5b', {score:`${right}/${OC_QUIZ.length}`});
   }
   OC_QUIZ.forEach((q,i)=>{
@@ -762,89 +587,72 @@ function wireS5b(){
       finish();
     });
   });
-  const tb = document.getElementById('ocBtn');
-  tb.addEventListener('click', ()=>{
-    tb.disabled = true;
-    runTimer(document.getElementById('ocTimer'), 60, ()=>{ tb.disabled = false; speak('Time is up! Change roles.'); });
-  });
   document.getElementById('ocDone').addEventListener('click', ()=>{ practiced = true; setS('ocPracticed', true); finish(); });
   finish();
 }
 
-/* ===== Section 6: Speaking Task ===== */
+/* ===== Spin & Talk, four rounds with new partners ===== */
+function renderS5(){
+  const checks = `<div class="u2-checkchips">${SPIN_CHECKS.map(c=>`<button type="button" data-sc aria-pressed="false">${esc(c)}</button>`).join('')}</div>`;
+  const spin = i => `<div class="u2-spin-card" data-card="${i}" aria-live="polite">Tap "Spin" for a topic.</div><button type="button" class="reveal-btn" data-spin="${i}">Spin</button>`;
+  return partHead(6,'Spin & Talk') +
+    step('Spin & Talk', stepsList(SPIN_RULES)) +
+    step('Help slide', helpGrid()) +
+    ROUNDS.map((r,i)=> step(`Round ${i+1}`, `${spin(i)}${timerRow(`rt${i}`, r.sec)}${r.help ? checks : ''}<button type="button" class="startbtn" data-round="${i}">Round done</button>`, esc(r.note))).join('') +
+    more(SNAKES.title, `<p>${esc(SNAKES.intro)}</p>${stepsList(SNAKES.steps)}`) +
+    more(CHAT_CHAIN.title, stepsList(CHAT_CHAIN.steps));
+}
+function wireS5(){
+  wireSay(); wireClocks();
+  const rounds = new Set(getS('rounds', [])); let last = -1;
+  const check = ()=>{ if(rounds.size >= 2) markActivityComplete('s5', {completionStatus:'reached'}); };
+  document.querySelectorAll('#app [data-spin]').forEach(b=> b.addEventListener('click', ()=>{
+    let i; do { i = Math.floor(Math.random()*SPIN_TOPICS.length); } while(i === last);
+    last = i; const s = SPIN_TOPICS[i];
+    document.querySelector(`[data-card="${b.dataset.spin}"]`).innerHTML = `<div class="u2-spin-topic">${esc(s.topic)}</div><div class="u2-spin-q">${esc(s.q)}</div>`;
+    speak(s.q);
+  }));
+  document.querySelectorAll('#app [data-sc]').forEach(b=> b.addEventListener('click', ()=> b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+  document.querySelectorAll('#app [data-round]').forEach(b=>{
+    if(rounds.has(b.dataset.round)) b.textContent = 'Done!';
+    b.addEventListener('click', ()=>{ rounds.add(b.dataset.round); setS('rounds', [...rounds]); b.textContent = 'Done!'; check(); });
+  });
+  check();
+}
+
+/* ===== Speaking Task ===== */
 function renderS6(){
-  const counters = TRACKER.map((t,i)=>`
-    <div class="u2-counter"><span class="u2-counter-lbl">${esc(t)}</span>
-      <span class="u2-counter-ctl"><button type="button" class="u2-cbtn" data-cdec="${i}" aria-label="Minus one">−</button><b class="u2-cval" id="cv${i}">0</b><button type="button" class="u2-cbtn" data-cinc="${i}" aria-label="Plus one">+</button></span></div>`).join('');
-  const checklist = PEER_CHECKLIST.map((c,i)=>`
-    <div class="checklist-row" data-pc="${i}"><div class="checklist-box">✓</div><div class="checklist-lbl">${esc(c)}</div></div>`).join('');
-  return `
-  <div class="section-eyebrow">Section 7 · Speaking Task</div>
-  <h2 class="section-title">${esc(CHAT_TASK.title)}</h2>
-  <p class="section-sub">Meet a classmate you do not know well, as if it is the first time. Chat for 2 minutes. No reading from paper!</p>
-  <div class="panel">
-    <div class="assign-box"><h3>How to do it</h3>${stepsList(CHAT_TASK.steps)}</div>
-    <h3 class="u2-h3">Ideas to start a chat:</h3>
-    ${chipRow(CHAT_TASK.starters)}
-    <div class="rule-box" style="margin-top:14px;"><b>Video</b><p style="margin:8px 0 0;">${esc(CHAT_TASK.video)}</p></div>
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">My chat counter</h3>
-    <p class="section-sub" style="margin-top:0;">Tap + each time you do it. Try to get at least 3 questions!</p>
-    ${counters}
-  </div>
-  <div class="panel">
-    <h3 class="u2-h3">Partner checklist</h3>
-    <p class="section-sub" style="margin-top:0;">Your partner listens. Check what you did.</p>
-    ${checklist}
-    <div class="u2-score" id="pcScore">0 / ${PEER_CHECKLIST.length}</div>
-    <button type="button" class="startbtn" id="s6done" style="margin-top:14px;">We finished the task →</button>
-  </div>`;
+  const counters = TRACKER.map((t,i)=>`<div class="u2-counter"><span class="u2-counter-lbl">${esc(t)}</span><span class="u2-counter-ctl"><button type="button" class="u2-cbtn" data-cdec="${i}" aria-label="Minus one">−</button><b class="u2-cval" id="cv${i}">0</b><button type="button" class="u2-cbtn" data-cinc="${i}" aria-label="Plus one">+</button></span></div>`).join('');
+  return partHead(7,'Meet Someone New') +
+    step(CHAT_TASK.title, `${stepsList(CHAT_TASK.steps)}<p class="u2-note">${esc(CHAT_TASK.how)}</p>`) +
+    step('Record and privacy', `${stepsList(RECORD_STEPS)}<div class="rule-box"><b>Your privacy</b>${PRIVACY.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`, 'Read this before you record.') +
+    step('Groups of three', stepsList(TRIO)) +
+    step('Speaking timer', `<div class="u2-timers">${timerRow('spTimer', 120)}${timerRow('triTimer', 180)}</div><p class="u2-q">Your classmate watches and checks:</p>${checkRows('data-pc', PEER_CHECKLIST)}<div class="u2-score" id="pcScore"></div><button type="button" class="startbtn" id="s6done">We finished the task →</button>`, 'Two people: 2 minutes. Three people: 3 minutes.') +
+    more('My chat counter', `<p class="u2-screen-hint">Use this in practice. Tap + each time.</p>${counters}`) +
+    more('Mystery topics', `<p class="u2-screen-hint">Pick one topic. Chat for 1 minute.</p>${sayList(MYSTERY)}`);
 }
 function wireS6(){
-  wireSay();
+  wireSay(); wireClocks();
   const counts = getS('counts', [0,0,0,0]);
   function paint(){ counts.forEach((v,i)=>{ const el = document.getElementById('cv'+i); if(el) el.textContent = v; }); }
   paint();
   document.querySelectorAll('#app [data-cinc]').forEach(b=> b.addEventListener('click', ()=>{ counts[+b.dataset.cinc]++; setS('counts', counts); paint(); }));
   document.querySelectorAll('#app [data-cdec]').forEach(b=> b.addEventListener('click', ()=>{ const i = +b.dataset.cdec; counts[i] = Math.max(0, counts[i]-1); setS('counts', counts); paint(); }));
-  const checked = new Set(getS('peer', []));
-  const score = document.getElementById('pcScore');
-  function upd(){ score.textContent = `${checked.size} / ${PEER_CHECKLIST.length}`; }
-  document.querySelectorAll('#app [data-pc]').forEach(row=>{
-    if(checked.has(row.dataset.pc)) row.classList.add('checked');
-    row.addEventListener('click', ()=>{
-      row.classList.toggle('checked');
-      if(row.classList.contains('checked')) checked.add(row.dataset.pc); else checked.delete(row.dataset.pc);
-      setS('peer', [...checked]); upd();
-    });
-  });
-  upd();
+  let checked = new Set();
+  wireChecks('data-pc', 'peer', set=>{ checked = set; document.getElementById('pcScore').textContent = `${set.size} / ${PEER_CHECKLIST.length}`; });
   document.getElementById('s6done').addEventListener('click', ()=>{
     markActivityComplete('s6', {score:`${checked.size}/${PEER_CHECKLIST.length} | questions ${counts[0]}`});
     goNext();
   });
 }
 
-/* ===== Section 7: Self-Check ===== */
+/* ===== Self-Check ===== */
 function renderS7(){
   const saved = getS('can', {});
-  const rows = CAN_DO.map((c,i)=>`
-    <div class="rubric-row"><div><div class="lbl">${esc(c)}</div></div>
-      <div class="rate" data-can="${i}">${SCALE.map(s=>`<button type="button" data-pts="${s.v}" class="${saved[i]===s.v ? 'sel' : ''}">${esc(s.label)}</button>`).join('')}</div></div>`).join('');
-  return `
-  <div class="section-eyebrow">Section 8 · Self-Check</div>
-  <h2 class="section-title">What Can You Do?</h2>
-  <p class="section-sub">Be honest. This is for you. Choose one for each sentence.</p>
-  <div class="panel">${rows}
-    <div class="u2-score" id="canTotal"></div>
-    <div class="feedback" id="canMsg"></div>
-  </div>
-  <div class="panel u2-extra">
-    <h3 class="u2-h3">Practice at home</h3>
-    <p class="section-sub" style="margin-top:0;">${esc(EXTRA.note)}</p>
-    <a class="startbtn u2-extra-link" href="${EXTRA.href}" target="_blank" rel="noopener">${esc(EXTRA.label)} →</a>
-  </div>`;
+  const rows = CAN_DO.map((c,i)=>`<div class="rubric-row"><div><div class="lbl">${esc(c)}</div></div><div class="rate" data-can="${i}">${SCALE.map(s=>`<button type="button" data-pts="${s.v}" class="${saved[i]===s.v ? 'sel' : ''}">${esc(s.label)}</button>`).join('')}</div></div>`).join('');
+  return partHead(8,'Self-Check') +
+    step('Check yourself', `${rows}<div class="u2-score" id="canTotal"></div><div class="feedback" id="canMsg"></div>`, 'Be honest. Choose one for each sentence.') +
+    more('Practice at home', `<p class="u2-screen-hint">${esc(EXTRA.note)}</p><a class="startbtn u2-extra-link" href="${EXTRA.href}" target="_blank" rel="noopener">${esc(EXTRA.label)} →</a>`);
 }
 function wireS7(){
   const saved = getS('can', {});
@@ -854,19 +662,17 @@ function wireS7(){
     document.getElementById('canTotal').textContent = vals.length ? `Your score: ${total} / ${CAN_DO.length*3}` : '';
     const msg = document.getElementById('canMsg');
     if(vals.length >= CAN_DO.length){
-      msg.className = 'feedback show ' + (total >= 15 ? 'good' : 'meh');
-      msg.textContent = total >= 15 ? 'Great! You are ready for Unit 3.' : 'Good start! Practice the "Not yet" ones with a friend.';
+      const goodAt = Math.ceil(CAN_DO.length*3*0.8);
+      msg.className = 'feedback show ' + (total >= goodAt ? 'good' : 'meh');
+      msg.textContent = total >= goodAt ? 'Great! You are ready for Unit 3.' : 'Good start! Practice the "Not yet" ones with a friend.';
       markActivityComplete('s7', {score:`${total}/${CAN_DO.length*3}`});
     }
   }
-  document.querySelectorAll('#app [data-can]').forEach(row=>{
-    row.addEventListener('click', e=>{
-      const btn = e.target.closest('button'); if(!btn) return;
-      [...row.children].forEach(b=>b.classList.remove('sel'));
-      btn.classList.add('sel');
-      saved[row.dataset.can] = +btn.dataset.pts; setS('can', saved); upd();
-    });
-  });
+  document.querySelectorAll('#app [data-can]').forEach(row=> row.addEventListener('click', e=>{
+    const btn = e.target.closest('button'); if(!btn) return;
+    [...row.children].forEach(b=>b.classList.remove('sel')); btn.classList.add('sel');
+    saved[row.dataset.can] = +btn.dataset.pts; setS('can', saved); upd();
+  }));
   upd();
 }
 
@@ -876,8 +682,8 @@ function renderComplete(){
   <div class="cover complete-cover">
     <div class="cover-badge">UNIT 2 COMPLETE</div>
     <div class="u2-wave" aria-hidden="true">🎉</div>
-    <h1>You can <span>start a chat and keep it going.</span></h1>
-    <p>Next: Unit 3 will be about likes and dislikes. Keep using Ask, Answer, Add, Ask back!</p>
+    <h1>Nice talking <span>to you!</span></h1>
+    <p>Recorded a video? Send it to your teacher on LINE before 6:00 p.m. today. Next: Unit 3, likes and dislikes.</p>
     <div class="complete-actions">
       <button class="tb-btn primary" id="completePracticeBtn" style="padding:16px 26px;font-size:15px;"><span class="icon-inline">${icon('rotateCcw',{size:16})}</span> Practice Again</button>
       <button class="tb-btn" id="completeHomeBtn" style="padding:16px 26px;font-size:15px;"><span class="icon-inline">${icon('home',{size:16})}</span> Back to Start</button>
@@ -904,10 +710,21 @@ function wireComplete(){
   }
 }
 
-/* ===== Exit Ticket (shared component, see js/exit-ticket.js) ===== */
-function renderExit(){ return renderExitTicket(EXIT_CFG); }
+/* ===== Exit Ticket (shared component, see js/exit-ticket.js) =====
+   Its two panels become two screens. The progress Sheet keeps the score column,
+   so the optional note is also sent there as its own "Exit note" record. */
+function renderExit(){
+  const box = document.createElement('div'); box.innerHTML = renderExitTicket(EXIT_CFG);
+  const panels = box.querySelectorAll('.panel');
+  return partHead(8,'Exit ticket') +
+    step('Exit ticket', `<div class="panel u2-exitq">${panels[0].innerHTML}</div>`, 'Choose the best answer.') +
+    step('How confident are you?', `<div class="panel">${panels[1].innerHTML}</div>`, '', 'Exit ticket');
+}
 function wireExit(){
-  wireExitTicket(EXIT_CFG, (score, note)=> markActivityComplete('exit', {score, answers: note}));
+  wireExitTicket(EXIT_CFG, (score, note)=>{
+    if(note) sendGranularRecord('Exit note', {score: note});
+    markActivityComplete('exit', {score, answers: note});
+  });
 }
 
 const RENDERERS = [
@@ -916,32 +733,73 @@ const RENDERERS = [
   {r:renderS2, w:wireS2},
   {r:renderS3, w:wireS3},
   {r:renderS4, w:wireS4},
-  {r:renderS5, w:wireS5},
   {r:renderS5b, w:wireS5b},
+  {r:renderS5, w:wireS5},
   {r:renderS6, w:wireS6},
   {r:renderS7, w:wireS7},
   {r:renderExit, w:wireExit},
   {r:renderComplete, w:wireComplete}
 ];
 
+/* ===================== ONE STEP AT A TIME =====================
+   One bar at the bottom of the screen moves through the steps of a part, then
+   on to the next part. Optional practice (.u2-more) opens from its own button. */
+let stepNav = null, arriveAtEnd = false;
+/* Leave room under the lesson for the bottom bar, whatever its height is. */
+function fitNav(){ app.style.paddingBottom = stepNav && !stepNav.hidden ? `${stepNav.offsetHeight + 24}px` : ''; }
+window.addEventListener('resize', fitNav);
+function setupSteps(){
+  if(!stepNav){
+    stepNav = document.createElement('nav');
+    stepNav.className = 'u2-nav'; stepNav.setAttribute('aria-label','Lesson steps');
+    stepNav.innerHTML = `<button type="button" class="u2-nav-back">← Back</button>
+      <div class="u2-nav-mid"><span class="u2-nav-count" aria-live="polite"></span><button type="button" class="u2-nav-more"></button></div>
+      <button type="button" class="u2-nav-next">Next →</button>`;
+    document.body.appendChild(stepNav);
+  }
+  const key = 'at_' + SECTION_META[current].key;
+  const core = [...app.querySelectorAll('.u2-screen:not(.u2-more)')], extra = [...app.querySelectorAll('.u2-more')];
+  stepNav.hidden = !core.length;
+  document.body.classList.toggle('u2-inpart', !!core.length);
+  if(!core.length){ arriveAtEnd = false; fitNav(); return; }
+  let at = arriveAtEnd ? core.length - 1 : Math.min(getS(key, 0), core.length - 1), more = -1;
+  arriveAtEnd = false;
+  const back = stepNav.querySelector('.u2-nav-back'), next = stepNav.querySelector('.u2-nav-next'), count = stepNav.querySelector('.u2-nav-count'), opt = stepNav.querySelector('.u2-nav-more');
+  function paint(){
+    stopSpeech(); app.querySelectorAll('audio').forEach(a=> a.pause());
+    core.forEach((el,i)=> el.hidden = !(more < 0 && i === at));
+    extra.forEach((el,i)=> el.hidden = i !== more);
+    const inExtra = more >= 0, last = at === core.length - 1;
+    const slide = (inExtra ? extra[more] : core[at]).dataset.slide;
+    count.textContent = slide ? `Slide ${slide}` : 'Extra practice';
+    opt.hidden = !extra.length || (!inExtra && !last);
+    opt.textContent = inExtra ? 'Back to the lesson' : 'More practice (optional)';
+    next.textContent = inExtra ? (more < extra.length - 1 ? 'Next →' : 'Done →') : (last ? 'Next part →' : 'Next →');
+    if(!inExtra) setS(key, at);
+    fitNav();
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+  back.onclick = ()=>{
+    if(more >= 0){ more--; paint(); }
+    else if(at > 0){ at--; paint(); }
+    else { arriveAtEnd = true; goPrev(); }
+  };
+  next.onclick = ()=>{
+    if(more >= 0){ more = more < extra.length - 1 ? more + 1 : -1; paint(); }
+    else if(at < core.length - 1){ at++; paint(); }
+    else { const k = SECTION_META[current + 1]; if(k) setS('at_' + k.key, 0); goNext(); }
+  };
+  opt.onclick = ()=>{ more = more >= 0 ? -1 : 0; paint(); };
+  paint();
+}
+
 function renderAll(){
   buildProgress();
   stopSpeech(); stopTimer();
   app.innerHTML = RENDERERS[current].r();
-  const isLast = current===RENDERERS.length-1;
-  if(current>0 && !isLast){
-    app.innerHTML += `<div class="navfoot">
-      <button class="tb-btn" id="footPrev">← Back</button>
-      <button class="tb-btn primary" id="footNext">Next →</button>
-    </div>`;
-  }
   if(RENDERERS[current].w) RENDERERS[current].w();
-  document.getElementById('btnPrev').disabled = current===0;
-  document.getElementById('btnNext').disabled = isLast;
-  const fp=document.getElementById('footPrev'), fn=document.getElementById('footNext');
-  if(fp) fp.addEventListener('click', goPrev);
-  if(fn) fn.addEventListener('click', goNext);
-  window.scrollTo({top:0, behavior:'smooth'});
+  setupSteps();
+  window.scrollTo({top:0, behavior:'auto'});
   updateTopbarBadge();
   saveCheckinState();
 }
@@ -949,10 +807,7 @@ function goNext(){ if(current<RENDERERS.length-1){ current++; renderAll(); } }
 function goPrev(){ if(current>0){ current--; renderAll(); } }
 function goTo(i){ current = Math.max(0, Math.min(RENDERERS.length-1, i)); renderAll(); }
 
-document.getElementById('btnNext').addEventListener('click', goNext);
-document.getElementById('btnPrev').addEventListener('click', goPrev);
 document.getElementById('btnHome').addEventListener('click', ()=>{ current=0; renderAll(); });
-document.getElementById('btnReset').addEventListener('click', renderAll);
 
 wireCheckin();
 if(restoreCheckinState()){

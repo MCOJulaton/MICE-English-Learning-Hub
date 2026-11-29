@@ -377,15 +377,15 @@ const COURSE_CATALOG = [
         unit: 'Unit 1: Hello! Greetings & Introductions',
         short: 'Unit 1',
         href: '/courses/communication/unit-1/index.html',
-        blurb: 'Hello! Greetings &amp; Introductions. Say hello, say your name, where you are from, and a fun fact. Play listening and speaking games, then introduce yourself with no paper.',
+        blurb: 'Hello! Greetings &amp; Introductions. Play English Feud, learn greetings, listen and build your introduction, then meet classmates and introduce yourself to a group.',
         locked: false,
         practice: {
           activities: [
-            { label:'Say Hello', section:'s2', icon:'👋' },
-            { label:"Who's Talking?", section:'s3', icon:'🎧' },
-            { label:'Say It!', section:'s4', icon:'🗣️' },
-            { label:'Fun Facts', section:'s5', icon:'⭐' },
-            { label:'Introduce Yourself', section:'s6', icon:'📋' }
+            { label:'Point & Say', section:'s2', icon:'👋' },
+            { label:'Meet My Friend', section:'s3', icon:'🎧' },
+            { label:'Build Your Introduction', section:'s4', icon:'🗣️' },
+            { label:'Card Challenge', section:'s5', icon:'⭐' },
+            { label:'Meet Your Classmates', section:'s6', icon:'📋' }
           ]
         },
         downloads: { materials: [] },
@@ -396,15 +396,15 @@ const COURSE_CATALOG = [
         unit: 'Unit 2: Small Talk',
         short: 'Unit 2',
         href: '/courses/communication/unit-2/index.html',
-        blurb: 'Small Talk. Learn the chat pattern: ask, answer, add, ask back. Listen to short chats, play Spin &amp; Talk, learn to open and close a chat, and meet someone new for a 2-minute small talk.',
+        blurb: 'Small Talk. Learn the chat pattern: ask, answer, add, ask back. Listen to short chats, play Spin &amp; Talk, learn to open and close a chat, and meet someone new for a chat of about 2 minutes.',
         locked: false,
         practice: {
           activities: [
             { label:'The Small Talk Pattern', section:'s2', icon:'💬' },
             { label:'Listen to the Chat', section:'s3', icon:'🎧' },
             { label:'Say It!', section:'s4', icon:'🗣️' },
-            { label:'Spin & Talk', section:'s5', icon:'🎲' },
             { label:'Open, Close and Rescue', section:'s5b', icon:'👋' },
+            { label:'Spin & Talk', section:'s5', icon:'🎲' },
             { label:'Meet Someone New', section:'s6', icon:'📋' }
           ]
         },
