@@ -164,6 +164,15 @@ function findStudent(courseId, groupId, studentId){ const g = findGroup(courseId
 function categoryFor(course, categoryId){ return (course.categories || []).find(c => c.id === categoryId); }
 
 /* ===================== SIGN-IN ===================== */
+/* Firebase error codes in plain words. */
+function signInProblem(err){
+  const code = (err && err.code) || '';
+  if(code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'That email and password did not work. If you use Google, tap "Sign in with Google".';
+  if(code === 'auth/popup-blocked') return 'The browser blocked the Google window. Allow pop-ups for this site, then tap the button again.';
+  if(code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return 'The Google window was closed before sign-in finished. Tap the button again.';
+  if(code === 'auth/network-request-failed') return 'No internet connection. Check the internet, then try again.';
+  return (err && err.message) || 'Sign-in failed.';
+}
 function renderSignIn(){
   const modeNote = TeacherBackend.mode === 'local'
     ? `<div class="demo-banner">${icon('info',{size:16})} <b>Local Demo Mode.</b> Firebase isn't configured yet (see teacher/js/teacher-firebase-config.js), so this sign-in is a name field only — not a real password check — and everything you enter is stored in this browser only. Fine for testing the dashboard; do not enter real sensitive student data until Firebase is connected.</div>`
@@ -176,6 +185,9 @@ function renderSignIn(){
         <h1>Teacher Dashboard</h1>
         <p class="signin-sub">Private area for MA. Cristina Julaton. Not part of the student-facing site.</p>
         ${modeNote}
+        ${TeacherBackend.mode === 'local' ? '' : `
+          <button type="button" class="btn-google" id="signinGoogle" disabled>Sign in with Google</button>
+          <p class="signin-or">or use email and password</p>`}
         <form id="signinForm" class="signin-form">
           ${TeacherBackend.mode === 'local' ? `
             <label>Your name<input type="text" id="signinName" placeholder="e.g. Ajarn Tina" required></label>
@@ -202,9 +214,21 @@ function renderSignIn(){
       }
       await boot();
     } catch(err){
-      errEl.textContent = err.message || 'Sign-in failed.';
+      errEl.textContent = signInProblem(err);
       errEl.hidden = false;
     }
+  });
+
+  const google = el('signinGoogle');
+  if(!google) return;
+  const problem = (err) => { const errEl = el('signinError'); if(!errEl) return; errEl.textContent = signInProblem(err); errEl.hidden = false; };
+  TeacherBackend.prepareSignIn().then(() => { google.disabled = false; }, () => problem({ code: 'auth/network-request-failed' }));
+  google.addEventListener('click', async () => {
+    el('signinError').hidden = true;
+    try{
+      SESSION = await TeacherBackend.signInGoogle();
+      await boot();
+    } catch(err){ problem(err); }
   });
 }
 

@@ -1365,6 +1365,20 @@ const TeacherBackend = (function(){
       }
       return { name: cred.user.email, signedInAt: Date.now() };
     },
+    // Google sign-in for the same teacher account. A browser only allows the Google window straight from a tap,
+    // so the sign-in screen calls prepareSignIn() first and signInGoogle() has nothing to wait for before the popup.
+    async prepareSignIn(){ await ensureFirebase(); },
+    async signInGoogle(){
+      const { auth, authMod } = fb || await ensureFirebase();
+      const provider = new authMod.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const cred = await authMod.signInWithPopup(auth, provider);
+      if(cred.user.uid !== TEACHER_UID){
+        await authMod.signOut(auth);
+        throw new Error('This Google account is not authorized for the Teacher Dashboard. Choose your teacher account.');
+      }
+      return { name: cred.user.email, signedInAt: Date.now() };
+    },
     async signOutTeacher(){
       const { auth, authMod } = await ensureFirebase();
       await authMod.signOut(auth);
@@ -1503,6 +1517,8 @@ const TeacherBackend = (function(){
   return {
     mode: backend.mode,
     signIn: backend.signIn.bind(backend),
+    prepareSignIn: backend.prepareSignIn && backend.prepareSignIn.bind(backend),
+    signInGoogle: backend.signInGoogle && backend.signInGoogle.bind(backend),
     signOutTeacher: backend.signOutTeacher.bind(backend),
     currentSession: backend.currentSession.bind(backend),
     getRoster: backend.getRoster.bind(backend),

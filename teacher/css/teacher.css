@@ -33,6 +33,14 @@ body{ background:var(--cream); }
   font-family:var(--font-body); color:var(--ink);
 }
 .signin-error{ color:var(--danger); font-size:13px; font-weight:600; }
+.btn-google{
+  display:block; width:100%; min-height:48px; padding:12px 20px; cursor:pointer;
+  background:#fff; color:var(--navy); border:2px solid var(--navy); border-radius:var(--radius-sm);
+  font-family:var(--font-body); font-size:16px; font-weight:700;
+}
+.btn-google:hover{ background:var(--cream); }
+.btn-google:disabled{ opacity:.5; cursor:default; }
+.signin-or{ margin:var(--sp-3) 0; font-size:13px; color:var(--muted); text-align:center; }
 
 .btn-primary{
   background:var(--orange); color:#fff; border:none; border-radius:var(--radius-sm);
