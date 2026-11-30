@@ -13,7 +13,7 @@
   const chips = items => `<div class="pr-chips">${items.map(a=>`<button type="button" class="pr-chip" data-say="${h(a)}">${h(a)}</button>`).join('')}</div>`;
   const guideLines = mode => mode === 'hide' ? '<p class="pr-hidden">No words. You can do it!</p>'
     : `<div class="pr-talk">${CONVERSATION.map(l=>`<div class="pr-line ${l.who==='B' ? 'b' : l.who==='A' ? 'a' : 'both'}"><b>${l.who}</b><span>${h(mode==='keys' ? l.key : l.say)}</span></div>`).join('')}</div>`;
-  const picGrid = (items, attr) => `<div class="pr-grid n${items.length}">${items.map(it=>`<button type="button" class="pr-pic" data-say="${h(it.say)}" ${attr ? attr(it) : ''}>${img(it.img)}<span>${h(it.word)}</span></button>`).join('')}</div>`;
+  const picGrid = (items, attr, key = 'say') => `<div class="pr-grid n${items.length}">${items.map(it=>`<button type="button" class="pr-pic" data-say="${h(it[key])}" ${attr ? attr(it) : ''}>${img(it.img)}<span>${h(it.word)}</span></button>`).join('')}</div>`;
 
   /* This person's own introduction, from the words chosen on the Build slides. */
   function mine(){
@@ -34,7 +34,31 @@
       ...line('In my free time, I like', m.like), 'Nice to meet you!'].map(text => ({text}));
   }
 
-  /* ----- Part 1: English Feud, a game show with a live scoreboard -----
+  /* ----- Part 1: two warm-ups in the same seven slides (3 to 9) -----
+     The two buttons on slide 3 choose the game. Each device chooses for itself,
+     like every other tap. The choice stays in this browser tab only. */
+  const WARM_KEY = 'efc_u1_warm';
+  let warm = null;
+  function warmChoice(){
+    if(warm) return warm;
+    try{ warm = sessionStorage.getItem(WARM_KEY); }catch(e){}
+    return (warm = warm === 'feud' ? 'feud' : 'match');
+  }
+  const warmPick = () => `<div class="u1-warm" role="group" aria-label="Choose one warm-up"><span>Choose one:</span>${[['match','A: Conversation Match'],['feud','B: English Feud']].map(([id,label])=>`<button type="button" class="pr-btn ghost${warmChoice()===id ? ' on' : ''}" data-warm="${id}" aria-pressed="${warmChoice()===id}">${label}</button>`).join('')}</div>`;
+
+  function matchSlides(add, W){
+    const cards = `<div class="cm-demo">${MATCH.example.map(c=>`<button type="button" class="cm-card ${c.card.toLowerCase()}" data-say="${h(c.say)}"><b>Card ${c.card}</b><span>${h(c.say)}</span></button>`).join('')}</div>`;
+    const end = W.done('s1','We played the game');
+    add(1, MATCH.name, `${warmPick()}${stage(`<p class="cm-kicker">Warm-up 1</p><div class="feud-logo cm-logo"><span>Find your conversation</span><span>Match!</span></div><p class="feud-tag">${h(MATCH.tagline)}</p><div class="feud-lights"><span class="cm-chip a">Card A: ask or say hello</span><span class="cm-chip b">Card B: answer</span></div>`)}`, {cls:'cm cm-title'});
+    add(1, 'Step 1: Read your card', `${W.list(MATCH.cardSteps)}${cards}<p class="pr-note">A starts. B answers.</p>`, {cls:'cm'});
+    add(1, 'Step 2: Find your match', `${W.list(MATCH.findSteps)}<p class="cm-star"><b aria-hidden="true">★</b> ${h(MATCH.trio)}</p>`, {cls:'cm', tight:true});
+    add(1, 'Find your match!', `${stage(`<div class="cm-lines"><p><b class="a">A</b> Say your words.</p><p><b class="b">B</b> Answer.</p><p class="cm-yes">“Yes! We match!”</p></div>`)}<div class="pr-chips"><button type="button" class="pr-chip" data-say="Hello!">Hello!</button><button type="button" class="pr-chip" data-say="Sorry? Can you say that again?">Sorry? Can you say that again?</button></div>${W.clock(MATCH.findSeconds)}`, {cls:'cm', tight:true});
+    add(1, 'Step 3: Practice together', `${W.list(MATCH.practiceSteps)}${W.clock(MATCH.practiceSeconds)}`, {cls:'cm', tight:true});
+    add(1, 'Show the class', `${W.list(MATCH.showSteps)}${stage('<p class="cm-big">Listen. Then repeat!</p>')}`, {cls:'cm'});
+    add(1, 'Great talking!', `${W.list(MATCH.endSteps)}${stage('<p class="cm-big">You found your match!</p>')}<div class="pr-row">${end}</div>`, {cls:'cm'});
+  }
+
+  /* ----- Optional Warm-up 2: English Feud, a game show with a live scoreboard -----
      Letters and scores stay in this browser tab only. Nothing is sent. */
   const FEUD_KEY = 'efc_u1_feud';
   const feudNew = () => ({letters:Array(FEUD.teams).fill(''), scores:Array(FEUD.teams).fill(0), log:Array.from({length:FEUD.teams}, ()=>[]), team:0, pick:0, turns:9});
@@ -58,7 +82,7 @@
   const stage = body => `<div class="feud-stage">${body}</div>`;
   const logo = `<div class="feud-logo"><span>English</span><span>Feud</span></div>`;
   function feudSlides(add, W){
-    add(1, 'English Feud', stage(`${logo}<p class="feud-tag">${h(FEUD.tagline)}</p><div class="feud-lights">${teams().map(i=>`<span class="feud-team t${i}">Team ${i+1}</span>`).join('')}</div>`), {cls:'feud feud-title'});
+    add(1, 'Optional Warm-up 2: English Feud', warmPick() + stage(`<p class="cm-kicker">Optional Warm-up 2</p>${logo}<p class="feud-tag">${h(FEUD.tagline)}</p><div class="feud-lights">${teams().map(i=>`<span class="feud-team t${i}">Team ${i+1}</span>`).join('')}</div>`), {cls:'feud feud-title'});
     add(1, 'Step 1: Make 5 teams', `${W.list(FEUD.teamSteps)}<div class="feud-areas">${teams().map(i=>`<div class="feud-area t${i}"><b>Team ${i+1}</b></div>`).join('')}</div>`, {cls:'feud'});
     add(1, 'Step 2: Pick a mystery letter', `${W.list(FEUD.letterSteps)}${stage(`<div class="feud-picks">${teams().map(i=>`<button type="button" class="feud-pick t${i}" data-fpick="${i}"><b>Team ${i+1}</b><span data-letter="${i}">?</span></button>`).join('')}</div><div class="feud-letters" aria-label="Letters">${FEUD.letters.map(l=>`<button type="button" class="feud-letter" data-fletter="${l}">${l}</button>`).join('')}</div>`)}<p class="feud-help">Tap a team. Then tap the letter on its card.</p>`, {cls:'feud'});
     add(1, 'Step 3: Think with your team', `<div class="feud-two">${W.list(FEUD.thinkSteps)}<div class="feud-topics"><b>Word topics</b>${FEUD.topics.map(x=>`<span>${h(x)}</span>`).join('')}</div></div>${stage(`<div class="feud-picks small">${teams().map(i=>`<div class="feud-pick t${i}"><b>Team ${i+1}</b><span data-letter="${i}">?</span></div>`).join('')}</div>`)}<div class="pr-tools">${W.clock(90)}<button type="button" class="pr-btn ghost" data-secs="60">60 seconds</button><button type="button" class="pr-btn ghost" data-secs="90">90 seconds</button></div>`, {cls:'feud'});
@@ -155,7 +179,7 @@
     add(0, 'Hello! Nice to meet you.', `<div class="pr-hero">${img('efc-u1-cover.jpg','Students waving hello')}<p class="pr-big">Unit 1: Greetings and self-introductions</p></div>`);
     add(0, 'Today you can', `${W.list(LESSON_OBJECTIVES)}<p class="pr-note">${h(LESSON_GOAL)}</p>`);
 
-    feudSlides(add, W);
+    (warmChoice() === 'feud' ? feudSlides : matchSlides)(add, W);
 
     VOCAB.forEach(v => add(2, v.title, `${picGrid(v.items, ()=>`data-vocab="${v.key}"`)}<div class="pr-row"><button type="button" class="pr-btn ghost" data-words>Hide words</button></div><p class="pr-said" data-said>Tap a picture.</p>`));
     add(2, 'Partner game: Point & Say', W.list(POINT_AND_SAY.steps) + W.clock(180));
@@ -171,7 +195,7 @@
     add(4, 'Build your introduction', `<div class="pr-frames">${FRAMES.map((f,i)=>`<button type="button" class="pr-frame" data-say="${h(f.say)}"><b>${i+1}</b><span>${h(f.frame)}</span></button>`).join('')}</div><div class="pr-row pr-mine">${FRAMES[0].choices.map(c=>`<button type="button" class="pr-btn ghost" data-greet="${h(c)}">${h(c)}</button>`).join('')}${W.field('mine.name', 'My name is', 'Type your name')}</div>`, {tight:true});
     [['from','I am from ___.'], ['study','I study ___.'], ['like','In my free time, I like ___.']].forEach(([key, title]) => {
       const v = VOCAB.find(x=>x.key===BLANKS[key]);
-      add(4, title, `${picGrid(v.items, it=>`data-word="${key}" data-val="${h(it.word)}"`)}<div class="pr-row pr-mine">${W.field(`mine.${key}`, 'My word', 'Tap a picture or type')}</div>`);
+      add(4, title, `${picGrid(v.items, it=>`data-word="${key}" data-val="${h(it.word)}"`, 'frame')}<div class="pr-row pr-mine">${W.field(`mine.${key}`, 'My word', 'Tap a picture or type')}</div>`);
     });
     add(4, 'Your turn', `<p class="pr-big">Say it to your partner two times.</p><div class="pr-two mycard"><ol class="pr-mycard" data-mycard></ol><div><div class="pr-row"><button type="button" class="pr-btn ghost" data-hearmine>${icon('headphones',{size:22})} Hear it</button></div>${W.clock(420)}</div></div>`, {tight:true});
     add(4, 'Key words only', `<div class="pr-keys">${KEYWORDS.map(k=>`<span>${h(k)}</span>`).join('')}</div>${W.clock(120)}`);
@@ -259,6 +283,10 @@
   let seq = 0;
   function click(t, slide, deck){
     const d = t.dataset;
+    if(d.warm){
+      if(d.warm !== warmChoice()){ warm = d.warm; try{ sessionStorage.setItem(WARM_KEY, warm); }catch(e){} deck.rebuild(); }
+      return true;
+    }
     if(feudClick(t, slide)) return true;
     if(d.done !== undefined) return false;
     if(d.vocab){ const seen = new Set(getS('vocabSeen', [])); seen.add(d.vocab); setS('vocabSeen', [...seen]); check(); return false; }

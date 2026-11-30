@@ -1,7 +1,9 @@
 /* ===================== RECORDED VOICES (English for Communication, Units 1 and 2) =====================
    Natural recorded voices (ElevenLabs) for the fixed words and sentences: "Hear it", pictures,
-   chats and timers. N is the main voice; A and B are the two people in a chat. For a student's own
-   words (a name, a typed idea) the voice says the start of the sentence and waits for the student.
+   chats and timers. N is the main voice; A and B are the two people in a chat.
+   Many picture sentences on the Unit 1 word slides use other voices, so students hear different
+   people. For a student's own words (a name, a typed idea) the voice says the start of the
+   sentence and waits for the student.
    The browser voice (app.js) is only the backup when a recording is missing or cannot play. */
 (function(){
   'use strict';
@@ -75,6 +77,7 @@
 "N|do you play any sports?": "n-do-you-play-any-sports-834645.mp3",
 "N|do you speak 2 languages?": "n-do-you-speak-2-languages-c736aa.mp3",
 "N|every day": "n-every-day-b9b945.mp3",
+"N|everyone calls me dao": "n-everyone-calls-me-dao-d6cca2.mp3",
 "N|exciting": "n-exciting-52529a.mp3",
 "N|food and drinks": "n-food-and-drinks-c8d5cb.mp3",
 "N|fun": "n-fun-a30b75.mp3",
@@ -88,6 +91,7 @@
 "N|hello good morning": "n-hello-good-morning-2cf78b.mp3",
 "N|hello what's your name? hi my name is blank what's your name? i'm blank where are you from? i'm from blank how about you? i'm from blank what do you study? i study blank what's your hobby? i like blank nice i like blank nice to meet you": "n-hello-what-s-your-name-hi-my-nam-bc7337.mp3",
 "N|hi": "n-hi-c9a25f.mp3",
+"N|hi i'm ben": "n-hi-i-m-ben-2ca67e.mp3",
 "N|hi i'm mai nice to meet you": "n-hi-i-m-mai-nice-to-meet-you-ae7e70.mp3",
 "N|hobbies": "n-hobbies-0e9822.mp3",
 "N|hobby": "n-hobby-d98445.mp3",
@@ -105,7 +109,10 @@
 "N|i can see my friends": "n-i-can-see-my-friends-64b529.mp3",
 "N|i can sleep": "n-i-can-sleep-52208f.mp3",
 "N|i can swim": "n-i-can-swim-b780b9.mp3",
+"N|i come from krabi": "n-i-come-from-krabi-007ecb.mp3",
 "N|i don't like rainy days": "n-i-don-t-like-rainy-days-f71330.mp3",
+"N|i enjoy reading": "n-i-enjoy-reading-6e73da.mp3",
+"N|i go swimming on weekends": "n-i-go-swimming-on-weekends-6d297d.mp3",
 "N|i go to bed late": "n-i-go-to-bed-late-9d78cb.mp3",
 "N|i have a pet": "n-i-have-a-pet-ab35e3.mp3",
 "N|i have mina": "n-i-have-mina-ca1574.mp3",
@@ -116,7 +123,11 @@
 "N|i like rainy days because i can sleep": "n-i-like-rainy-days-because-i-can-ae07c4.mp3",
 "N|i like soccer because it's exciting": "n-i-like-soccer-because-it-s-excit-dd69db.mp3",
 "N|i like traveling because i can see new places": "n-i-like-traveling-because-i-can-s-50f359.mp3",
+"N|i like watching movies": "n-i-like-watching-movies-bdf405.mp3",
 "N|i listen to music every day": "n-i-listen-to-music-every-day-9d1717.mp3",
+"N|i live in bangkok": "n-i-live-in-bangkok-041534.mp3",
+"N|i love music": "n-i-love-music-f0230b.mp3",
+"N|i major in design": "n-i-major-in-design-07d069.mp3",
 "N|i study": "n-i-study-f3fd53.mp3",
 "N|i study business": "n-i-study-business-8b6ee6.mp3",
 "N|i study design": "n-i-study-design-c35c87.mp3",
@@ -127,9 +138,13 @@
 "N|i think number 1 is false": "n-i-think-number-1-is-false-6b4e9f.mp3",
 "N|i think number 2 is false": "n-i-think-number-2-is-false-ad1832.mp3",
 "N|i think number 3 is false": "n-i-think-number-3-is-false-6e7913.mp3",
+"N|i was born in chiang mai": "n-i-was-born-in-chiang-mai-e97668.mp3",
 "N|i'm": "n-i-m-a6256c.mp3",
+"N|i'm a business student": "n-i-m-a-business-student-a5437d.mp3",
 "N|i'm fine thank you": "n-i-m-fine-thank-you-805952.mp3",
 "N|i'm good": "n-i-m-good-67292d.mp3",
+"N|i'm in the nursing program": "n-i-m-in-the-nursing-program-08e834.mp3",
+"N|i'm studying it": "n-i-m-studying-it-9e144e.mp3",
 "N|i'm tired": "n-i-m-tired-3c82d3.mp3",
 "N|in my free time i like": "n-in-my-free-time-i-like-0b6cc7.mp3",
 "N|in my free time i like cooking": "n-in-my-free-time-i-like-cooking-709937.mp3",
@@ -146,10 +161,15 @@
 "N|it's fun": "n-it-s-fun-90fadb.mp3",
 "N|it's interesting": "n-it-s-interesting-81777f.mp3",
 "N|it's relaxing": "n-it-s-relaxing-35759f.mp3",
+"N|let me introduce myself i'm nick": "n-let-me-introduce-myself-i-m-nick-4360d6.mp3",
 "N|me neither": "n-me-neither-e8328f.mp3",
 "N|me too": "n-me-too-60f734.mp3",
 "N|movies": "n-movies-d54241.mp3",
 "N|music": "n-music-7950b3.mp3",
+"N|my hobby is cooking": "n-my-hobby-is-cooking-ac3333.mp3",
+"N|my home is in songkhla": "n-my-home-is-in-songkhla-0d9e34.mp3",
+"N|my hometown is trang": "n-my-hometown-is-trang-f13906.mp3",
+"N|my major is english": "n-my-major-is-english-fe78f3.mp3",
 "N|my name is": "n-my-name-is-99c2ac.mp3",
 "N|my name is ben": "n-my-name-is-ben-9a388a.mp3",
 "N|my name is dao": "n-my-name-is-dao-bcd22a.mp3",
@@ -157,7 +177,9 @@
 "N|my name is mai": "n-my-name-is-mai-42778c.mp3",
 "N|my name is mina": "n-my-name-is-mina-8568fe.mp3",
 "N|my name is nick": "n-my-name-is-nick-8c67f1.mp3",
+"N|my name is thomas but you can call me tom": "n-my-name-is-thomas-but-you-can-ca-80001d.mp3",
 "N|my name is tom": "n-my-name-is-tom-5bbbc2.mp3",
+"N|my nickname is fon": "n-my-nickname-is-fon-a82626.mp3",
 "N|nice talking to you see you": "n-nice-talking-to-you-see-you-99e096.mp3",
 "N|nice to meet you": "n-nice-to-meet-you-87a54d.mp3",
 "N|nice to meet you too": "n-nice-to-meet-you-too-862ac5.mp3",

@@ -14,7 +14,7 @@
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},
-  {key:'s1', label:'Warm-Up: English Feud'},
+  {key:'s1', label:'Warm-Up'},
   {key:'s2', label:'Point & Say'},
   {key:'s3', label:'Listening: Meet My Friend'},
   {key:'s4', label:'Build Your Introduction'},
@@ -52,7 +52,26 @@ const CRITERIA = [
   'I joined in and tried my best. It is OK to use key words or ask for help.'
 ];
 
-/* ===== Part 1: Warm-Up, English Feud (team alphabet game, 10 to 12 minutes) ===== */
+/* ===== Part 1: Warm-Up (12 minutes). The teacher chooses ONE of two games for each class.
+   Both use slides 3 to 9, so the later slide numbers never change. ===== */
+
+/* Warm-up 1 (Option A): Find Your Conversation Match, with printed A and B cards.
+   The card words are in the printed file, not here, so the slides do not give away the matches. */
+const MATCH = {
+  name: 'Find Your Conversation Match',
+  tagline: 'Stand up. Talk. Find your partner.',
+  example: [{card:'A', say:'Hello!'}, {card:'B', say:'Hi!'}],
+  cardSteps: ['Your teacher gives you one card.', 'Read your card. Practice your words.', 'Do not show your card.'],
+  findSteps: ['Stand up and walk. Ask: "A or B?"', 'Find a classmate with the other letter.', 'A says the words. B answers.', 'Do the words go together? Say: "Yes! We match!"', 'No match? Say: "Sorry!" Find a new classmate.', 'Stand next to your match.'],
+  trio: 'Card with a star? Find 2 classmates with a star. You are a team of 3.',
+  findSeconds: 180,
+  practiceSteps: ['Stay with your match.', 'A says the words. B answers.', 'Say it 2 times. Then change cards and say it again.', 'Try one time with no card.', 'Team of 3: say line 1, line 2, then line 3.'],
+  practiceSeconds: 90,
+  showSteps: ['Some pairs come to the front.', 'Say your words with a clear voice.', 'Class: listen. Then say the words together.'],
+  endSteps: ['Put your two cards together.', 'Give the cards to your teacher.']
+};
+
+/* Optional Warm-up 2 (Option B): English Feud, a team alphabet game. */
 const FEUD = {
   name: 'English Feud',
   tagline: 'The Ultimate Alphabet Challenge!',
@@ -78,7 +97,8 @@ const MINGLE = {
 };
 
 /* ===== Part 2: Point & Say (six picture groups) ===== */
-function pic(word, say, file){ return {word, say, img:file}; }
+/* frame: the sentence the same picture says on the Build slides, when it differs from say. */
+function pic(word, say, file, frame){ return {word, say, img:file, frame:frame || say}; }
 const VOCAB = [
   {key:'greetings', title:'Greetings', items:[
     pic('Hello!', 'Hello!', ART+'hello.svg'),
@@ -86,16 +106,23 @@ const VOCAB = [
     pic('Good afternoon!', 'Good afternoon!', 'efc-u1-afternoon.jpg'),
     pic('Good evening!', 'Good evening!', 'efc-u1-evening.jpg')
   ]},
-  {key:'names', title:'Names', items:['Mina','Ben','Fon','Tom','Dao','Nick'].map(n=>pic(n, `My name is ${n}.`, ART+`face-${n.toLowerCase()}.webp`))},
+  /* Each picture says it a different way. The first one on each slide is the pattern students practice later. */
+  {key:'names', title:'Names', items:[
+    ['Mina','My name is Mina.'],['Ben','Hi! I’m Ben.'],['Fon','My nickname is Fon.'],
+    ['Tom','My name is Thomas, but you can call me Tom.'],['Dao','Everyone calls me Dao.'],['Nick','Let me introduce myself. I’m Nick.']
+  ].map(([n,say])=>pic(n, say, ART+`face-${n.toLowerCase()}.webp`))},
   {key:'hometowns', title:'Hometowns', items:[
-    ['Phuket','phuket'],['Krabi','krabi'],['Trang','trang'],['Bangkok','bangkok'],['Chiang Mai','chiang-mai'],['Songkhla','songkhla']
-  ].map(([w,f])=>pic(w, `I am from ${w}.`, ART+f+'.svg'))},
+    ['Phuket','phuket','I am from Phuket.'],['Krabi','krabi','I come from Krabi.'],['Trang','trang','My hometown is Trang.'],
+    ['Bangkok','bangkok','I live in Bangkok.'],['Chiang Mai','chiang-mai','I was born in Chiang Mai.'],['Songkhla','songkhla','My home is in Songkhla.']
+  ].map(([w,f,say])=>pic(w, say, ART+f+'.svg', `I am from ${w}.`))},
   {key:'majors', title:'University majors', items:[
-    ['tourism','tourism'],['business','business'],['English','english'],['IT','it'],['nursing','nursing'],['design','design']
-  ].map(([w,f])=>pic(w, `I study ${w}.`, ART+f+'.svg'))},
+    ['tourism','tourism','I study tourism.'],['business','business','I’m a business student.'],['English','english','My major is English.'],
+    ['IT','it','I’m studying IT.'],['nursing','nursing','I’m in the nursing program.'],['design','design','I major in design.']
+  ].map(([w,f,say])=>pic(w, say, ART+f+'.svg', `I study ${w}.`))},
   {key:'hobbies', title:'Hobbies', items:[
-    ['football','football'],['music','music'],['cooking','cooking'],['reading','reading'],['swimming','swimming'],['movies','movies']
-  ].map(([w,f])=>pic(w, `In my free time, I like ${w}.`, ART+f+'.svg'))},
+    ['football','football','In my free time, I like football.'],['music','music','I love music.'],['cooking','cooking','My hobby is cooking.'],
+    ['reading','reading','I enjoy reading.'],['swimming','swimming','I go swimming on weekends.'],['movies','movies','I like watching movies.']
+  ].map(([w,f,say])=>pic(w, say, ART+f+'.svg', `In my free time, I like ${w}.`))},
   {key:'closing', title:'Polite endings', items:[
     pic('Nice to meet you!', 'Nice to meet you!', ART+'meet.svg'),
     pic('See you!', 'See you!', ART+'see-you.svg'),

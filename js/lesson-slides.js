@@ -268,7 +268,10 @@
     function hide(){ if(!root) return; stopAll(); if(document.fullscreenElement) document.exitFullscreen(); root.hidden = true; document.body.classList.remove('pr-open'); }
     function reset(){ try{ sessionStorage.removeItem(slideKey); }catch(e){} stopAll(); if(root){ root.querySelector('.pr-stage').innerHTML = ''; who(); } }
 
-    const api = {start, hide, reset, who, paint, check, setClock, answer, count: () => build().length};
+    /* A unit that offers two versions of a part makes the slides again and stays on this slide. */
+    function rebuild(){ slides = null; show(index); }
+
+    const api = {start, hide, reset, who, paint, check, setClock, answer, rebuild, count: () => build().length};
     return api;
   }
 

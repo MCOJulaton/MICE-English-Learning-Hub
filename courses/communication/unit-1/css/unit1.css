@@ -1028,7 +1028,6 @@ button.feud-pick{cursor:pointer;}
 @media (max-width:600px){.feud-board{grid-template-columns:repeat(2,minmax(0,1fr));}.feud-topics{grid-template-columns:1fr;}}
 /* projector canvas, 1600 x 760 */
 .pr.wide .pr-slide.feud-title h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
-.pr.wide .pr-slide.feud-title .feud-stage{height:700px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;}
 .pr.wide .pr-slide .feud-stage{margin-top:10px;padding:18px 24px;}
 .pr.wide .pr-slide .feud-logo{font-size:230px;}
 .pr.wide .pr-slide .feud-tag{font-size:56px;}
@@ -1065,6 +1064,47 @@ button.feud-pick{cursor:pointer;}
 .pr.wide .pr-slide .feud-col button{width:70px;height:60px;font-size:36px;}
 .pr.wide .pr-slide .feud-winner{font-size:62px;margin-top:6px;}
 .pr.wide .pr-slide .feud-board{width:1440px;}
+
+/* ----- Warm-up choice (slide 3) and Find Your Conversation Match ----- */
+.u1-warm{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;}
+.u1-warm span{font-weight:700;font-size:clamp(15px,1.6vw,22px);}
+.u1-warm .pr-btn.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.cm-kicker{margin:0 0 8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFC845;font-size:clamp(14px,1.6vw,26px);}
+.feud-logo.cm-logo span:first-child{font-size:.36em;letter-spacing:.1em;text-align:center;line-height:1.2;}
+.cm-chip{border-radius:14px;padding:10px 22px;font-weight:700;font-size:clamp(16px,2vw,28px);border:3px solid rgba(255,255,255,.75);color:#fff;}
+.cm-chip.a,.cm-lines b.a{background:#B4530F;}
+.cm-chip.b,.cm-lines b.b{background:#0F6E6C;}
+.cm-demo{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,48px);margin-top:18px;}
+.cm-card{display:flex;flex-direction:column;align-items:center;min-width:clamp(140px,18vw,320px);padding:0 0 14px;background:#fff;border:4px solid #B4530F;border-radius:18px;overflow:hidden;font:inherit;color:var(--navy);cursor:pointer;}
+.cm-card b{align-self:stretch;background:#B4530F;color:#fff;padding:6px 14px;font-size:clamp(15px,1.7vw,26px);}
+.cm-card span{font-weight:700;padding:12px 18px 0;font-size:clamp(24px,3.4vw,54px);}
+.cm-card.b{border-color:#0F6E6C;}
+.cm-card.b b{background:#0F6E6C;}
+.cm-card:focus-visible{outline:4px solid var(--teal-light);outline-offset:3px;}
+.cm-star{margin:12px auto 0;max-width:1300px;font-weight:700;color:var(--orange-deep);font-size:clamp(17px,2vw,30px);}
+.cm-lines{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px clamp(20px,4vw,70px);font-weight:700;font-size:clamp(20px,2.8vw,44px);}
+.cm-lines p{margin:0;}
+.cm-lines b{display:inline-block;min-width:1.7em;text-align:center;border-radius:12px;border:3px solid #fff;margin-right:8px;}
+.cm-lines .cm-yes{flex-basis:100%;text-align:center;color:#FFC845;font-family:var(--font-display);font-size:1.5em;}
+.cm-big{margin:0;font-family:var(--font-display);color:#FFC845;font-size:clamp(28px,5vw,84px);}
+.pr.wide .pr-slide .u1-warm{margin-bottom:10px;}
+.pr.wide .pr-slide .u1-warm span{font-size:26px;}
+.pr.wide .pr-slide .u1-warm .pr-btn{font-size:24px;min-height:52px;padding:6px 24px;}
+.pr.wide .pr-slide.feud-title .feud-stage,.pr.wide .pr-slide.cm-title .feud-stage{height:630px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;}
+.pr.wide .pr-slide.cm-title h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+.pr.wide .pr-slide .cm-kicker{font-size:34px;}
+.pr.wide .pr-slide.feud-title .feud-logo{font-size:172px;}
+.pr.wide .pr-slide.feud-title .feud-tag{margin:20px 0;}
+.pr.wide .pr-slide .feud-logo.cm-logo{font-size:188px;}
+.pr.wide .pr-slide.cm-title .feud-tag{margin:20px 0;}
+.pr.wide .pr-slide .cm-chip{font-size:34px;padding:12px 34px;}
+.pr.wide .pr-slide .cm-demo{margin-top:30px;}
+.pr.wide .pr-slide .cm-card{min-width:380px;}
+.pr.wide .pr-slide .cm-card b{font-size:34px;}
+.pr.wide .pr-slide .cm-card span{font-size:72px;}
+.pr.wide .pr-slide .cm-star{font-size:34px;}
+.pr.wide .pr-slide .cm-lines{font-size:50px;width:1400px;}
+.pr.wide .pr-slide .cm-big{font-size:96px;padding:30px 0;}
 
 /* ===================== STUDENT SCREENS LOOK LIKE THE SLIDES =====================
    No white boxes, one big title, large words, and the board's slide number. */
