@@ -132,7 +132,13 @@
         const c = slide.querySelector('[data-count]'); if(!c) return;
         const n = (+c.dataset.n || 0) + 1; c.dataset.n = n; c.textContent = `Listened ${n} ${n===1 ? 'time' : 'times'}`;
       });
-      audio.play().catch(()=>{ const c = slide.querySelector('[data-count]'); if(c) c.textContent = 'The sound did not play. Tap again.'; });
+      /* If a recording cannot play, a button with data-fallback is read by the browser voice instead. */
+      audio.play().catch(err=>{
+        if(err && err.name === 'AbortError') return; /* stopped because another sound started */
+        const c = slide.querySelector('[data-count]');
+        if(c) c.textContent = 'The sound did not play. Tap again.';
+        else if(button.dataset.fallback) speak(button.dataset.fallback);
+      });
     }
 
     function runClock(t){

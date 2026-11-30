@@ -287,12 +287,24 @@ const VoiceEngine = (function(){
     stop(){ window.speechSynthesis.cancel(); playing=false; paused=false; queue=[]; queueIndex=0; onStateChange(); }
   };
 })();
-function speak(text, opts){
+/* Fixed words and sentences have recorded voices (js/efc-voice.js). The browser voice reads
+   only what has no recording (a student's own sentences), or when a recording cannot play. */
+function browserSpeak(items){
   if(!('speechSynthesis' in window)) { alert('Text-to-speech is not supported in this browser.'); return; }
-  VoiceEngine.speakLine(text, opts);
+  if(items.length === 1) VoiceEngine.speakLine(items[0].text, items[0].opts);
+  else VoiceEngine.speakSequence(items);
 }
+function speakItems(items){
+  stopSpeech();
+  if(window.EfcVoice && EfcVoice.play(items, browserSpeak)) return;
+  browserSpeak(items);
+}
+function speak(text, opts){ speakItems([{text, opts}]); }
 
-function stopSpeech(){ if('speechSynthesis' in window) VoiceEngine.stop(); }
+function stopSpeech(){
+  if(window.EfcVoice) EfcVoice.stop();
+  if('speechSynthesis' in window) VoiceEngine.stop();
+}
 
 /* ===================== UNIT 1 HELPERS ===================== */
 function esc(s){

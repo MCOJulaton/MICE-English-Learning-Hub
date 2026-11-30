@@ -292,12 +292,24 @@ const VoiceEngine = (function(){
     stop(){ window.speechSynthesis.cancel(); playing=false; paused=false; queue=[]; queueIndex=0; onStateChange(); }
   };
 })();
-function speak(text, opts){
+/* Fixed words and sentences have recorded voices (js/efc-voice.js). The browser voice reads
+   only what has no recording (a student's own sentences), or when a recording cannot play. */
+function browserSpeak(items){
   if(!('speechSynthesis' in window)) { alert('Text-to-speech is not supported in this browser.'); return; }
-  VoiceEngine.speakLine(text, opts);
+  if(items.length === 1) VoiceEngine.speakLine(items[0].text, items[0].opts);
+  else VoiceEngine.speakSequence(items);
 }
+function speakItems(items){
+  stopSpeech();
+  if(window.EfcVoice && EfcVoice.play(items, browserSpeak)) return;
+  browserSpeak(items);
+}
+function speak(text, opts){ speakItems([{text, opts}]); }
 
-function stopSpeech(){ if('speechSynthesis' in window) VoiceEngine.stop(); }
+function stopSpeech(){
+  if(window.EfcVoice) EfcVoice.stop();
+  if('speechSynthesis' in window) VoiceEngine.stop();
+}
 
 /* ===================== UNIT 2 HELPERS (shared) ===================== */
 function esc(s){
@@ -332,8 +344,7 @@ function chipRow(items){
 
 /* ===================== UNIT 2 HELPERS (chat) ===================== */
 function speakChat(lines){
-  if(!('speechSynthesis' in window)){ alert('Text-to-speech is not supported in this browser.'); return; }
-  VoiceEngine.speakSequence(lines.map(l=>({text:l.text, opts:VOICE[l.who]})));
+  speakItems(lines.map(l=>({text:l.text, opts:VOICE[l.who]})));
 }
 function chatHtml(lines, withRoles){
   return `<div class="u2-chat">${lines.map(l=>`
@@ -381,7 +392,10 @@ const EXTRAS = {
         inp.addEventListener('input', h); inp.addEventListener('change', h);
       });
       upd();
-      document.getElementById('hearMine').addEventListener('click', ()=>{ const m = myChat(); speak(`Do you like ${m.topic || 'music'}? ${m.ans} ${m.add || 'I listen to music every day.'} What about you?`); }); }
+      /* Recorded voice. A typed word with no recording is left for the student to say. */
+      document.getElementById('hearMine').addEventListener('click', ()=>{ const m = myChat(), known = t => window.EfcVoice && EfcVoice.find(t);
+        const ask = `Do you like ${m.topic || 'music'}?`, add = m.add || 'I listen to music every day.';
+        speakItems([...(known(ask) ? [ask] : ['Do you like...?', '...']), m.ans, known(add) ? add : '...', 'What about you?'].map(text => ({text}))); }); }
   }, {
     title: 'Sound tips',
     body: ()=> `<div class="u2-tip"><b>Words join together</b><p>${esc(SOUND_TIPS.linkingNote)}</p>${SOUND_TIPS.linking.map(l=>`<div class="u2-contr"><span>${esc(l.full)}</span><b>→</b><span class="u2-short">${esc(l.fast)}</span>${sayBtn(l.ex)}</div>`).join('')}</div><div class="u2-tip"><b>Important words</b><p>${esc(SOUND_TIPS.stress.note)}</p><div class="u2-stress">${esc(SOUND_TIPS.stress.text)} ${sayBtn(SOUND_TIPS.stress.text)}</div></div>`

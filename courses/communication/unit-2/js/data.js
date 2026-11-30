@@ -9,8 +9,8 @@
    say your name, chat, say goodbye. No paper. Heard live or recorded on video.
    The four success criteria are the SAME in the cover objectives, the peer
    checklist, the self-check and the teacher's checklist.
-   A1 American English, no dashes. The computer voice is the browser's own
-   text-to-speech. OPTIONAL items are extra practice and never needed.
+   A1 American English, no dashes. Words and sentences have recorded voices
+   (js/efc-voice.js); the browser voice is the backup. OPTIONAL items are extra practice and never needed.
    Classroom slides: present.js. Teacher notes and answer keys for marking are
    private files, not part of the website. */
 

@@ -9,7 +9,7 @@
 
   const h = s => esc(s);
   const img = (file, alt) => `<img src="${IMG + file}" alt="${h(alt || '')}">`;
-  const say = (text, label, cls, pitch) => `<button type="button" class="pr-btn ${cls || 'ghost'}" data-say="${h(text)}"${pitch ? ` data-pitch="${pitch}"` : ''}>${icon('headphones',{size:22})} ${h(label || 'Hear it')}</button>`;
+  const say = (text, label) => `<button type="button" class="pr-btn ghost" data-say="${h(text)}">${icon('headphones',{size:22})} ${h(label || 'Hear it')}</button>`;
   const chips = items => `<div class="pr-chips">${items.map(a=>`<button type="button" class="pr-chip" data-say="${h(a)}">${h(a)}</button>`).join('')}</div>`;
   const guideLines = mode => mode === 'hide' ? '<p class="pr-hidden">No words. You can do it!</p>'
     : `<div class="pr-talk">${CONVERSATION.map(l=>`<div class="pr-line ${l.who==='B' ? 'b' : l.who==='A' ? 'a' : 'both'}"><b>${l.who}</b><span>${h(mode==='keys' ? l.key : l.say)}</span></div>`).join('')}</div>`;
@@ -20,9 +20,18 @@
     const f = getS('fields', {});
     return {greet: f['mine.greet'] || 'morning', name: f['mine.name'] || Progress.firstName || '', from: f['mine.from'] || '', study: f['mine.study'] || '', like: f['mine.like'] || ''};
   }
-  function mySentences(blank){
-    const m = mine(), b = blank || '___';
+  function mySentences(){
+    const m = mine(), b = '___';
     return [`Hello! Good ${m.greet}!`, `My name is ${m.name || b}.`, `I am from ${m.from || b}.`, `I study ${m.study || b}.`, `In my free time, I like ${m.like || b}.`, 'Nice to meet you!'];
+  }
+
+  /* "Hear it" for that introduction, in the recorded voice. A word with no recording (a name, or a
+     typed word) is not read: the voice says the start of the sentence and waits for the student. */
+  function myRecording(){
+    const m = mine();
+    const line = (start, word) => word && window.EfcVoice && EfcVoice.find(`${start} ${word}.`) ? [`${start} ${word}.`] : [`${start}...`, '...'];
+    return ['Hello!', `Good ${m.greet}!`, ...line('My name is', m.name), ...line('I am from', m.from), ...line('I study', m.study),
+      ...line('In my free time, I like', m.like), 'Nice to meet you!'].map(text => ({text}));
   }
 
   /* ----- Part 1: English Feud, a game show with a live scoreboard -----
@@ -156,7 +165,7 @@
     add(3, 'Listen two times', `<button type="button" class="pr-play" data-audio="${MEET_FRIEND.audio}">${icon('play',{size:44})}<span>Play</span></button><p class="pr-big" data-count>Listened 0 times</p><ol class="pr-steps">${MEET_FRIEND.questions.map(q=>`<li>${h(q.q)}</li>`).join('')}</ol>`);
     MEET_FRIEND.questions.forEach((q,i) => add(3, `Question ${i+1}`, `<p class="pr-big">${h(q.q)}</p>${W.choices(`mf${i}`, q.options.map(h), q.correct)}<div class="pr-row"><button type="button" class="pr-btn ghost" data-audio="${MEET_FRIEND.audio}">${icon('play',{size:22})} Listen again</button><button type="button" class="pr-btn" data-reveal>Show answer</button></div>`));
     add(3, 'Read and listen', `<p class="pr-big" data-myscore></p><div class="pr-script" data-script hidden>${MEET_FRIEND.lines.map(l=>`<p><b>${h(l.who)}:</b> ${h(l.say)}</p>`).join('')}</div><div class="pr-row"><button type="button" class="pr-btn" data-audio="${MEET_FRIEND.audio}">${icon('play',{size:22})} Play again</button></div>`);
-    WHO_TALKING.forEach((r,i) => add(3, `Who’s talking? ${i+1}`, `<div class="pr-row">${say(r.say, 'Listen', 'listen', r.pitch)}</div>${W.choices(`wt${i}`, r.options.map(o=>`<strong>${h(o.name)}</strong>${o.from ? '<br>From: '+h(o.from) : ''}${o.study ? '<br>Studies: '+h(o.study) : ''}${o.fact ? '<br>'+h(o.fact) : ''}`), r.correct)}${W.reveal()}<p class="pr-said pr-after">${h(r.say)}</p>`));
+    WHO_TALKING.forEach((r,i) => add(3, `Who’s talking? ${i+1}`, `<div class="pr-row"><button type="button" class="pr-btn" data-audio="${r.audio}" data-fallback="${h(r.say)}">${icon('headphones',{size:22})} Listen</button></div>${W.choices(`wt${i}`, r.options.map(o=>`<strong>${h(o.name)}</strong>${o.from ? '<br>From: '+h(o.from) : ''}${o.study ? '<br>Studies: '+h(o.study) : ''}${o.fact ? '<br>'+h(o.fact) : ''}`), r.correct)}${W.reveal()}<p class="pr-said pr-after">${h(r.say)}</p>`));
 
     add(4, 'Listen and repeat', `<div class="pr-frames">${MODEL_INTRO.map((l,i)=>`<button type="button" class="pr-frame" data-say="${h(l)}"><b>${i+1}</b><span>${h(l)}</span></button>`).join('')}</div>`);
     add(4, 'Build your introduction', `<div class="pr-frames">${FRAMES.map((f,i)=>`<button type="button" class="pr-frame" data-say="${h(f.say)}"><b>${i+1}</b><span>${h(f.frame)}</span></button>`).join('')}</div><div class="pr-row pr-mine">${FRAMES[0].choices.map(c=>`<button type="button" class="pr-btn ghost" data-greet="${h(c)}">${h(c)}</button>`).join('')}${W.field('mine.name', 'My name is', 'Type your name')}</div>`, {tight:true});
@@ -255,7 +264,7 @@
     if(d.vocab){ const seen = new Set(getS('vocabSeen', [])); seen.add(d.vocab); setS('vocabSeen', [...seen]); check(); return false; }
     if(d.word){ const f = getS('fields', {}); f[`mine.${d.word}`] = d.val; setS('fields', f); deck.paint(); return false; }
     if(d.greet){ const f = getS('fields', {}); f['mine.greet'] = d.greet; setS('fields', f); deck.paint(); speak(`Good ${d.greet}!`); return true; }
-    if(d.hearmine !== undefined){ speak(mySentences('blank').join(' ')); return true; }
+    if(d.hearmine !== undefined){ speakItems(myRecording()); return true; }
     if(d.words !== undefined){
       const g = slide.querySelector('.pr-grid'); const hidden = g.classList.toggle('hide-words');
       t.textContent = hidden ? 'Show words' : 'Hide words';

@@ -151,15 +151,16 @@ const MEET_FRIEND = {
     {who:'Kate', say:'What do you like?'}, {who:'Sam', say:'I like music.'}
   ]
 };
-/* Who's Talking? The computer voice reads an introduction. Options differ by one detail. */
+/* Who's Talking? Each person has a recorded voice (ElevenLabs); the browser voice reads
+   the words only if a recording cannot play. Options differ by one detail. */
 const WHO_TALKING = [
-  {say:'Hello, my name is Ben. I’m from Phuket. I study tourism.', pitch:0.8,
+  {say:'Hello, my name is Ben. I’m from Phuket. I study tourism.', audio:'../../../assets/audio/efc-u1/whos-talking-ben.mp3',
     options:[{name:'Ben', from:'Phuket', study:'tourism'},{name:'Ben', from:'Phuket', study:'business'},{name:'Ben', from:'Krabi', study:'tourism'}], correct:0, key:['Ben','Phuket','tourism']},
-  {say:'Good morning. I’m Anna. I’m from Germany. I study English.', pitch:1.1,
+  {say:'Good morning. I’m Anna. I’m from Germany. I study English.', audio:'../../../assets/audio/efc-u1/whos-talking-anna.mp3',
     options:[{name:'Anna', from:'Germany', study:'art'},{name:'Anna', from:'Germany', study:'English'},{name:'Anna', from:'Japan', study:'English'}], correct:1, key:['Anna','Germany','English']},
-  {say:'Hi! I’m Tom. I have two dogs. I can play the guitar.', pitch:0.8,
+  {say:'Hi! I’m Tom. I have two dogs. I can play the guitar.', audio:'../../../assets/audio/efc-u1/whos-talking-tom.mp3',
     options:[{name:'Tom', from:'', study:'', fact:'two cats, guitar'},{name:'Tom', from:'', study:'', fact:'two dogs, piano'},{name:'Tom', from:'', study:'', fact:'two dogs, guitar'}], correct:2, key:['two dogs','guitar']},
-  {say:'Good evening. My name is Fon. I’m from Hat Yai. I speak three languages.', pitch:1.1,
+  {say:'Good evening. My name is Fon. I’m from Hat Yai. I speak three languages.', audio:'../../../assets/audio/efc-u1/whos-talking-fon.mp3',
     options:[{name:'Fon', from:'Hat Yai', study:'', fact:'2 languages'},{name:'Fon', from:'Hat Yai', study:'', fact:'3 languages'},{name:'Fon', from:'Hua Hin', study:'', fact:'3 languages'}], correct:1, key:['Hat Yai','three languages']}
 ];
 
