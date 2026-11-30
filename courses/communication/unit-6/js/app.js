@@ -691,7 +691,7 @@ function renderS5(){
     <div id="s5win" class="feedback show good" style="display:none;margin-top:14px;">You completed the conversation!</div>
   </div>
   <div class="panel">
-    <h3 class="u6-h3">Part B: Menu Maths</h3>
+    <h3 class="u6-h3">Part B: Menu Math</h3>
     <p class="section-sub" style="margin-top:0;">Look at the order. What is the total? Then say it: "That is ___ baht."</p>
     <div id="mathsBox"></div>
     <div class="u6-score" id="mathsScore"></div>
@@ -724,7 +724,7 @@ function wireS5(){
   function showRound(){
     if(ri >= rounds.length){
       box.innerHTML = '';
-      document.getElementById('mathsScore').textContent = `Menu Maths: ${good} / ${rounds.length}`;
+      document.getElementById('mathsScore').textContent = `Menu Math: ${good} / ${rounds.length}`;
       bDone = true; finish(); return;
     }
     const r = rounds[ri], total = r.a.price + r.b.price;

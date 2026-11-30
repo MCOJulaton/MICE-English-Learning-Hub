@@ -59,7 +59,7 @@ const GUIDING_PHRASES = [
   'An interesting fact about this is...',
   'I would like to share a quick story about...',
   'Before we move on, are there any questions?',
-  'Let us now make our way towards...'
+  'Let us now make our way toward...'
 ];
 
 /* Section 3 — Reading: Sample Commentary, Old Town Phuket Wellness Route */
@@ -108,7 +108,7 @@ const LISTEN = {
     {who:'Nook', kind:'staff', text:'Let us start right here in our Wellness Garden. As you can see, it is filled with tropical plants, water features, and hundreds of orchids. We designed this space for guests to slow down and reconnect with nature. Many guests come here each morning simply to sit quietly and breathe fresh air.'},
     {who:'Tourist 2', kind:'delegate', text:'What is that tree with the purple flowers?'},
     {who:'Nook', kind:'staff', text:'Excellent question! That is a jacaranda tree. It has been here since the resort first opened 15 years ago. It blooms every year in this season and has become one of our most beloved landmarks. Guests love to take photographs here.'},
-    {who:'Nook', kind:'staff', text:'Now, let us move towards the spa and treatment center. Please follow me along this shaded walkway, and notice how the air becomes cooler and more peaceful as we approach.'},
+    {who:'Nook', kind:'staff', text:'Now, let us move toward the spa and treatment center. Please follow me along this shaded walkway, and notice how the air becomes cooler and more peaceful as we approach.'},
     {who:'Nook', kind:'staff', text:'Here we are! Our spa offers 25 different treatments, all using natural ingredients, many grown right here in our herbal garden. I strongly recommend booking at least 24 hours in advance for popular treatments like the herbal compress and traditional Thai massage.'},
     {who:'Tourist 3', kind:'delegate', text:'Can we book a treatment today even though we just arrived?'},
     {who:'Nook', kind:'staff', text:'Absolutely! Same-day bookings are welcome, just visit the reception desk and they will do their very best to accommodate you. The front desk opens at 7 a.m. and our last treatment appointment is at 8 p.m.'},

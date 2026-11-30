@@ -655,7 +655,7 @@ function wireS7(){
       const box = document.getElementById('s7rehearse');
       box.style.display = '';
       box.innerHTML = `<h3 class="step-title">Peer rehearsal checklist</h3>
-        <p class="section-sub" style="margin:4px 0 12px;">Present to another group. They tick each item they see and hear.</p>
+        <p class="section-sub" style="margin:4px 0 12px;">Present to another group. They check each item they see and hear.</p>
         ${REHEARSAL_CHECKS.map((c,i)=>`<div class="present-step" data-reh="${i}" role="button" tabindex="0" aria-pressed="false"><div class="present-num">${i + 1}</div><div class="present-text"><b>${c}</b></div><div class="present-check" aria-hidden="true">✓</div></div>`).join('')}`;
       toggleList('#s7rehearse [data-reh]', 'reh', ()=>{});
       markActivityComplete('s8', {completionStatus:'completed', score:`${s}/${rounds.length}`});

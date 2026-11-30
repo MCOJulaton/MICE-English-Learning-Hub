@@ -284,6 +284,11 @@ const VoiceEngine = (function(){
       queueIndex = 0; playing = true; paused = false; onStateChange();
       playNext();
     },
+    speakSequence(items){
+      this.stop();
+      queue = items; queueIndex = 0; playing = true; paused = false; onStateChange();
+      playNext();
+    },
     stop(){ window.speechSynthesis.cancel(); playing=false; paused=false; queue=[]; queueIndex=0; onStateChange(); }
   };
 })();

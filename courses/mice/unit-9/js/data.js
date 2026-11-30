@@ -526,8 +526,8 @@ const CASE_FILES = [
     facts: [
       {k:'Staff', v:'Only three staff members are at the booth.'},
       {k:'Visitor 1', v:'Wants a very cheap backpacking trip.'},
-      {k:'Visitor 2', v:'Wants a luxury wellness holiday.'},
-      {k:'Visitor 3', v:'Wants a family holiday with children.'},
+      {k:'Visitor 2', v:'Wants a luxury wellness vacation.'},
+      {k:'Visitor 3', v:'Wants a family vacation with children.'},
       {k:'Visitor 4', v:'A university student who wants an internship.'},
       {k:'Visitor 5', v:'A corporate travel manager who seems interested.'},
       {k:'Visitor 6', v:'Wants a medical treatment your company does not provide.'},

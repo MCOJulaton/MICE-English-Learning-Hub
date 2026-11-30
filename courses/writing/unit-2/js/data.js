@@ -613,14 +613,14 @@ const UNIT = {
               why: 'A sentence starts with a capital letter.'
             },
             {
-              lead: 'We played football yesterday?   [P]',
+              lead: 'We played soccer yesterday?   [P]',
               q: 'Which sentence is correct?',
               options: [
-                'We played football yesterday.',
-                'We play football yesterday.',
-                'We played football, yesterday?'
+                'We played soccer yesterday.',
+                'We play soccer yesterday.',
+                'We played soccer, yesterday?'
               ],
-              answer: 'We played football yesterday.',
+              answer: 'We played soccer yesterday.',
               why: 'A statement ends with a period.'
             },
             {

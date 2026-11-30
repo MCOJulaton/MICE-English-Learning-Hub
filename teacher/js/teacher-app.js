@@ -3631,7 +3631,7 @@ async function renderUnitActivity(){
     <main class="teacher-main">
       <nav class="crumbs"><a href="#/">Dashboard</a> <span>&rsaquo;</span> <span>Unit Activity</span></nav>
       <h1>Unit Activity</h1>
-      <p class="field-hint">Choose a unit to see what each student finished and their latest score. Scores show as the student's result (for example 4/5). A tick means the activity was completed with no score. Only work done since this feature went live appears here. Your Google Sheet keeps every try.</p>
+      <p class="field-hint">Choose a unit to see what each student finished and their latest score. Scores show as the student's result (for example 4/5). A check mark means the activity was completed with no score. Only work done since this feature went live appears here. Your Google Sheet keeps every try.</p>
       <div class="ua-pick"><label class="dl-field"><span>Unit</span><select id="uaUnit">${optionHtml}</select></label><button type="button" class="btn-ghost btn-small" id="uaReload">Refresh</button></div>
       <div id="uaBody"><p class="field-hint">Loading…</p></div>
     </main>`;
@@ -3971,7 +3971,7 @@ async function renderGradebookImport(){
       <label class="gb-check"><input type="checkbox" id="gbAtt"${opts.att ? ' checked' : ''}> <b>Attendance</b>: classes held, present, absent, excused, and the dates they were absent</label>
       <label class="gb-check"><input type="checkbox" id="gbStatus"${opts.status ? ' checked' : ''}> Also show the absence status written in your sheet</label>
       ${Array.from(groups.entries()).map(([g, its], gi) => `<div class="gb-group"><div class="gb-gtitle">${escHtml(g)}</div>${its.map(it => `<label class="gb-check"><input type="checkbox" data-key="${escHtml(it.key)}"${opts.items[it.key] ? ' checked' : ''}> ${escHtml(it.name)}${it.max != null ? ' <em>/ ' + it.max + '</em>' : ''}</label>`).join('')}</div>`).join('')}
-      <p class="field-hint">Midterm and Final exam points are ticked for you. Tick quizzes and tasks when you want students to see them. Points are shown as plain numbers (for example 38 / 50), with no percentages and no letter grades.</p>
+      <p class="field-hint">Midterm and Final exam points are already checked for you. Check the quizzes and tasks when you want students to see them. Points are shown as plain numbers (for example 38 / 50), with no percentages and no letter grades.</p>
       <p><button type="button" class="btn-primary" id="gbPublish">Publish to students</button> <button type="button" class="btn-ghost" id="gbHide">Hide everything from students</button></p>
       ${msg ? `<div class="${bad ? 'signin-error' : 'mk-reach ok'}">${escHtml(msg)}</div>` : ''}`;
     document.getElementById('gbAtt').addEventListener('change', e => { opts.att = e.target.checked; });

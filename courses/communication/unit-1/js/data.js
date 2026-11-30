@@ -87,7 +87,7 @@ const FEUD = {
 };
 const MINGLE = {
   steps: [
-    'Stand up with your phone or notebook put away.',
+    'Put away your phone and notebook. Stand up.',
     'Walk to a classmate you do not know well.',
     'Say: "Hello! I’m ___." Then wave or shake hands.',
     'Say: "Nice to meet you." Your classmate says it, too.',
@@ -120,8 +120,8 @@ const VOCAB = [
     ['IT','it','I’m studying IT.'],['nursing','nursing','I’m in the nursing program.'],['design','design','I major in design.']
   ].map(([w,f,say])=>pic(w, say, ART+f+'.svg', `I study ${w}.`))},
   {key:'hobbies', title:'Hobbies', items:[
-    ['football','football','In my free time, I like football.'],['music','music','I love music.'],['cooking','cooking','My hobby is cooking.'],
-    ['reading','reading','I enjoy reading.'],['swimming','swimming','I go swimming on weekends.'],['movies','movies','I like watching movies.']
+    ['playing soccer','football','In my free time, I like playing soccer.'],['listening to music','music','I love music.'],['cooking','cooking','My hobby is cooking.'],
+    ['reading','reading','I enjoy reading.'],['swimming','swimming','I go swimming on weekends.'],['watching movies','movies','I like watching movies.']
   ].map(([w,f,say])=>pic(w, say, ART+f+'.svg', `In my free time, I like ${w}.`))},
   {key:'closing', title:'Polite endings', items:[
     pic('Nice to meet you!', 'Nice to meet you!', ART+'meet.svg'),
@@ -168,7 +168,7 @@ const MEET_FRIEND = {
     {q:'What is the man’s name?', options:['Tom','Sam','Ben'], correct:1},
     {q:'Where is Sam from?', options:['Trang','Phuket','Krabi'], correct:0},
     {q:'What does Sam study?', options:['tourism','business','English'], correct:2},
-    {q:'What does Sam like?', options:['football','music','cooking'], correct:1},
+    {q:'What does Sam like?', options:['soccer','music','cooking'], correct:1},
     {q:'What does Kate say at the end?', options:['Good night.','See you tomorrow.','Nice to meet you too.'], correct:2}
   ],
   moreAudio: '../../../assets/audio/efc-u1/kate-questions.mp3',
@@ -197,18 +197,18 @@ const FRAMES = [
   {key:'name', frame:'My name is ___.', say:'My name is Mai.'},
   {key:'from', frame:'I am from ___.', say:'I am from Krabi.', pics:'hometowns'},
   {key:'study', frame:'I study ___.', say:'I study business.', pics:'majors'},
-  {key:'like', frame:'In my free time, I like ___.', say:'In my free time, I like music.', pics:'hobbies'},
+  {key:'like', frame:'In my free time, I like ___.', say:'In my free time, I like listening to music.', pics:'hobbies'},
   {key:'close', frame:'Nice to meet you!', say:'Nice to meet you!'}
 ];
 const BECAUSE = {frame:'I like ___ because it is ___.', say:'I like music because it is fun.', words:['fun','relaxing','exciting','interesting']};
-const MODEL_INTRO = ['Hello! Good morning!', 'My name is Mai.', 'I am from Krabi.', 'I study business.', 'In my free time, I like music.', 'Nice to meet you!'];
+const MODEL_INTRO = ['Hello! Good morning!', 'My name is Mai.', 'I am from Krabi.', 'I study business.', 'In my free time, I like listening to music.', 'Nice to meet you!'];
 const KEYWORDS = ['Hello', 'name', 'from', 'study', 'free time', 'Nice to meet you'];
 /* Build it: tap the words in order, then say the sentence out loud. */
 const BUILD_IT = [
   {words:['My','name','is','Mai.'], answer:'My name is Mai.'},
   {words:['I','am','from','Phuket.'], answer:'I am from Phuket.'},
   {words:['I','study','English.'], answer:'I study English.'},
-  {words:['In','my','free','time,','I','like','music.'], answer:'In my free time, I like music.'},
+  {words:['In','my','free','time,','I','like','listening','to','music.'], answer:'In my free time, I like listening to music.'},
   {words:['Nice','to','meet','you!'], answer:'Nice to meet you!'}
 ];
 const SOUND_TIPS = {
@@ -233,7 +233,7 @@ const FUN_FACT_FRAME = 'A fun fact about me: I ___.';
 const WORD_BANK = [
   {group:'I have ...', items:['a cat','a dog','two sisters','a brother','a big family']},
   {group:'I can ...', items:['swim','cook','sing','dance','draw','play the guitar','speak 2 languages']},
-  {group:'I like ...', items:['coffee','music','football','cats','spicy food']},
+  {group:'I like ...', items:['coffee','music','soccer','cats','spicy food']},
   {group:'I live ...', items:['in Phuket','near the beach','with my family']}
 ];
 const TRUE_FALSE_GAME = {
@@ -260,7 +260,7 @@ const CARD_GAME = {
   checker: 'No card? You are a checker. Listen to a group. Say "Correct!" or "Try again." Next game, take a card.',
   helpers: ['Who has Mina?', 'I have Mina!', 'You are number 2.', 'I am after you.'],
   /* On-screen practice before the real cards. */
-  practice: {face:ART+'face-mina.webp', lines:['Hello! Good morning!','My name is Mina.','I am from Krabi.','I study tourism.','In my free time, I like football.','Nice to meet you!']}
+  practice: {face:ART+'face-mina.webp', lines:['Hello! Good morning!','My name is Mina.','I am from Krabi.','I study tourism.','In my free time, I like playing soccer.','Nice to meet you!']}
 };
 
 /* ===== Part 6: Meet Your Classmates ===== */
@@ -312,7 +312,7 @@ const SELF_KEYWORDS = [
   {key:'k4', label:'I like', ph:'music'}
 ];
 const FIND_SOMEONE = {
-  intro: 'You get a printed paper from your teacher. Walk around. Ask questions. Write a name.',
+  intro: 'Your teacher gives you a worksheet. Walk around. Ask questions. Write a name.',
   questions: [
     {q:'Do you have a pet?', yes:'Yes, I do.', no:'No, I don’t.'},
     {q:'Can you swim?', yes:'Yes, I can.', no:'No, I can’t.'},

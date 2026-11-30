@@ -108,7 +108,7 @@ const UNIT = {
           whyOk: 'These three sentences are about work and the verbs are correct.',
           options: [
             { t: 'I answer the phone.', ok: true },
-            { t: 'I play football every night.', ok: false },
+            { t: 'I play soccer every night.', ok: false },
             { t: 'I welcome guests.', ok: true },
             { t: 'I answers the phone.', ok: false },
             { t: 'I check emails.', ok: true },

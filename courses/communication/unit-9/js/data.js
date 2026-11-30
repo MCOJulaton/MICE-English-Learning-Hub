@@ -113,7 +113,7 @@ const PRONOUN_SENTENCE_PRACTICE = [
   {statement:'Somchai and Pim are good dancers.', a:'I agree. They practice every weekend.', b:'I agree. Them practice every weekend.', correct:'a'},
   {statement:'Fast food is good for you.', a:'I disagree. Doctors always warn I about it.', b:'I disagree. Doctors always warn me about it.', correct:'b'},
   {statement:'Teachers should give more homework.', a:'I don\'t agree. Teachers shouldn\'t give we more work.', b:'I don\'t agree. Teachers shouldn\'t give us more work.', correct:'b'},
-  {statement:'Somchai is a great football player.', a:'Definitely. Everyone respects him.', b:'Definitely. Everyone respects he.', correct:'a'},
+  {statement:'Somchai is a great soccer player.', a:'Definitely. Everyone respects him.', b:'Definitely. Everyone respects he.', correct:'a'},
   {statement:'My classmates are unfriendly.', a:'Not really. I enjoy talking to they.', b:'Not really. I enjoy talking to them.', correct:'b'},
   {statement:'Nok is difficult to work with.', a:'I don\'t think that\'s true. Everyone likes her.', b:'I don\'t think that\'s true. Everyone likes she.', correct:'a'}
 ];

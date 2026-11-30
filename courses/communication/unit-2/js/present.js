@@ -40,7 +40,7 @@
 
     ['a','b'].forEach((k,n)=> add(3, `Chat ${k.toUpperCase()}`, `${play(`data-chat="${k}"`)}<p class="pr-big">Friendly or awkward?</p>${W.choices(`ab${n}`, AB, n ? 0 : 1, 'two', false)}${W.reveal()}`));
     add(3, 'What is better?', `<div class="pr-two wideleft">${chat(CHAT_B, true)}<div class="pr-answer">${W.list(BETTER)}</div></div>${W.reveal()}`, {tight:true});
-    add(3, 'Food chat', `${play('data-chat="food"')}<p class="pr-big">Listen. Hear one line:</p><div class="pr-row">${CHATS[0].lines.map((l,i)=>`<button type="button" class="pr-num" data-line="${i}">${i+1}</button>`).join('')}</div>`);
+    add(3, 'Food chat', `${play('data-chat="food"')}<p class="pr-big">Tap a number to hear one line.</p><div class="pr-row">${CHATS[0].lines.map((l,i)=>`<button type="button" class="pr-num" data-line="${i}">${i+1}</button>`).join('')}</div>`);
     CHATS[0].tasks.forEach((task,i)=>{ const l = CHATS[0].lines[task.correct]; add(3, `Food chat: question ${i+1}`, `<p class="pr-huge small">${h(task.q)}</p>${W.choices(`ft${i}`, foodNumbers(CHATS[0]), task.correct, 'nums', false)}<div class="pr-answer"><p class="pr-big">Line ${task.correct+1}: ${h(l.who)}: ${h(l.text)}</p></div><div class="pr-row"><button type="button" class="pr-btn ghost" data-chat="food">${icon('play',{size:22})} Listen again</button><button type="button" class="pr-btn" data-reveal>Show answer</button></div>`); });
     REACTION_LISTEN.forEach((r,i)=> add(3, `Reaction ${i+1}`, `${play(`data-react="${i}"`, 'Listen')}${W.choices(`rl${i}`, r.options.map(h), r.correct)}${W.reveal()}<p class="pr-said pr-after">${h(r.say)}</p>`));
 

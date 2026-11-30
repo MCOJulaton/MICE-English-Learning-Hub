@@ -100,7 +100,7 @@
     if (name.split(/\s+/).length < 2) return showIntro('Write your first name and your last name, with a space between them.', keep);
     if (!isLocal && !MakeupLive.isOpen(SET)) return showClosed();
     if (!isLocal && !(await MakeupLive.checkCode(code, SET))) return showIntro('The access code is not correct. Ask your teacher.', keep);
-    if (!document.getElementById('honor').checked) return showIntro('Please tick the box to promise to follow the rules.', keep);
+    if (!document.getElementById('honor').checked) return showIntro('Please check the box to promise to follow the rules.', keep);
     { const b = document.getElementById('startBtn'); if (b) { b.disabled = true; b.textContent = 'STARTING…'; } }
     if ((await claimStart(sid, name)) === 'taken') return showIntro('This Student ID already started this quiz. If you need another try, ask your teacher.', keep);
     S = { sid, name, minutes: SET.minutes, startedAt: Date.now(), partIdx: 0, answers: {}, integrity: { leaves: 0, leaveSec: 0, paste: 0, keys: {}, partSec: {} }, partStart: Date.now(), submitted: false };

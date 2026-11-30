@@ -1068,7 +1068,7 @@ function renderS6b(){
 
   <div class="panel">
     <h3 style="font-size:15px;color:var(--navy);">3. Consider the Constraints</h3>
-    <p style="color:var(--muted);font-size:13px;margin-top:4px;">Tick each one off once you've read it.</p>
+    <p style="color:var(--muted);font-size:13px;margin-top:4px;">Check each one off after you read it.</p>
     <div style="margin-top:10px;">${constraintsList}</div>
   </div>
 
@@ -1208,7 +1208,7 @@ function wireS6b(){
     }
     if(s6bAnswered.size < S6B_CHECK_QUESTIONS.length || readConstraints.size < CONSTRAINTS.length){
       fb.className = 'feedback show meh';
-      fb.textContent = "This day plan works! Before it counts as complete, answer the Quick Check above and tick off all the constraints.";
+      fb.textContent = "This day plan works! Before it counts as complete, answer the Quick Check above and check off all the constraints.";
       return;
     }
     fb.className = 'feedback show good';

@@ -71,7 +71,7 @@ const UNIT = {
       hint: 'Not this one. Listen again slowly. What is the question about?',
       items: [
         { say: 'Tell me about yourself.', q: 'What is the best answer?', options: ['My name is Nok. I study business. I like talking to people.', 'Yes, I do. I like it very much, and I thank you.', 'The weather is hot today, and the sky is very blue.'], answer: 'My name is Nok. I study business. I like talking to people.', why: 'It tells about you in full sentences.' },
-        { say: 'What experience do you have?', q: 'What is the best answer?', options: ['I worked at a cafe for one year.', 'I like pizza and football.', 'No, thank you.'], answer: 'I worked at a cafe for one year.', why: 'It talks about experience.' },
+        { say: 'What experience do you have?', q: 'What is the best answer?', options: ['I worked at a cafe for one year.', 'I like pizza and soccer.', 'No, thank you.'], answer: 'I worked at a cafe for one year.', why: 'It talks about experience.' },
         { say: 'When can you start?', q: 'What is the best answer?', options: ['I can start next Monday.', 'I am a student at the university.', 'It costs 200 baht for each box.'], answer: 'I can start next Monday.', why: 'It answers when.' },
         { say: 'Do you have any questions for me?', q: 'What is the best answer?', options: ['Yes. What are the working hours?', 'I am sorry, I cannot come.', 'Please send an email.'], answer: 'Yes. What are the working hours?', why: 'It asks a question about the job.' }
       ]

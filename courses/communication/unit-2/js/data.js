@@ -59,7 +59,7 @@ const STAND_UP = {
 /* ===== Section 2: The Small Talk Pattern ===== */
 const PATTERN = [
   {key:'ASK', name:'Ask', ex:'Do you like music?', note:'Start with a question.'},
-  {key:'ANSWER', name:'Answer', ex:'Yes, I do.', note:'Use a full, short answer.'},
+  {key:'ANSWER', name:'Answer', ex:'Yes, I do.', note:'Do not say only "Yes." Say "Yes, I do."'},
   {key:'ADD', name:'Add', ex:'I listen to music every day.', note:'Give one more idea. This keeps the chat alive.'},
   {key:'ASKBACK', name:'Ask back', ex:'What about you?', note:'Give the question back.'}
 ];
@@ -200,7 +200,7 @@ const LADDER_CHAT = [
 ];
 const ECHO_RACE = {
   steps: [
-    'Make 2 teams. Your teacher says a question, and Team 1 answers together.',
+    'Make 2 teams. Your teacher asks a question, and Team 1 answers together.',
     'Team 1 must ANSWER and ADD one more idea.',
     'Then Team 1 asks back: "What about you?" Team 2 answers and adds.',
     'Give 1 point for a full answer, 1 point for adding an idea, and 1 point for asking back.',

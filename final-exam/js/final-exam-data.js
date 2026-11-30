@@ -72,7 +72,7 @@ const FINAL_EXAM_COURSES = [
         pill: 'Part 4 · 5 points', title: 'Put the sentence in order',
         body: `<div class="fe-actions">${feAct('Look', 'at the four parts.')}${feAct('Write', '1, 2, 3, 4 in the boxes.', 'teal')}${feBoxes()}${feAct('Make', 'ONE sentence. Number 1 is first.')}</div>`,
         example: feExample('Example (not on the exam)', `<p class="fe-hint" style="margin-top:6px">On the paper:</p><p class="fe-order">1. <span class="fe-box"></span> after lunch. <span class="fe-box"></span> I will <span class="fe-box"></span> back <span class="fe-box"></span> call&nbsp;you</p><p class="fe-hint">Your answer:</p><p class="fe-order">1. <span class="fe-box">4</span> after lunch. <span class="fe-box">1</span> I will <span class="fe-box">3</span> back <span class="fe-box">2</span> call&nbsp;you</p><p class="ans">I will call you back after lunch.</p>`),
-        tip: 'Tip: the first part has a capital letter. The last part has a full stop.'
+        tip: 'Tip: the first part has a capital letter. The last part has a period.'
       },
       {
         pill: 'Part 5 · 6 points', title: 'Writing',
