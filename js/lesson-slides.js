@@ -30,7 +30,8 @@
   const dones = () => getS('done', []);
 
   function create(cfg){
-    let slides = null, index = 0, root = null, timer = null, audio = null;
+    let slides = null, index = 0, root = null, timer = null, audio = null, saidTimer = null;
+    const REFRESH = '↻<span class="pr-lbl"> Refresh</span>';
     const slideKey = `${cfg.key}_slide`;
     const check = () => { if(cfg.check) cfg.check(); };
 
@@ -112,6 +113,8 @@
       root.querySelector('.pr-count').textContent = `Slide ${index + 1} / ${slides.length}`;
       root.querySelector('[data-nav="prev"]').disabled = index === 0;
       root.querySelector('[data-nav="next"]').disabled = index === slides.length - 1;
+      const fresh = root.querySelector('[data-nav="refresh"]');
+      clearTimeout(saidTimer); fresh.innerHTML = REFRESH; fresh.hidden = s.part !== cfg.refreshPart;
       const lastOfPart = !slides[index + 1] || slides[index + 1].part !== s.part;
       root.querySelector('[data-nav="extra"]').hidden = !(lastOfPart && cfg.hasExtras && cfg.hasExtras(s.part));
       root.querySelectorAll('.pr-part').forEach((el, p)=>{
@@ -168,6 +171,7 @@
         if(d.nav === 'prev') return show(index - 1);
         if(d.nav === 'next') return show(index + 1);
         if(d.nav === 'full') return fullScreen();
+        if(d.nav === 'refresh') return clearPart();
         if(d.nav === 'extra'){ hide(); return cfg.openExtras(slides[index].part); }
         if(d.nav === 'checkin' || d.nav === 'switch'){ stopAll(); return cfg.askCheckin(d.nav === 'switch'); }
         return;
@@ -239,6 +243,7 @@
         <div class="pr-controls">
           <a class="pr-btn ghost" href="../index.html" aria-label="Exit to all units">✕<span class="pr-lbl"> Exit</span></a>
           ${document.documentElement.requestFullscreen ? '<button type="button" class="pr-btn ghost" data-nav="full">Full screen</button>' : ''}
+          <button type="button" class="pr-btn ghost" data-nav="refresh" aria-label="Refresh: clear the listening answers" hidden></button>
           <span class="pr-who"></span>
           <span class="pr-count" aria-live="polite"></span>
           <button type="button" class="pr-btn ghost" data-nav="extra" hidden>Extra practice</button>
@@ -267,6 +272,18 @@
     }
     function hide(){ if(!root) return; stopAll(); if(document.fullscreenElement) document.exitFullscreen(); root.hidden = true; document.body.classList.remove('pr-open'); }
     function reset(){ try{ sessionStorage.removeItem(slideKey); }catch(e){} stopAll(); if(root){ root.querySelector('.pr-stage').innerHTML = ''; who(); } }
+
+    /* "Refresh" shows on the listening slides. It clears the answers of every listening slide on this
+       device, so the next class does not see them. Records that were already sent stay. */
+    function clearPart(){
+      const all = answers();
+      slides.filter(s => s.part === cfg.refreshPart).forEach(s => (s.body.match(/data-q="[^"]+"/g) || []).forEach(m => { delete all[m.slice(8, -1)]; }));
+      setS('ans', all);
+      show(index);
+      const b = root.querySelector('[data-nav="refresh"]');
+      b.textContent = 'Refreshed ✓';
+      saidTimer = setTimeout(()=>{ b.innerHTML = REFRESH; }, 1500);
+    }
 
     /* A unit that offers two versions of a part makes the slides again and stays on this slide. */
     function rebuild(){ slides = null; show(index); }

@@ -114,8 +114,10 @@ button.pr-choice{font-family:inherit;color:var(--navy);line-height:1.3;cursor:po
   .pr-controls .pr-who{order:-2;margin:0 6px;max-width:60vw;}
   .pr-controls .pr-link{min-height:32px;}
   .pr-controls::before{content:"";order:-1;flex-basis:100%;}
+  .pr-controls [data-nav="refresh"] .pr-lbl{display:none;}
+  .pr-controls [data-nav="refresh"]{min-width:48px;justify-content:center;}
 }
-@media (max-width:520px){ .pr-controls [data-nav="full"]{display:none;} }
+@media (max-width:520px){ .pr-controls [data-nav="full"],.pr-controls [data-nav="refresh"]{display:none;} }
 @media (max-height:500px){
   .pr-controls{gap:4px 8px;}
   .pr-controls .pr-count,.pr-controls .pr-who{order:0;}

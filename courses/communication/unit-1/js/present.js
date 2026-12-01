@@ -346,7 +346,7 @@
   }
 
   window.Deck = LessonSlides.create({
-    key:'efc_u1', label:'Unit 1 slides', parts:PARTS, build, check, click, input, draw,
+    key:'efc_u1', label:'Unit 1 slides', parts:PARTS, refreshPart:3, build, check, click, input, draw,
     stop: ()=>{ if(turnClock){ clearInterval(turnClock); turnClock = null; } },
     sectionSlide: (key, s) => key === 'exit' ? s.title === 'Exit ticket' : /^s\d$/.test(key) && s.part === +key.slice(1),
     end: sl => finishLesson(sl.querySelector('[data-endnote]')),

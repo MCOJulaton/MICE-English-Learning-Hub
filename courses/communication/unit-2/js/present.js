@@ -161,7 +161,7 @@
   }
 
   window.Deck = LessonSlides.create({
-    key:'efc_u2', label:'Unit 2 slides', parts:PARTS, build, check, click, input, draw,
+    key:'efc_u2', label:'Unit 2 slides', parts:PARTS, refreshPart:3, build, check, click, input, draw,
     sectionSlide: (key, s) => key === 'exit' ? s.title === 'Exit ticket' : SECTION_PART[key] === s.part,
     end: sl => finishLesson(sl.querySelector('[data-endnote]')),
     hasExtras: part => !!EXTRAS[part],
