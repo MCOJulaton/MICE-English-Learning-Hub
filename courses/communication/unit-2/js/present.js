@@ -52,7 +52,7 @@
     add(4, 'Complete the bridge', `<div class="pr-bridge">${BRIDGE.map((b,i)=>W.field(`bridge.${i}`, b.replace(' ___.',''), 'your idea', 40)).join('')}</div>${chips(BRIDGE_WORDS)}`, {tight:true});
 
     add(5, 'Open', noted(OPEN_CLOSE.open));
-    add(5, 'Close', noted(OPEN_CLOSE.close));
+    add(5, 'Close', noted(OPEN_CLOSE.close), {tight:true});
     add(5, 'Ask for help', noted(RESCUE), {tight:true});
     add(5, 'What do you say?', quizGrid('oc', OC_QUIZ, q=>q.q) + W.reveal(), {tight:true});
     add(5, 'Partner practice', `${W.list(OC_PRACTICE.steps)}${W.clock(60)}<div class="pr-row">${W.done('s5bp','We practiced')}</div>`, {tight:true});
@@ -61,11 +61,12 @@
     add(6, 'Help slide', helpGrid(false), {tight:true});
     ROUNDS.forEach((r,i)=> add(6, `Round ${i+1}`, `<p class="pr-note top">${h(r.note)}</p><div class="pr-spin"><div class="pr-card" data-card aria-live="polite"><span>Press Spin.</span></div><button type="button" class="pr-btn" data-spin="${i}">Spin</button>${W.done(`r${i}`,'Round done')}</div>${W.clock(r.sec)}${r.help ? helpGrid(true) : '<p class="pr-huge small">Open. Chat. Close.</p>'}`, {tight:true}));
 
-    add(7, CHAT_TASK.title, `<div class="pr-points">${PEER_CHECKLIST.map((c,i)=>`<p><b>${i+1}</b><span>${h(c)}</span></p>`).join('')}</div><p class="pr-note">About 2 minutes. No paper.</p>`, {tight:true});
-    add(7, 'Record and privacy', `<div class="pr-two privacy"><div><p class="pr-big">Record</p>${W.list(RECORD_STEPS)}</div><div class="pr-box"><p class="pr-big">Your privacy</p>${PRIVACY.map(x=>`<p>${h(x)}</p>`).join('')}</div></div>`, {tight:true});
-    add(7, 'Groups of three', W.list(TRIO));
+    add(7, CHAT_TASK.title, `<div class="pr-points">${PEER_CHECKLIST.map((c,i)=>`<p><b>${i+1}</b><span>${h(c)}</span></p>`).join('')}</div><p class="pr-note">One partner. Your own topic. 2 to 3 minutes. No script. No notes.</p>`, {tight:true});
+    add(7, 'Model video: start', `<p class="pr-note top">A is Mai. B is Nok. They chose music. You choose your own topic.</p>${chat(MODEL_VIDEO_1, true)}<div class="pr-row"><button type="button" class="pr-btn" data-chat="video1">Listen</button></div>`, {tight:true});
+    add(7, 'Model video: finish', `<p class="pr-note top">Same chat, next part. Remember it. Do not read it.</p>${chat(MODEL_VIDEO_2, true)}<div class="pr-row"><button type="button" class="pr-btn" data-chat="video2">Listen</button></div>`, {tight:true});
+    add(7, 'Record and send', `<div class="pr-two privacy"><div>${W.list(RECORD_STEPS)}</div><div class="pr-box">${RECORD_REMEMBER.map(x=>`<p class="pr-big">${h(x)}</p>`).join('')}</div></div>`, {tight:true});
     add(7, 'Speaking timer', `${W.tabs([['time','Timer'], ['check','Partner checklist']])}
-      <div data-view="time"><p class="pr-big">Live: wait for your teacher. Video: film, then change.</p><div class="pr-bigclock">${W.clock(120)}</div><div class="pr-row"><button type="button" class="pr-btn ghost on" data-secs="120">2 people: 2 minutes</button><button type="button" class="pr-btn ghost" data-secs="180">3 people: 3 minutes</button></div></div>
+      <div data-view="time"><p class="pr-big">Practice for 30 minutes. Then film your chat (2 to 3 minutes).</p><div class="pr-bigclock">${W.clock(1800)}</div><div class="pr-row"><button type="button" class="pr-btn ghost on" data-secs="1800">Practice: 30 minutes</button><button type="button" class="pr-btn ghost" data-secs="180">Video: up to 3 minutes</button></div></div>
       <div data-view="check" hidden><p class="pr-big">Your classmate watches and checks.</p>${W.checks('peer', PEER_CHECKLIST)}</div>
       <div class="pr-row">${W.done('s6','We finished the task')}</div>`, {tight:true, cls:'speak'});
 
@@ -76,7 +77,7 @@
           <label class="pr-field wide"><span>One thing that is still hard (optional)</span><input type="text" id="exitNote" maxlength="80" autocomplete="off"></label>
           <button type="button" class="pr-btn" data-send>Send my exit ticket →</button><p class="pr-msg" data-why aria-live="polite"></p></div>
       </div>`, {tight:true, cls:'exit'});
-    add(8, 'Goodbye', `<p class="pr-huge">Nice talking to you!</p><p class="pr-big">Video? Send it to your teacher on LINE before 6:00 p.m. today.</p><p class="pr-note">Not to the OpenChat.</p><p class="pr-note" data-endnote></p>`);
+    add(8, 'Goodbye', `<p class="pr-huge">Nice talking to you!</p><p class="pr-big">Send your video to our OpenChat after your 30 minutes of practice.</p><p class="pr-note">No script. No notes.</p><p class="pr-note" data-endnote></p>`);
   }
 
   /* ----- Exit ticket: two questions, confidence, one optional note ----- */
@@ -132,7 +133,7 @@
   /* ----- Taps that only this unit has ----- */
   function click(t, slide, deck){
     const d = t.dataset;
-    if(d.chat){ speakChat({a:CHAT_A, b:CHAT_B, model:MODEL_CHAT, food:CHATS[0].lines}[d.chat]); return true; }
+    if(d.chat){ speakChat({a:CHAT_A, b:CHAT_B, model:MODEL_CHAT, food:CHATS[0].lines, video1:MODEL_VIDEO_1, video2:MODEL_VIDEO_2}[d.chat]); return true; }
     if(d.line !== undefined){ const l = CHATS[0].lines[+d.line]; speak(l.text, VOICE[l.who]); return true; }
     if(d.react !== undefined){ const r = REACTION_LISTEN[+d.react]; speak(r.say, {pitch:r.pitch}); return true; }
     /* A number on a food chat question is the choice, and also plays that line. */

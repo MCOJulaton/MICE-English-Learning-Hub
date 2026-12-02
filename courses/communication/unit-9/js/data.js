@@ -27,10 +27,10 @@
 const SECTION_META = [
   {key:'cover', label:'Cover'},
   {key:'s0', label:'Quick Start: Do You Agree?'},
-  {key:'s1', label:'Grammar: Agree or Disagree in a Sentence'},
+  {key:'s1', label:'Grammar: Pronouns (optional)'},
   {key:'s2', label:"Let's Discuss It"},
   {key:'s3', label:'Speaking Skill: Agree & Disagree'},
-  {key:'s6', label:'Listening Quiz'},
+  {key:'s6', label:'Listening Quiz (optional)'},
   {key:'s4', label:'Practice: Agree or Disagree Chats'},
   {key:'s5', label:'Speaking Task: Agree or Disagree Video'},
   {key:'exit', label:'Exit Ticket'},
@@ -57,10 +57,12 @@ const SECTION_PHOTOS = {
    language (S3) -> Analyze/Evaluate an opinion (S4) -> Create a real,
    graded spoken output (S5) -> Remember/Understand review quiz (S6). */
 const LESSON_OBJECTIVES = [
-  'Use subject and object pronouns correctly (I/me, he/him, she/her, we/us, they/them).',
-  'Agree or disagree politely in a conversation.',
-  'Share your opinion about a trend and give one simple reason, in a real graded video.'
+  'Say your opinion: "I think ___."',
+  'Agree or disagree politely: "I agree." "I don\'t agree." "I\'m not sure about that."',
+  'Give one reason with "because."',
+  'Answer your partner and keep talking for about 30 seconds.'
 ];
+
 
 /* ===== Section 0: Quick Start — Do You Agree? =====
    A true topic intro, not an explanation: students just react to a few
@@ -125,12 +127,14 @@ const PRONOUN_SENTENCE_PRACTICE = [
    closer to the real graded video in Section 4. A model sentence appears after
    they click, for comparison, not correction. */
 const DISCUSS_STATEMENTS = [
-  {id:'uniform', text:'Students should wear school uniforms.', model:'"I disagree. It doesn\'t let students express themselves."'},
-  {id:'translator', text:'It is okay to use a translator app during an English test.', model:'"I disagree. It doesn\'t help us learn the language."'},
-  {id:'cook', text:'Everyone should learn how to cook.', model:'"I agree. It is a useful skill for everyone."'},
-  {id:'city', text:'Living in a big city is better than living in a small town.', model:'"I agree. It has more jobs and more things to do."'},
-  {id:'reading', text:'Reading books is more useful than watching videos.', model:'"I disagree. Videos can teach us just as much."'}
+  {id:'uniform', text:'Students should wear school uniforms.', model:'"I agree because uniforms look nice."'},
+  {id:'cook', text:'Everyone should learn how to cook.', model:'"I agree because cooking is useful."'},
+  {id:'reading', text:'Reading books is more useful than watching videos.', model:'"I don\'t agree because videos are fun."'},
+  {id:'city', text:'Living in a big city is better than living in a small town.', model:'"I don\'t agree because a small town is quiet."'},
+  {id:'translator', text:'It is okay to use a translator app during an English test.', model:'"I don\'t agree because we do not learn English."'}
 ];
+const DISCUSS_REQUIRED = 3;
+
 
 /* ===== Section 2, bonus activity: Pronunciation — Reduced Pronouns (real audio) =====
    Demoted to optional practice, not required to move on. Kept because Section 6's
@@ -150,6 +154,12 @@ const REDUCED_DIALOGUE = [
    Each phrase has a real generated audio file (British female voice, not
    browser text-to-speech, which sounded robotic on many devices) instead of
    a live speak() call. */
+const AGREE_FRAMES = [
+  {ex:'I think ___ because ___.', say:'I think English is useful because we can talk to many people.'},
+  {ex:'I agree because ___.', say:'I agree because it is fun.'},
+  {ex:"I don't agree because ___.", say:"I don't agree because it is too expensive."},
+  {ex:"I'm not sure about that.", say:"I'm not sure about that."}
+];
 const AGREE_PHRASES = [
   {type:'Agreeing', ex:'I do too.', audio:'../../../assets/audio/comm-unit9/phrase-i-do-too.mp3'},
   {type:'Agreeing', ex:'Me too.', audio:'../../../assets/audio/comm-unit9/phrase-me-too.mp3'},
@@ -167,13 +177,12 @@ const AGREE_LISTEN_PROMPTS = [
   'Exchange 6: A asks a question about free time. Does B agree or disagree?'
 ];
 const AGREE_CREATE_PROMPTS = [
-  'I like playing ___ in my free time.',
-  'I think ___ is the most relaxing activity.',
-  'I would rather spend my free time ___ than ___.',
-  'On weekends, I usually ___.',
   'My favorite free-time activity is ___ because ___.',
-  'I don\'t really enjoy ___.'
+  'I think ___ is a good hobby because ___.',
+  'On weekends, I like ___ because ___.',
+  'I don\'t like ___ because ___.'
 ];
+
 
 /* ===== Section 4: Consider the Ideas (real audio, checklist) ===== */
 const CONSIDER_ACTIVITIES = [
@@ -203,15 +212,15 @@ const CONSIDER_ACTIVITIES = [
    discussion. This is its own graded speaking task, not the site's other
    "Unit Assignment." */
 const TREND_STATEMENTS = [
-  {id:'ai', text:'Everyone should learn how to use AI.'},
-  {id:'socialmedia', text:'Social media is good for teenagers.'},
+  {id:'socialmedia', text:'Social media is good for students.'},
   {id:'online', text:'Online classes are better than classroom classes.'},
   {id:'phones', text:'Students should use their phones in class.'},
   {id:'kpop', text:'K-pop is the best music right now.'},
   {id:'fastfood', text:'Fast food is bad for your health.'},
-  {id:'workhome', text:'Working from home is better than going to the office.'},
+  {id:'pets', text:'Cats are better pets than dogs.'},
   {id:'shortvideo', text:'Short videos, like TikTok, are better than long videos.'}
 ];
+
 /* ===== Model dialogue for the Speaking Task =====
    A worked example, shown before students write their own script, so they see
    the format once (short back-and-forth, correct pronouns, a phrase from
@@ -221,42 +230,43 @@ const TREND_STATEMENTS = [
 const MODEL_DIALOGUE = {
   topic: 'Weekends should be three days long.',
   lines: [
-    'A: I think weekends should be three days long.',
-    'B: Oh, I don\'t know. I think two days is enough.',
-    'A: Really? It would give us more time to relax.',
-    'B: I\'m not sure about that. A longer weekend might just mean more homework for us.',
-    'A: Maybe, but I still think it\'s better for me. I need more rest.',
-    'B: I understand. I just prefer things stay the same.'
+    'A: I think weekends should be three days long because we can rest.',
+    'B: I\'m not sure about that. I don\'t agree because we will have more homework.',
+    'A: Maybe. But I need more rest.',
+    'B: OK, I understand. I like two days because I see my friends.',
+    'A: Me too! Two days is good for friends.'
   ]
 };
+
 const ASSIGNMENT = {
   title: 'Speaking Task: Agree or Disagree',
   prompt: 'Record a short video with your seatmate about a topic below.',
   steps: [
     'Sit with your seatmate.',
     'Choose one topic from the list below.',
-    'Write a short script together: one of you agrees, the other disagrees.',
-    'Use pronouns correctly: I, you, he, she, we, they, and me, him, her, us, them.',
-    'Use an agree or disagree phrase from Section 4.',
-    'Give one simple reason for your opinion.',
-    'Practice your script 1-2 times before recording.',
-    'Record your conversation on video. 30 to 60 seconds is enough.',
+    'Talk together. One of you agrees. The other disagrees. You can use notes, but do not read every word.',
+    'Say your opinion: "I think ___."',
+    'Agree or disagree politely: "I agree because ___." "I don\'t agree because ___." "I\'m not sure about that."',
+    'Give one reason with "because".',
+    'Answer your partner and keep talking.',
+    'Practice 1 or 2 times. Then record your conversation. About 30 seconds is enough (up to 1 minute is OK).',
     'Send the video to your teacher.'
   ]
 };
+
 const RUBRIC_ROWS = [
-  {lbl:'Student gave a clear opinion.', sub:'It was clear if the student agreed or disagreed.'},
-  {lbl:'Student used subject and object pronouns correctly.', sub:'I/me, he/him, she/her, we/us, they/them.'},
-  {lbl:'Student used an expression for agreeing or disagreeing.', sub:'"Me too," "I don\'t either," "I\'m not sure," etc.'},
-  {lbl:'Student gave one simple, clear reason.', sub:'A short, understandable reason for their opinion.'},
-  {lbl:'Student used reduced words correctly.', sub:'Natural pronunciation of him, her, them.'}
+  {lbl:'I said my opinion: "I think ___."', sub:'It was clear what I think.'},
+  {lbl:'I agreed or disagreed politely.', sub:'"I agree." "I don\'t agree." "I\'m not sure about that."'},
+  {lbl:'I gave one reason with "because."', sub:'A short reason is enough.'},
+  {lbl:'I answered my partner and kept talking.', sub:'About 30 seconds.'}
 ];
+
 const RUBRIC_SCALE = [
-  {pts:20, note:'Completely successful, almost every time'},
-  {pts:15, note:'Mostly successful, most of the time'},
-  {pts:10, note:'Partially successful, some of the time'},
-  {pts:0, note:'Not successful'}
+  {pts:3, label:'Yes!', note:'I did this.'},
+  {pts:2, label:'Almost', note:'I did part of this.'},
+  {pts:1, label:'Not yet', note:'I need more practice.'}
 ];
+
 
 /* ===================== OBE REVISION (2026-10-23) =====================
    Built backward from the output: a 30 to 60 second pair video, one agrees and one
@@ -267,56 +277,56 @@ const RUBRIC_SCALE = [
    own assignment page and a live deadline. The existing 5-row, 20-point rubric stays. */
 const PRACTICE_CHAT = {
   steps: [
-    'Sit with a partner. Student A reads a statement. Student B answers: agree or disagree, with ONE reason.',
-    'Use a phrase from Section 4: Me too. I don’t either. I’m not sure about that.',
-    'Use the right pronoun: I agree with him. I don’t agree with them.',
-    'Do 3 statements. Do not read your answer. Say it.',
+    'Sit with a partner. Student A reads a statement. Student B says an opinion with ONE reason.',
+    'Use a frame: I think ___ because ___. I agree because ___. I don’t agree because ___. I’m not sure about that.',
+    'Do 3 statements. Try not to read. Say it.',
     'Change partners and do it again. Then you are ready to record.'
   ],
   statements: [
     'Coffee is better than tea.',
     'Students should use their phones in class.',
-    'Working from home is better than going to the office.',
+    'Cats are better pets than dogs.',
     'Short videos are better than long videos.',
-    'Everyone should learn how to use AI.'
+    'Fast food is bad for your health.'
   ],
   starters: [
-    'Me too. I think so because ___.',
-    'I’m not sure about that. I think ___ because ___.',
-    'I agree with her because ___.',
-    'I don’t agree with them because ___.',
-    'I don’t either. I like ___ because ___.'
+    'I think ___ because ___.',
+    'I agree because ___.',
+    'I don’t agree because ___.',
+    'I’m not sure about that.',
+    'Why do you think so?'
   ]
 };
+
 const PRACTICE_CHECKLIST = [
-  'Gave a clear opinion: agree or disagree.',
-  'Used an agree or disagree phrase.',
-  'Gave one reason with "because".',
-  'Used the right pronoun (me, him, her, us, them).',
-  'Spoke without reading, eyes up.'
+  'Said an opinion: "I think ___."',
+  'Agreed or disagreed politely.',
+  'Gave one reason with "because."',
+  'Answered my partner and kept talking.'
 ];
+
 
 /* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can agree or disagree and give a reason.",
+  "outcome": "I can say my opinion, agree or disagree politely, and give one reason.",
   "questions": [
     {
-      "q": "Someone says, \"Anan works hard.\" You agree. Which is correct?",
+      "q": "Which sentence agrees and gives a reason?",
       "options": [
-        "I agree with he.",
-        "I agree with him.",
-        "I agree with his."
+        "I agree because it is fun.",
+        "I agree.",
+        "Because it is fun."
       ],
-      "correct": 1
+      "correct": 0
     },
     {
       "q": "Which phrase disagrees politely?",
       "options": [
-        "Me too.",
-        "I do too.",
-        "I’m not sure about that."
+        "That is wrong.",
+        "I’m not sure about that.",
+        "Me too."
       ],
-      "correct": 2
+      "correct": 1
     }
   ]
 };

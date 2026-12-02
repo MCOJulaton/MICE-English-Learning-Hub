@@ -5,7 +5,7 @@
    Say It and the Because Bridge 12, Open Close and Rescue 8, Spin & Talk with
    new partners 22, Meet Someone New (assessment) 27, self-check 5, exit
    ticket 5, spare 2.
-   Output (course plan): meet someone new and chat for about 2 minutes: greet,
+   Output (course plan): meet someone new and chat for 2 to 3 minutes: greet,
    say your name, chat, say goodbye. No paper. Heard live or recorded on video.
    The four success criteria are the SAME in the cover objectives, the peer
    checklist, the self-check and the teacher's checklist.
@@ -41,7 +41,7 @@ const LESSON_OBJECTIVES = [
   'Answer with a full sentence and add one more idea.',
   'Ask back: "What about you?"'
 ];
-const LESSON_GOAL = 'At the end, you chat for about 2 minutes. No paper.';
+const LESSON_GOAL = 'At the end, you chat for 2 to 3 minutes. No paper.';
 
 /* ===== Section 1: Warm-Up, Stand Up, Sit Down ===== */
 const STAND_UP = {
@@ -236,17 +236,17 @@ const SPIN_RULES = [
 ];
 const ROUNDS = [
   {sec:60, time:'1 minute', note:'New partner. You can use the help words.', help:true},
-  {sec:60, time:'1 minute', note:'New partner. Start with "Hi!" and your name.', help:true},
+  {sec:60, time:'1 minute', note:'New partner. Start with "Hi!", your name, and your faculty.', help:true},
   {sec:90, time:'1 and a half minutes', note:'New partner. Add one idea every time.', help:true},
   {sec:120, time:'2 minutes', note:'New partner. No help. Start, chat, say goodbye.', help:false}
 ];
 const HELP = [
-  {head:'Start', items:['Hi! I’m ___.', 'Nice to meet you.']},
+  {head:'Start', items:['Hi! I’m ___ from ___.', 'Good morning. My name is ___.']},
   {head:'Ask', items:['Do you like ___?', 'What do you do on weekends?']},
   {head:'React', items:['Really?', 'That’s cool!', 'Me too.']},
   {head:'Keep going', items:['What about you?', 'Why?', 'What kind?']},
   {head:'Need help?', items:['Sorry? Can you say that again?']},
-  {head:'Finish', items:['Nice talking to you. See you!']}
+  {head:'Finish', items:['Nice to meet you.', 'Nice talking to you. See you!']}
 ];
 const SNAKES = {
   title:'Game: Small Talk Snakes & Ladders',
@@ -274,15 +274,16 @@ const CHAT_CHAIN = {
    you do not understand. It reuses the Unit 1 introduction. */
 const OPEN_CLOSE = {
   open: [
-    {say:'Hi! I’m Mai. Nice to meet you.', note:'Say hello and your name.'},
-    {say:'Nice to meet you, too. I’m Nok.', note:'Your partner answers with their name.'}
+    {say:'Hi! I’m Mai from the Faculty of Management Science.', note:'Say hello, your name, and your faculty.'},
+    {say:'Good morning, my name is Nok. I’m a student here in Rajabhat.', note:'Your partner says their name and that they are a student here.'}
   ],
   close: [
+    {say:'Nice to meet you.', note:'A polite ending after you introduce yourself.'},
     {say:'It was nice talking to you.', note:'Say this when the chat is finished.'},
     {say:'Nice talking to you. See you!', note:'A short way to say goodbye.'},
     {say:'See you next class!', note:'Use this with a classmate.'}
   ],
-  order: ['1. Open: hello and your name', '2. Chat: ask, answer, add, ask back', '3. Close: nice talking to you, see you']
+  order: ['1. Open: hello, your name, your faculty', '2. Chat: ask, answer, add, ask back', '3. Close: nice to meet you, nice talking to you, see you']
 };
 const RESCUE = [
   {say:'Sorry? Can you say that again?', note:'You did not hear the question.'},
@@ -291,14 +292,14 @@ const RESCUE = [
   {say:'What does ___ mean?', note:'You do not understand a word.'}
 ];
 const OC_QUIZ = [
-  {q:'You meet a new classmate. What do you say first?', options:['Hi! I’m Mai. Nice to meet you.','See you next class!','Really? That’s cool!'], correct:0},
-  {q:'The chat is finished. What do you say?', options:['Nice talking to you. See you!','Nice to meet you.','What about you?'], correct:0},
+  {q:'You meet a new classmate. What do you say first?', options:['Hi! I’m Mai from the Faculty of Management Science.','See you next class!','Really? That’s cool!'], correct:0},
+  {q:'The chat is finished. What do you say?', options:['Nice talking to you. See you!','Good morning, my name is Nok.','What about you?'], correct:0},
   {q:'You did not hear the question. What do you say?', options:['Sorry? Can you say that again?','Me too.','See you!'], correct:0}
 ];
 const OC_PRACTICE = {
   steps: [
     'Sit with a partner. You have 1 minute.',
-    'Open: say hello and your name. Your partner answers.',
+    'Open: say hello, your name, and your faculty. Your partner does the same.',
     'Ask one question. Your partner answers and asks back.',
     'Your partner says a long sentence fast. Use a rescue phrase: "Sorry? Can you say that again?"',
     'Close: say "Nice talking to you. See you!"',
@@ -310,29 +311,43 @@ const OC_PRACTICE = {
 const CHAT_TASK = {
   title:'Meet Someone New',
   steps:[
-    'Work with a classmate you do not know well.',
-    'Say hello and your name. Say "Nice to meet you."',
-    'Ask, answer, add, ask back. React.',
-    'Chat for about 2 minutes. No paper.',
-    'Say "Nice talking to you. See you!"'
+    'Choose one partner.',
+    'Choose your own topic. Talk about anything you like.',
+    'Practice together for 30 minutes.',
+    'No script. No notes. Remember your words.',
+    'Record one video, 2 to 3 minutes: your self-introduction, then small talk.',
+    'Send the video to our OpenChat.'
   ],
   starters:['Hi! How are you today?', 'Do you like this weather?', 'What do you do on weekends?', 'Do you play any sports?'],
-  how:'Your teacher hears you live, or you record a video.'
+  how:'Send it after your 30 minutes of practice. No live speaking.'
 };
-/* Recording and privacy. The teacher shows their LINE QR code in class: it is not on the website. */
+/* Recording. The class sends the video to the OpenChat group. There is no privacy slide and no live speaking. */
 const RECORD_STEPS = [
+  'Choose one partner. Choose your own topic.',
+  'Practice for 30 minutes. No script. No notes.',
   'Use your own phone. A classmate holds it. Show both faces.',
   'Find a quiet place. Record a short test. Can you hear both people?',
-  'Chat for about 2 minutes. No paper.',
-  'Send your group, pair number, names and ID numbers.',
-  'Send the video to your teacher on LINE before 6:00 p.m. today. Do not send it to the OpenChat.',
-  'Wait for "Received." Then delete the video.'
+  'Record one video, 2 to 3 minutes. Start with your self-introduction. Then small talk.',
+  'After 30 minutes, send the video to our OpenChat. Write your group, pair number, names and ID numbers.'
 ];
-const PRIVACY = [
-  'Only your teacher marks your video.',
-  'Do not post it. Do not send it to a group.',
-  'Your teacher deletes it by April 30, 2027.',
-  'No video? Tell your teacher. You can speak live.'
+const RECORD_REMEMBER = ['Remember your words.', 'No script.', 'No notes.'];
+/* Model video: Mai and Nok. Topic: music. Part 1 is the start and the first questions. Part 2 is the end. */
+const MODEL_VIDEO_1 = [
+  {who:'A', text:'Hi! I’m Mai from the Faculty of Management Science.', move:'Self-introduction'},
+  {who:'B', text:'Good morning, my name is Nok. I’m a student here in Rajabhat.', move:'Self-introduction'},
+  {who:'A', text:'What kind of music do you like?', move:'Ask'},
+  {who:'B', text:'I like pop music.', move:'Answer'},
+  {who:'B', text:'I listen to it on the bus.', move:'Add'},
+  {who:'A', text:'Really? That’s cool!', move:'React'},
+  {who:'B', text:'What about you?', move:'Ask back'}
+];
+const MODEL_VIDEO_2 = [
+  {who:'A', text:'I like K-pop because the songs are fun.', move:'Answer + Add'},
+  {who:'B', text:'Me too! Do you sing?', move:'React + Ask'},
+  {who:'A', text:'Yes, I sing at home with my sister.', move:'Answer + Add'},
+  {who:'B', text:'Oh, nice!', move:'React'},
+  {who:'A', text:'Nice talking to you, Nok. Nice to meet you!', move:'Close'},
+  {who:'B', text:'Nice to meet you, too. See you next class!', move:'Close'}
 ];
 const TRIO = [
   'Chat for about 3 minutes.',
@@ -342,7 +357,7 @@ const TRIO = [
 ];
 const MYSTERY = ['Food and drinks', 'Music', 'Weather', 'Movies', 'Hobbies', 'Weekends', 'Sports', 'Travel', 'University life'];
 const PEER_CHECKLIST = [
-  'Started and ended the chat (hello and my name, then "Nice talking to you").',
+  'Self-introduction at the start (hello, my name, my faculty). "Nice talking to you" at the end.',
   'Asked at least 2 questions.',
   'Answered with a full sentence and added an idea at least 2 times.',
   'Asked back: "What about you?" at least 1 time.'
@@ -365,13 +380,13 @@ const SCALE = [
 /* ===== Extra practice (take-home, separate site) ===== */
 const EXTRA = {
   label:'Extra practice: Board Games, "Who Is It?"',
-  note:'Ask yes or no questions to guess the secret person. Good practice for "Do you...?" and "Is he...?". About 10 minutes.',
+  note:'Ask yes or no questions to guess the secret person. Good practice for "Do you...?" and "Is he...?" About 10 minutes.',
   href:'https://wonder-library.vercel.app/#/games'
 };
 
 /* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can meet someone new and chat for about 2 minutes.",
+  "outcome": "I can meet someone new and chat for 2 to 3 minutes.",
   "questions": [
     {
       "q": "Your classmate asks, \"Do you like coffee?\" Which answer keeps the chat going?",

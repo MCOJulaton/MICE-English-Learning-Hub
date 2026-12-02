@@ -15,7 +15,7 @@ const SECTION_META = [
   {key:'s7', label:'Design Your Home'},
   {key:'s9', label:'Speaking Practice'},
   {key:'s10', label:'My Perfect Home'},
-  {key:'s8', label:'Write About Your Home (take-home)'},
+  {key:'s8', label:'Write About Your Home (optional)'},
   {key:'exit', label:'Exit Ticket'},
   {key:'complete', label:'Complete'}
 ];
@@ -28,6 +28,14 @@ const COURSE_META = {
 };
 
 const IMG = '../../../assets/images/comm-unit10/';
+
+const LESSON_OBJECTIVES = [
+  'Name 3 rooms: "There is a ___." "There are two ___."',
+  'Describe 2 or 3 features: "It has a big kitchen." "It is quiet."',
+  'Say 2 things you want: "I want a garden." "I want a big kitchen."',
+  'Give a reason for 1 or 2 wants: "I want a garden because it is beautiful."'
+];
+
 
 /* ===== Section 1: Warm-Up ===== */
 const HOME_TYPES = [
@@ -224,43 +232,53 @@ const MODEL_SPEECH = [
   'There are two bathrooms.',
   'There is a big kitchen.',
   'There is a garden.',
+  'It is quiet and clean.',
   'I want a garden because it is beautiful.',
-  'I think a good home has a quiet room because it is relaxing.',
+  'I want a quiet room because it is relaxing.',
   'Thank you.'
 ];
 const FAVORITE_REASONS = ['comfortable', 'beautiful', 'quiet'];
 const GOOD_HOME_IDEAS = ['a quiet room', 'a big kitchen', 'a garden', 'fast Wi-Fi', 'a safe place', 'a bright living room'];
 const GOOD_REASONS = ['comfortable', 'beautiful', 'quiet', 'safe', 'relaxing', 'useful'];
-const NOSCRIPT_KEYWORDS = ['HELLO', 'THERE IS / THERE ARE', 'I WANT ... BECAUSE', 'A GOOD HOME HAS ... BECAUSE', 'THANK YOU'];
+const NOSCRIPT_KEYWORDS = ['HELLO', '3 ROOMS', '2 FEATURES', '2 WANTS', 'BECAUSE', 'THANK YOU'];
+
+
 const PEER_CHECKLIST = [
-  'Named 3 rooms: There is a ___. There are two ___.',
-  'Said 2 wants: "I want ___ because ___."',
-  'Gave an opinion: "I think a good home has ___ because ___."',
-  'Looked at the design and the class, not at the paper.',
-  'My partner understood me the first time.',
-  'Said "Hello" and "Thank you."'
+  'Named 3 rooms: "There is a ___." "There are two ___."',
+  'Described 2 or 3 features: "It has a big kitchen." "It is quiet."',
+  'Said 2 things I want: "I want a garden." "I want a big kitchen."',
+  'Gave a reason for 1 or 2 wants: "I want a garden because it is beautiful."'
 ];
 
+
+
 /* ===== Section 10: Final Presentation ===== */
+const ROOMS_REQUIRED = 3;
+const FEATURES_REQUIRED = 3;
 const PRESENT_STEPS = [
   {ic:'🏠', title:'Choose rooms and features', text:'Use your Design Your Home choices.'},
-  {ic:'📝', title:'Make your keyword card', text:'Write keywords only: rooms, wants, one opinion. (Your worksheet is for home.)'},
+  {ic:'📝', title:'Make your keyword card', text:'Write keywords only: 3 rooms, 2 features, 2 wants, a reason.'},
   {ic:'💬', title:'Prepare your sentences', text:'Use your script from Speaking Practice.'},
   {ic:'🗣️', title:'Practice speaking', text:'Say your script two times. Then say it with no script.'},
   {ic:'🎤', title:'Present', text:'Show your design. Say your sentences. Say thank you.'}
 ];
 const CAN_DO = [
-  'I can say what rooms my home has: There is a ___. There are two ___.',
-  'I can say what I want and why: I want ___ because ___.',
-  'I can give an opinion: I think a good home has ___ because ___.',
-  'I can design a home with coins.',
-  'I can understand what a client needs.',
-  'I can present my home with no paper.'
+  'I can name 3 rooms: There is a ___. There are two ___.',
+  'I can describe 2 or 3 features: It has a big kitchen. It is quiet.',
+  'I can say 2 things I want: I want a garden. I want a big kitchen.',
+  'I can give a reason for 1 or 2 wants: I want a garden because it is beautiful.'
 ];
+
+const SCALE = [
+  {v:1, label:'Not yet'},
+  {v:2, label:'Almost'},
+  {v:3, label:'Yes!'}
+];
+
 
 /* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can present my perfect home with no paper.",
+  "outcome": "I can talk about my perfect home: rooms, features, what I want, and why.",
   "questions": [
     {
       "q": "There ___ three bedrooms in my home.",
@@ -272,9 +290,9 @@ const EXIT_CFG = {
       "correct": 1
     },
     {
-      "q": "Which sentence is an opinion with a reason?",
+      "q": "Which sentence says what you want and why?",
       "options": [
-        "I think a good home has a garden because it is relaxing.",
+        "I want a garden because it is beautiful.",
         "It has a kitchen.",
         "This is my home."
       ],

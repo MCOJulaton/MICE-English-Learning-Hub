@@ -27,7 +27,7 @@ function buildProgress(){
 /* ===================== DATA COLLECTION MODULE ===================== */
 const DATA_ENDPOINT = "https://script.google.com/macros/s/AKfycbxDECOuXf3HMxPVLT1fhfOHE5g-Gq1juG5enaCoUrShk9vEMfctgy-URKmqmvPGeoE/exec";
 
-const TRACKED_ACTIVITIES = ['s1','s2','s3','s4','s5','s7','s8','s9','s10','exit'];
+const TRACKED_ACTIVITIES = ['s1','s2','s3','s4','s5','s7','s9','s10','exit'];
 
 const Progress = {
   studentId:'', firstName:'', lastName:'', studentName:'',
@@ -653,6 +653,7 @@ function mountClient(el, client, key, opts){
 }
 
 /* ===================== SECTION RENDERERS ===================== */
+const OPT = '<span class="opt-badge">Optional</span>';
 function renderCover(){
   return `
   <div class="cover cover-photo">
@@ -660,6 +661,11 @@ function renderCover(){
       <div class="cover-badge">ENGLISH FOR COMMUNICATION</div>
       <h1>What Makes a <span>Good Home?</span></h1>
       <p>Unit 10: Architecture. Be a home designer. Help Mina. Then design your perfect home.</p>
+      <div class="cover-objectives">
+        <b>By the end of this lesson, you can:</b>
+        <ul>${LESSON_OBJECTIVES.map(o=>`<li>${o}</li>`).join('')}</ul>
+        <p class="opt-note">Activities with the ${OPT} label are extra practice. Do them if you have time.</p>
+      </div>
       <div class="signdock">
         <div class="signchip"><span class="arrow">→</span> Rooms</div>
         <div class="signchip"><span class="arrow">→</span> I like / I want</div>
@@ -794,7 +800,7 @@ function renderS2(){
   <div class="panel"><div class="big-choice-grid room-grid">${learn}</div></div>
   <div class="panel">
     <h3 class="step-title">Explore the house</h3>
-    <p class="section-sub" style="margin:4px 0 14px;">Click a room. What do we see in the room? Pick the things.</p>
+    <p class="section-sub" style="margin:4px 0 14px;">Click a room. What do we see in the room? Pick the things. Do at least ${ROOMS_REQUIRED} rooms. The other rooms are ${OPT}.</p>
     <div class="house">
       <svg class="house-roof" viewBox="0 0 400 70" aria-hidden="true"><rect x="290" y="8" width="26" height="40" fill="#8B5E3C"/><path d="M0 70 L200 6 L400 70Z" fill="#D9740F"/></svg>
       <div class="house-body">${rows}</div>
@@ -819,10 +825,10 @@ function wireS2(){
   function refresh(){
     const done = ROOMS.filter(r=> state[r.id] && state[r.id].done);
     document.querySelectorAll('#app [data-hroom]').forEach(t=> t.classList.toggle('done', !!(state[t.dataset.hroom] && state[t.dataset.hroom].done)));
-    progress.textContent = `${done.length} / ${ROOMS.length} rooms`;
-    if(done.length === ROOMS.length){
+    progress.textContent = `${done.length} / ${ROOMS.length} rooms (3 are enough)`;
+    if(done.length >= ROOMS_REQUIRED){
       progress.textContent = `${done.length} / ${ROOMS.length} rooms. Great! You know the house.`;
-      markActivityComplete('s2', {completionStatus:'completed', score:`${ROOMS.length}/${ROOMS.length} rooms`, answers:`wrong picks: ${wrongTotal}`});
+      markActivityComplete('s2', {completionStatus:'completed', score:`${done.length}/${ROOMS.length} rooms`, answers:`wrong picks: ${wrongTotal}`});
     }
   }
   function nextRoom(from){
@@ -931,10 +937,10 @@ function renderS3(){
   return `
   <div class="section-eyebrow">Section 3 · Learn</div>
   <h2 class="section-title">Home Features</h2>
-  <p class="section-sub">Look. Click a picture to zoom in.</p>
-  <div class="panel"><div class="pair-grid">${pairs}${singles}</div></div>
+  <p class="section-sub">Look. Click at least ${FEATURES_REQUIRED} pictures to zoom in. Then say: "It is ___." or "It has a ___ kitchen."</p>
+  <div class="panel"><div class="pair-grid">${pairs}${singles}</div>${sayIt('"It is quiet." "It has a big kitchen." "It is comfortable."')}</div>
   <div class="panel">
-    <h3 class="step-title">Game: Crossword</h3>
+    <h3 class="step-title">Game: Crossword ${OPT}</h3>
     <p class="section-sub" style="margin:4px 0 12px;">Look at the picture. Write the word in the grid.</p>
     <div class="cw-count" id="cwCount" aria-live="polite">0 / ${CW_WORDS.length} words</div>
     <div class="cw-bank-row"><div class="cw-bank" id="cwBank">${bank}</div><button type="button" class="reset-small" id="cwToggleBank">Hide word bank</button></div>
@@ -958,9 +964,12 @@ function wireS3(){
   const zoomItems = [];
   FEATURE_PAIRS.forEach(p=>{ zoomItems.push({word:p.a.word, img:p.a.img}, {word:p.b.word, img:p.b.img}); });
   FEATURE_SINGLES.forEach(x=> zoomItems.push({word:x.word, id:x.id}));
+  const viewed = new Set();
   document.querySelectorAll('#app [data-sayword]').forEach(c=>{
     const open = ()=>{
       c.classList.add('sel');
+      viewed.add(c.dataset.sayword);
+      if(viewed.size >= FEATURES_REQUIRED) markActivityComplete('s3', {completionStatus:'completed', answers:`features viewed: ${viewed.size}`});
       openZoom(zoomItems, zoomItems.findIndex(z=> z.word === c.dataset.sayword));
     };
     c.addEventListener('click', open);
@@ -1126,7 +1135,7 @@ function renderS4(){
   return `
   <div class="section-eyebrow">Section 4 · Choose</div>
   <h2 class="section-title">I Like / I Want / Because</h2>
-  <p class="section-sub">Build a sentence. Click 1, 2, and 3.</p>
+  <p class="section-sub">Build a sentence. Click 1, 2, and 3. Make at least 2 sentences. Use "because" in one.</p>
   <div class="panel">
     <h3 class="step-title">1. Choose</h3>
     <div class="choices wrap" id="s4starters">${starters}</div>
@@ -1138,7 +1147,7 @@ function renderS4(){
     ${sayIt('Read your sentence. Say it two times.')}
   </div>
   <div class="panel">
-    <h3 class="step-title">Game: Choose the reason</h3>
+    <h3 class="step-title">Game: Choose the reason ${OPT}</h3>
     <div id="s4quiz"></div>
   </div>`;
 }
@@ -1147,7 +1156,7 @@ function wireS4(){
   const built = new Set();
   let withReason = 0, quizScore = null;
   function maybeDone(){
-    if(quizScore !== null && built.size >= 3 && withReason >= 1) markActivityComplete('s4', {score:`${quizScore}/${WHY_ITEMS.length}`, answers:[...built].join(' | ')});
+    if(built.size >= 2 && withReason >= 1) markActivityComplete('s4', {score: quizScore !== null ? `${quizScore}/${WHY_ITEMS.length}` : null, answers:[...built].join(' | ')});
   }
   function update(){
     if(!starter || !thing) return;
@@ -1208,7 +1217,7 @@ function renderS5(){
   ${rulesPanel()}
   <div id="s5client"></div>
   <div class="panel your-turn">
-    <h3 class="step-title">Your turn: help another client</h3>
+    <h3 class="step-title">Your turn: help another client ${OPT}</h3>
     <p class="section-sub">Work with a partner. Choose a client. Do it by yourselves.</p>
     <div class="client-pick-row">${PAIR_CLIENTS.map(id=>{
       const c = CLIENTS[id];
@@ -1268,9 +1277,9 @@ function modelSentences(h){
 function renderS8(){
   const checks = WRITE_CHECKS.map((c,i)=>`<button class="choice-btn multi" data-wcheck="${i}"><span class="letter">✓</span> ${c}</button>`).join('');
   return `
-  <div class="section-eyebrow">Take-home · Write</div>
+  <div class="section-eyebrow">Take-home · Write ${OPT}</div>
   <h2 class="section-title">Write About Your Home</h2>
-  <p class="section-sub">Do this at home. In class you speak with keywords, so you do not read. Use your Design Your Home choices. Fill in Part 2 of your worksheet. Then write about your dream home in Part 3.</p>
+  <p class="section-sub">This is extra practice. Do it at home if you want. In class you speak with keywords, so you do not read. Use your Design Your Home choices. Fill in Part 2 of your worksheet. Then write about your dream home in Part 3.</p>
   <div class="panel" id="s8plan"></div>
   <div class="panel">
     <h3 class="step-title">Write 6 sentences about your dream home</h3>
@@ -1392,13 +1401,13 @@ function wireS9(){
   const reasons2 = GOOD_REASONS.map(r=>`<button class="choice-btn" data-gr="${r}">${r}</button>`).join('');
   mine.innerHTML = `<p class="section-sub">I want a ...</p><div class="choices wrap" id="s9rooms">${rooms}</div>
     <p class="section-sub" style="margin-top:14px;">because it is ...</p><div class="choices wrap" id="s9reasons">${reasons}</div>
-    <p class="section-sub" style="margin-top:14px;">I think a good home has ...</p><div class="choices wrap" id="s9ideas">${ideas}</div>
+    <p class="section-sub" style="margin-top:14px;">I also want ...</p><div class="choices wrap" id="s9ideas">${ideas}</div>
     <p class="section-sub" style="margin-top:14px;">because it is ...</p><div class="choices wrap" id="s9reasons2">${reasons2}</div>
     <div id="s9script" style="margin-top:18px;"></div>`;
   let fav = null, fr = null, gi = null, gr = null;
   function build(){
     if(!fav || !fr || !gi || !gr) return;
-    const lines = ['Hello.', 'This is my perfect home.'].concat(thereLines(myHome).map(l=>l.say), [`I want a ${fav} because it is ${fr}.`, `I think a good home has ${gi} because it is ${gr}.`, 'Thank you.']);
+    const lines = ['Hello.', 'This is my perfect home.'].concat(thereLines(myHome).map(l=>l.say), [`I want a ${fav} because it is ${fr}.`, `I also want ${gi} because it is ${gr}.`, 'Thank you.']);
     revealList('s9script', lines, ()=>{ mineDone = true; maybeDone(); });
   }
   function bindPick(containerId, attr, setter){
@@ -1423,7 +1432,9 @@ function renderS10(){
       <div class="present-text"><b>${s.title}</b><span>${s.text}</span></div>
       <div class="present-check" aria-hidden="true">✓</div>
     </div>`).join('');
-  const can = CAN_DO.map((c,i)=>`<button class="choice-btn multi" data-can="${i}"><span class="letter">✓</span> ${c}</button>`).join('');
+  const can = CAN_DO.map((c,i)=>`
+    <div class="rubric-row"><div><div class="lbl">${c}</div></div>
+      <div class="rate" data-can="${i}">${SCALE.map(s=>`<button type="button" data-pts="${s.v}">${s.label}</button>`).join('')}</div></div>`).join('');
   return `
   <div class="section-eyebrow">Section 8 · Present</div>
   <h2 class="section-title">My Perfect Home</h2>
@@ -1435,8 +1446,9 @@ function renderS10(){
     <div class="choices">${PEER_CHECKLIST.map((c,i)=>`<button class="choice-btn multi" data-pk="${i}"><span class="letter">✓</span> ${c}</button>`).join('')}</div>
   </div>
   <div class="panel">
-    <h3 class="step-title">I can ...</h3>
-    <div class="choices">${can}</div>
+    <h3 class="step-title">Self-check</h3>
+    <p class="section-sub">Be honest. This is feedback for you. Choose one for each sentence.</p>
+    ${can}
     <div class="feedback" id="s10fb"></div>
   </div>
   <div class="panel">
@@ -1462,11 +1474,11 @@ function wireS10(){
       check();
     });
   });
-  document.querySelectorAll('#app [data-can]').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      const i = +b.dataset.can;
-      b.classList.toggle('sel');
-      if(b.classList.contains('sel')) can.add(i); else can.delete(i);
+  document.querySelectorAll('#app [data-can]').forEach(row=>{
+    row.addEventListener('click', e=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      [...row.children].forEach(x=>x.classList.remove('sel')); btn.classList.add('sel');
+      can.add(+row.dataset.can);
     });
   });
 }

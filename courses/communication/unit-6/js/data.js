@@ -8,6 +8,15 @@
      total -> the Sunny Café role-play.
    Food and Culture, the Practice Lab and the reflection are take-home.
    The computer voice is the browser's own text-to-speech (en-US).
+   REVISED 2026-11-23: the output is ordering a meal politely in the Sunny Café
+   role-play (group of 3). CORE path: about 78 minutes (Warm-Up, Food and
+   Restaurant Words, Listen: At the Restaurant, How to Order Food, Restaurant
+   Challenge, the Sunny Café role-play, Self-Check, Exit Ticket). The Side
+   Dishes and Desserts menu cards, dessert choice, Echo Race, sound tips and
+   the Practice Lab are OPTIONAL (shown with an "Optional" label). The four
+   success criteria are the SAME in the cover objectives, the group checklist
+   and the self-check. Met / Almost / Not yet is formative, not pass or fail.
+   Section comments below match the section numbers shown to students.
    Content sourced from the "Cultural Differences: Food and Eating" study guide
    for English for Communication, A1 level. Instructions are kept short. */
 
@@ -31,7 +40,7 @@ const FOOD_VOCAB = [
   {id:'soup',    ic:'🍲', nm:'Soup',    ex:'I like soup.'}
 ];
 
-/* ===== Section 3: Food and Culture ===== */
+/* ===== Food and Culture (shown in the Practice Lab, take-home) ===== */
 const CULTURE_TABLE = {
   rows: ['What do people eat?', 'What time do people eat?', 'Eating with?', 'Utensils?'],
   countries: [
@@ -47,12 +56,12 @@ const CULTURE_QUESTIONS = [
 ];
 const CULTURE_TIP = [
   'Some food may be spicy.',
-  'Some people don\'t eat certain food.',
+  'Some people don\'t eat certain foods.',
   'Different cultures, different ways.',
   'Be open. Be kind. Enjoy together.'
 ];
 
-/* ===== Section 4: Restaurant Vocabulary (matching) ===== */
+/* ===== Section 2: Restaurant Vocabulary (matching) ===== */
 const RESTAURANT_VOCAB = [
   {id:'menu', ic:'📋', nm:'Menu'},
   {id:'server', ic:'🧑‍🍳', nm:'Waiter / Server'},
@@ -65,7 +74,7 @@ const RESTAURANT_VOCAB = [
   {id:'drink', ic:'🥤', nm:'Drink'}
 ];
 
-/* ===== Section 5: How to Order Food ===== */
+/* ===== Section 4: How to Order Food ===== */
 const ORDER_PHRASES = [
   'Can I have ___, please?',
   'I\'d like ___, please.',
@@ -88,7 +97,7 @@ const ORDER_DRINK_CHOICES = [
   {ic:'🥛', nm:'milk'}
 ];
 
-/* ===== Section 6: Restaurant Conversation (branching, decision points) ===== */
+/* ===== Section 3, Part A: Restaurant Conversation (branching, decision points) ===== */
 const CONVERSATION_STEPS = [
   {
     server: 'Hello. What would you like?',
@@ -128,7 +137,7 @@ const CONVERSATION_STEPS = [
   }
 ];
 
-/* ===== Section 7: Build Your Order ===== */
+/* ===== Section 4: Build Your Order (speaking ladder level 2) ===== */
 const BUILD_MAINS = [
   {ic:'🍚', nm:'Fried rice'},
   {ic:'🍜', nm:'Noodles'},
@@ -148,7 +157,7 @@ const BUILD_DESSERTS = [
   {ic:'✖️', nm:'None'}
 ];
 
-/* ===== Section 8: Speaking Task, Ordering Food at a Restaurant =====
+/* ===== Section 6: Speaking Task, Ordering Food at a Restaurant =====
    Final classroom speaking task before the real-restaurant assignment. Groups
    of 3: two Customers and one Waiter, ordering from a small sample menu. */
 const RESTAURANT_NAME = 'Sunny Café';
@@ -156,11 +165,10 @@ const RESTAURANT_MENU = [
   { cat:'Main Dishes', items:[
     {nm:'Fried Rice', price:80},
     {nm:'Chicken Noodles', price:90},
-    {nm:'Chicken Fried Rice', price:85},
     {nm:'Pad Thai', price:90},
     {nm:'Vegetable Rice', price:75}
   ]},
-  { cat:'Side Dishes', items:[
+  { cat:'Side Dishes', optional:true, items:[
     {nm:'French Fries', price:50},
     {nm:'Spring Rolls', price:55},
     {nm:'Salad', price:45},
@@ -174,7 +182,7 @@ const RESTAURANT_MENU = [
     {nm:'Milk', price:35},
     {nm:'Iced Tea', price:40}
   ]},
-  { cat:'Desserts', items:[
+  { cat:'Desserts', optional:true, items:[
     {nm:'Ice Cream', price:50},
     {nm:'Mango Sticky Rice', price:60},
     {nm:'Chocolate Cake', price:65},
@@ -183,29 +191,22 @@ const RESTAURANT_MENU = [
   ]}
 ];
 const MODEL_CONVERSATION = [
-  {who:'a', label:'Student A', text:'Hi.'},
-  {who:'b', label:'Student B', text:'Hi.'},
   {who:'w', label:'Student C (Waiter)', text:'Hello. Welcome to Sunny Café. Here are your menus.'},
   {who:'a', label:'Student A', text:'Thank you.'},
-  {who:'b', label:'Student B', text:'What do you like?'},
-  {who:'a', label:'Student A', text:'I like fried rice. What about you?'},
-  {who:'b', label:'Student B', text:'I like noodles. I want chicken noodles.'},
-  {who:'a', label:'Student A', text:'That sounds good.'},
   {who:'w', label:'Student C (Waiter)', text:'Are you ready to order?'},
   {who:'a', label:'Student A', text:'Yes, please.'},
   {who:'w', label:'Student C (Waiter)', text:'What would you like?'},
   {who:'a', label:'Student A', text:"I'd like fried rice, please."},
   {who:'w', label:'Student C (Waiter)', text:'And you?'},
-  {who:'b', label:'Student B', text:"I'd like chicken noodles, please."},
+  {who:'b', label:'Student B', text:'Can I have chicken noodles, please?'},
   {who:'w', label:'Student C (Waiter)', text:'Would you like a drink?'},
   {who:'a', label:'Student A', text:"I'd like orange juice, please."},
   {who:'b', label:'Student B', text:"I'd like iced tea, please."},
-  {who:'w', label:'Student C (Waiter)', text:'Would you like anything else?'},
-  {who:'a', label:'Student A', text:"Yes. We'd like spring rolls, please."},
-  {who:'b', label:'Student B', text:'And ice cream, please.'},
-  {who:'w', label:'Student C (Waiter)', text:'Is that all?'},
-  {who:'a', label:'Student A', text:'Yes, thank you.'},
-  {who:'w', label:'Student C (Waiter)', text:'Thank you.'}
+  {who:'w', label:'Student C (Waiter)', text:'Anything else?'},
+  {who:'a', label:'Student A', text:'No, thank you.'},
+  {who:'b', label:'Student B', text:'Can I have the bill, please?'},
+  {who:'w', label:'Student C (Waiter)', text:'The total is 255 baht.'},
+  {who:'a', label:'Student A', text:'255 baht. Thank you.'}
 ];
 const PRACTICE_ROUNDS = [
   'Round 1: Follow the model conversation.',
@@ -213,15 +214,15 @@ const PRACTICE_ROUNDS = [
   'Round 3: Practice again without reading every line.'
 ];
 const RESTAURANT_PHRASES_CUSTOMER = [
-  'Hello.', 'What do you like?', 'What about you?', "I'd like ___, please.",
-  'Can I have ___, please?', "I'd like a drink, please.", "That's all, thank you.", 'Thank you.'
+  'Hello.', "I'd like ___, please.", 'Can I have ___, please?',
+  'No, thank you.', 'Can I have the bill, please?', '___ baht. Thank you.'
 ];
 const RESTAURANT_PHRASES_WAITER = [
-  'Hello. Welcome.', 'Are you ready to order?', 'What would you like?', 'And you?',
-  'Would you like a drink?', 'Would you like anything else?', 'Is that all?', 'Thank you.'
+  'Hello. Welcome.', 'What would you like?', 'Would you like a drink?',
+  'Anything else?', 'The total is ___ baht.', 'Thank you.'
 ];
 
-/* ===== Section 9: Restaurant Challenge (checkpoints) ===== */
+/* ===== Section 5: Restaurant Challenge (checkpoints) ===== */
 const CHALLENGE_STEPS = [
   {label:'Choose', q:'What would you like?', opts:['Fried rice','Noodles','Chicken']},
   {label:'Order', q:'What would you like to drink?', opts:['Water','Juice','Soda']},
@@ -229,7 +230,7 @@ const CHALLENGE_STEPS = [
   {label:'Bill', q:'Ready to pay?', opts:['Can I have the bill, please?']}
 ];
 
-/* ===== Section 10: Reflection ===== */
+/* ===== Take-home reflection ===== */
 const REFLECTION_ITEMS = [
   {k:'choose', lbl:'I can choose food.'},
   {k:'talk', lbl:'I can talk about food.'},
@@ -302,11 +303,10 @@ const SECTION_PHOTOS = {
 
 /* ===================== REBUILD ADDITIONS (2026-10-23) ===================== */
 const LESSON_OBJECTIVES = [
-  'Say why you choose food: "I like ___ because it’s ___."',
-  'Understand the waiter and the price in baht.',
   'Order food and a drink politely: "I’d like ___, please."',
-  'Play the waiter: "What would you like? Anything else?"',
-  'Order a whole meal in a group of 3 with no script.'
+  'Answer the waiter: "Anything else?" "No, thank you."',
+  'Ask for the bill: "Can I have the bill, please?"',
+  'Say the total: "The total is ___ baht." Say it back: "___ baht. Thank you."'
 ];
 
 /* ===== Section 1 extras ===== */
@@ -362,36 +362,32 @@ const ECHO_RACE = {
 };
 
 /* ===== Section 5: Restaurant Challenge, Menu Maths ===== */
-const MENU_MATHS_ROUNDS = 3;
+const MENU_MATHS_ROUNDS = 2;
 
 /* ===== Section 6: Speaking Task extras ===== */
 const ORDER_TASK = {
   steps: [
     'Make a group of 3. Student A and B are customers. Student C is the waiter.',
     'Use the Sunny Café menu. Look at the menu, not at paper with sentences.',
-    'Customers order food and a drink. The waiter asks "What would you like?" and "Anything else?"',
-    'Ask for the bill. The waiter says the total in baht. The customer says "Thank you."',
+    'Customers order food and a drink: "I’d like ___, please." The waiter asks: "What would you like?" and "Anything else?"',
+    'Answer: "No, thank you." Then ask for the bill: "Can I have the bill, please?"',
+    'The waiter adds up the menu prices and says the total: "The total is ___ baht." The customer says the number back: "___ baht. Thank you."',
     'Round 2: change roles. Everyone is the waiter one time.'
   ]
 };
 const PEER_CHECKLIST = [
-  'Customers ordered food and a drink.',
-  'Used "I’d like ___, please" every time.',
-  'The waiter asked "What would you like?" and "Anything else?"',
+  'Ordered food and a drink: "I’d like ___, please."',
+  'Answered "Anything else?" with "No, thank you."',
   'Asked for the bill: "Can I have the bill, please?"',
-  'The waiter said the total in baht, and the customer understood.',
-  'Said "Thank you."',
-  'No script: used the menu only, eyes up.'
+  'Said the total ("The total is ___ baht.") and said it back ("___ baht. Thank you.").'
 ];
 
 /* ===== Section 7: Self-check ===== */
 const CAN_DO = [
-  'I can say why I choose food: I like ___ because ___.',
-  'I can name food and restaurant words.',
-  'I can understand the waiter and the price.',
   'I can order food and a drink: I’d like ___, please.',
-  'I can play the waiter: What would you like? Anything else?',
-  'I can order a whole meal with my group, with no script.'
+  'I can answer: Anything else? No, thank you.',
+  'I can ask for the bill: Can I have the bill, please?',
+  'I can say the total and say it back: The total is ___ baht. ___ baht. Thank you.'
 ];
 const SCALE = [
   {v:1, label:'Not yet'},
@@ -401,7 +397,7 @@ const SCALE = [
 
 /* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can order a meal in a restaurant.",
+  "outcome": "I can order a meal politely in a restaurant.",
   "questions": [
     {
       "q": "You want fried rice. What do you say?",

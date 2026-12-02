@@ -1,28 +1,27 @@
 /* ===================== UNIT 4 CONTENT DATA, MY SCHOOL =====================
-   English for Communication, fourth class. Built backward from its output
-   (OBE): the output is a 1 to 2 minute school tour for a new student, with one
-   opinion about what makes a good school. Every section trains one skill the
-   tour needs, so this unit does NOT copy the Unit 1 to 3 section list:
-     places (This is the ___) -> There is / There are -> Is there a ___?
-     -> opinion with "because" (from Unit 3) -> the tour.
-   The places are real PKRU places. PKRU_PLACES below is the ONE place to edit
-   them: change a name, an icon or a model sentence and the whole unit updates.
-   The model sentences are only models, so keep them true for your campus.
-   All content is ORIGINAL, written for this site. A1 language, American
-   English, no dashes. The computer voice is the browser's own text-to-speech
-   (en-US), so there are no audio files to host.
-   Planned for about 90 minutes in a 2-hour class slot. */
+   English for Communication, Unit 4. A 2 hour, speaking-first lesson for A1 (some A2).
+   Rebuilt 2026-12-02 as one-screen slides (same engine as Units 1, 2, 3, 5 and 8). The old scrolling
+   page is kept as a backup in _deliverables/EFC-Unit4-old-page-backup-2026-12-02/.
+   Lesson (minutes): Engage 15 (Campus Photo Talk), Learn 20 (Point and Say: campus places),
+   Learn 10 (Grammar and Sentence Review: to, in, at, on), Practice 15 (Guided Speaking and Because Bridge),
+   Practice 15 (Listening and Model It), Communicate 30 (Campus Tour Mingle, four classmates or more),
+   Reflect and Assess 15 (Self-Check, Exit Ticket) = 120.
+   Six places (teacher confirmed 2026-12-02): library, cafeteria, classroom, computer lab, sports field, gym.
+   "Sports field" replaces "playground". "Gym" is the Gymnasium on the PKRU map (building 34).
+   Pictures: library, cafeteria, classroom and sports field use the existing campus images. The computer lab
+   and gym are drawn placeholders (efc-u4-computerlab.jpg, efc-u4-gym.jpg). Replace the files with real
+   photos later, keep the same names. A1 American English, no dashes. */
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},
-  {key:'s1', label:'Warm-Up: My Favorite Place'},
-  {key:'s2', label:'PKRU Places: There Is, There Are'},
-  {key:'s3', label:'Listen: Mark the Map'},
-  {key:'s4', label:'Say It!'},
-  {key:'s5', label:'Game: Hidden Place'},
-  {key:'s6', label:'What Makes a Good School?'},
-  {key:'s7', label:'Speaking Task: School Tour'},
-  {key:'s8', label:'Self-Check'},
+  {key:'s1', label:'Engage: Campus Photo Talk'},
+  {key:'s2', label:'Point & Say: Campus Places'},
+  {key:'s3', label:'Grammar and Sentence Review'},
+  {key:'s4', label:'Guided Speaking and Because Bridge'},
+  {key:'s5', label:'Listening: Two Friends on Campus'},
+  {key:'s5b', label:'Model It'},
+  {key:'s6', label:'Campus Tour Mingle'},
+  {key:'s7', label:'Self-Check'},
   {key:'exit', label:'Exit Ticket'},
   {key:'complete', label:'Complete'}
 ];
@@ -30,227 +29,246 @@ const SECTION_META = [
 const COURSE_META = {
   course: 'English for Communication',
   courseCode: 'communication',
-  unit: 'Unit 4, My School: What Makes a Good School?',
+  unit: 'Unit 4, My School',
   unitCode: 'unit-4'
 };
 
 const LESSON_OBJECTIVES = [
-  'Name places at PKRU: "This is the library."',
-  'Say what is there: "There is a ___. There are two ___."',
-  'Answer: "Is there a ___?" with "Yes, there is." or "No, there isn’t."',
-  'Give an opinion: "I think a good school has ___ because ___."',
-  'Give a school tour of 1 to 2 minutes with no paper.'
+  'Name six places on campus.',
+  'Say where you go, study and eat, and when, with to, in, at and on.',
+  'Give a reason with because.',
+  'Listen to a short talk about campus life.',
+  'Ask four classmates about their campus life.'
+];
+const LESSON_GOAL = 'At the end, you take a Campus Tour: you ask four classmates where they study, eat and play.';
+
+const PIC = {
+  library:   {file:'efc-u4-library.jpg',     alt:'Students reading in a library with many books'},
+  cafeteria: {file:'efc-u4-canteen.jpg',     alt:'Students eating lunch at tables in a cafeteria'},
+  classroom: {file:'efc-u4-classes.jpg',     alt:'A classroom building with open walkways'},
+  lab:       {file:'efc-u4-computerlab.jpg', alt:'A computer lab with desks and computers'},
+  field:     {file:'efc-u4-field.jpg',       alt:'A sports field and running track'},
+  gym:       {file:'efc-u4-gym.jpg',         alt:'A gym with a basketball hoop and a ball'},
+  cover:     {file:'efc-u4-cover.jpg',       alt:'Students walking on campus'}
+};
+
+/* The six campus places. see: one answer to "What can you see?" */
+const PLACES = [
+  {pic:'library',   word:'library',      see:'I can see books.'},
+  {pic:'cafeteria', word:'cafeteria',    see:'I can see food and tables.'},
+  {pic:'classroom', word:'classroom',    see:'I can see a classroom building.'},
+  {pic:'lab',       word:'computer lab', see:'I can see computers.'},
+  {pic:'field',     word:'sports field', see:'I can see a field and a track.'},
+  {pic:'gym',       word:'gym',          see:'I can see a basketball hoop.'}
 ];
 
-/* ===== The PKRU places (EDIT HERE) =====
-   id: short key. name: the words after "the". icon: the picture used on the map.
-   model: 2 short model sentences. They are examples, not facts students must copy.
-   Replace these with the real names on your campus. */
-/* photo: a file in assets/images/. To use a REAL PKRU photo, save it over the file with the same name (.jpg). */
-const PKRU_PLACES = [
-  {id:'library', photo:'efc-u4-library.jpg',  name:'library',             icon:'📚', model:'There are many books. There are quiet tables.'},
-  {id:'mgmt', photo:'efc-u4-mgmt.jpg',     name:'management building', icon:'🏢', model:'There are many offices. There is a front desk.'},
-  {id:'canteen', photo:'efc-u4-canteen.jpg',  name:'canteen',             icon:'🍜', model:'There are many tables. There is a lot of food.'},
-  {id:'classes', photo:'efc-u4-classes.jpg',  name:'classroom building',  icon:'🏫', model:'There are many classrooms. There are stairs.'},
-  {id:'field', photo:'efc-u4-field.jpg',    name:'sports field',        icon:'⚽', model:'There is a big field. There are two goals.'},
-  {id:'parking', photo:'efc-u4-parking.jpg',  name:'parking lot',         icon:'🅿️', model:'There are many motorbikes. There are some cars.'}
-];
-
-/* ===== Section 1: Warm-Up, My Favorite Place ===== */
-const FAV_PLACE = {
+/* ===== Engage: Campus Photo Talk ===== */
+const PHOTO_TALK = {
   steps: [
-    'Think of your favorite place at school. It can be a room, a table, or a quiet corner.',
-    'Draw it quickly on paper, or see it in your head. Two minutes only.',
-    'Tell your partner: "My favorite place is ___ because it’s ___."',
-    'Ask: "What about you?" Listen. Then say "Me too!" or "Why?"',
-    'Change partners and do it again.'
+    'Look at the photo.',
+    'Answer the question: What can you see?',
+    'Then tell a partner: Where do you go on campus?'
   ],
-  sentences: ['My favorite place is the library.', 'My favorite place is the canteen.', 'I like the sports field because it’s fun.', 'I like the library because it’s quiet.'],
-  helpers: ['What about you?', 'Me too!', 'Why?', 'Because it’s quiet.']
+  questions: ['What can you see?', 'Where do you study?', 'Where do you eat?', 'Where do you meet your friends?'],
+  partner: {
+    ask: ['Where do you study?', 'Where do you eat?', 'Where do you meet your friends?'],
+    say: ['I study in the library.', 'I eat at the cafeteria.', 'I meet my friends at the sports field.', 'Me too!']
+  }
 };
-const FAV_CHECKS = ['I named a place at school.', 'I said "because" and a reason.', 'I asked "What about you?"'];
 
-/* ===== Section 2: PKRU Places, There Is, There Are ===== */
-const IS_ARE_RULE = {
-  one: {label:'one thing', frame:'There is a ___.', example:'There is a library.'},
-  many: {label:'two or more', frame:'There are ___.', example:'There are many books.'},
-  note: 'In speech we often say "There’s a library." That is the same as "There is a library."'
-};
-const FRAMES = [
-  {frame:'This is the ___.', example:'This is the library.'},
-  {frame:'There is a ___.', example:'There is a quiet room.'},
-  {frame:'There are two ___.', example:'There are two canteens.'},
-  {frame:'Is there a ___?', example:'Is there a library?'},
-  {frame:'Are there any ___?', example:'Are there any computers?'},
-  {frame:'Yes, there is. / No, there isn’t.', example:'Yes, there is.'}
-];
-const IS_ARE_QUIZ = [
-  {q:'There ___ a library.', options:['is','are'], correct:0},
-  {q:'There ___ many students.', options:['is','are'], correct:1},
-  {q:'There ___ two canteens.', options:['is','are'], correct:1},
-  {q:'There ___ a big field.', options:['is','are'], correct:0}
-];
-const ANSWER_QUIZ = [
-  {q:'Is there a library? You see a library on the map. You say:', options:['Yes, there is.','Yes, there are.','Yes, it is.'], correct:0},
-  {q:'Is there a swimming pool? There is no pool. You say:', options:['No, there isn’t.','No, there aren’t.','No, I don’t.'], correct:0},
-  {q:'Are there any classrooms? There are many. You say:', options:['Yes, there is.','Yes, there are.','Yes, they are.'], correct:1}
-];
-const PICK_QUESTION = [
-  {goal:'You want to know if there is a library.', options:['Is there a library?','There is library?','Are there a library?'], correct:0},
-  {goal:'You want to know about many computers.', options:['Are there any computers?','Is there any computers?','There are computers?'], correct:0},
-  {goal:'You want to name a place for a new student.', options:['This is the library.','This the library is.','It library is.'], correct:0}
-];
-
-/* ===== Section 3: Listen, Mark the Map =====
-   Part A: hear a short description, tap the place on the map.
-   Part B: one or many? Listen for "There is" or "There are". */
-const LISTEN_PLACES = [
-  {say:'There are many books. There are quiet tables. You can read here.', pitch:1.12, answer:'library', options:['library','canteen','parking lot']},
-  {say:'There are many tables. There is a lot of food. You can eat here.', pitch:0.85, answer:'canteen', options:['management building','canteen','sports field']},
-  {say:'There are many offices. Staff work here. You can ask for help here.', pitch:1.05, answer:'management building', options:['library','management building','classroom building']},
-  {say:'There is a big field. There are two goals. You can play soccer here.', pitch:0.9, answer:'sports field', options:['sports field','parking lot','canteen']}
-];
-const LISTEN_COUNT = [
-  {say:'There is a canteen.', pitch:1.1, answer:0},
-  {say:'There are three libraries.', pitch:0.85, answer:1},
-  {say:'There are many classrooms.', pitch:1.05, answer:1},
-  {say:'There is a big field.', pitch:0.9, answer:0}
-];
-const COUNT_OPTIONS = ['One (There is)', 'Many (There are)'];
-
-/* ===== Section 4: Say It! ===== */
-const SOUND_TIPS = {
-  contraction: {written:'There is', fast:'"There’s"', ex:'There’s a library.', note:'In fast speech, "There is" is short: "There’s".'},
-  plural: [
-    {text:'classrooms', note:'The -s sounds like /z/. Say "classroomz".'},
-    {text:'books', note:'The -s sounds like /s/. Say "books".'}
-  ],
-  question: {text:'Is there a library?', note:'The voice goes up at the end of a yes/no question.'}
-};
-const LADDER_MODEL = [
-  'This is the library.',
-  'There are many books.',
-  'This is the canteen.',
-  'There is a lot of food.'
-];
-const ECHO_RACE = {
+/* ===== Learn: Point & Say ===== */
+const POINT_SAY = {
   steps: [
-    'Make 2 teams. Your teacher shows a place on the map.',
-    'Team 1 says: "This is the ___. There is / There are ___."',
-    'Give 1 point for the place and 1 point for the right "is" or "are".',
-    'Team 2 gets the next place. Keep going.',
-    'Last round: one student from each team says three places alone.'
+    'Work with a partner.',
+    'Partner A points to a photo.',
+    'Partner B says the place. Example: "library".',
+    'Switch roles. Do all six places.'
   ]
 };
+const PIC_QUIZ = [
+  {pic:'cafeteria', options:['library', 'cafeteria', 'gym'], correct:1},
+  {pic:'lab', options:['computer lab', 'classroom', 'sports field'], correct:0},
+  {pic:'field', options:['gym', 'cafeteria', 'sports field'], correct:2},
+  {pic:'classroom', options:['classroom', 'library', 'computer lab'], correct:0}
+];
 
-/* ===== Section 5: Game, Hidden Place ===== */
-const HIDDEN = {
+/* ===== Learn: Grammar and Sentence Review ===== */
+const PATTERN1 = [
+  {pic:'library', say:'I go to the library.'},
+  {pic:'cafeteria', say:'I go to the cafeteria.'},
+  {pic:'lab', say:'I go to the computer lab.'}
+];
+/* in = inside a room, at = a place for an activity */
+const PATTERN2 = [
+  {pic:'library',   a:'I study', prep:'in', b:'the library.',       say:'I study in the library.'},
+  {pic:'classroom', a:'I study', prep:'in', b:'the classroom.',     say:'I study in the classroom.'},
+  {pic:'cafeteria', a:'I eat',   prep:'at', b:'the cafeteria.',     say:'I eat at the cafeteria.'},
+  {pic:'gym',       a:'I play sports', prep:'at', b:'the gym.',     say:'I play sports at the gym.'}
+];
+const PATTERN3 = [
+  {pic:'classroom', a:'I go to class', day:'on Mondays', say:'I go to class on Mondays.'},
+  {pic:'library',   a:'I study in the library', day:'on Tuesdays', say:'I study in the library on Tuesdays.'},
+  {pic:'gym',       a:'I play sports', day:'on Fridays', say:'I play sports on Fridays.'}
+];
+const PATTERN4 = [
+  {main:'My favorite place is the library', because:'it’s quiet', say:'My favorite place is the library because it’s quiet.'},
+  {main:'My favorite place is the cafeteria', because:'the food is good', say:'My favorite place is the cafeteria because the food is good.'},
+  {main:'I like the computer lab', because:'I can use a computer', say:'I like the computer lab because I can use a computer.'}
+];
+const TIAO = [
+  {word:'TO', ic:'to', head:'Going to a place', ex:['I go to the library.', 'I go to the cafeteria.']},
+  {word:'IN', ic:'in', head:'Inside a room', ex:['I study in the library.', 'I study in the classroom.']},
+  {word:'AT', ic:'at', head:'A place for an activity', ex:['I eat at the cafeteria.', 'I play sports at the gym.']},
+  {word:'ON', ic:'on', head:'Days', ex:['I go to class on Mondays.', 'I study on Fridays.']}
+];
+/* Verb + expression match. correct = index of the right expression. */
+const VERB_MATCH = [
+  {verb:'Go',    options:['to the library', 'homework', 'soccer'], correct:0},
+  {verb:'Play',  options:['soccer', 'homework', 'to the library'], correct:0},
+  {verb:'Do',    options:['soccer', 'homework', 'in the library'], correct:1},
+  {verb:'Study', options:['in the library', 'soccer', 'to the cafeteria'], correct:0},
+  {verb:'Eat',   options:['homework', 'to the library', 'at the cafeteria'], correct:2}
+];
+
+/* ===== Practice: Guided Speaking and Because Bridge ===== */
+const FRAME5 = [
+  {pic:'lab',       ic:'to',  frame:'I go to the ___.',          say:'I go to the computer lab.'},
+  {pic:'classroom', ic:'in',  frame:'I study in the ___.',       say:'I study in the classroom.'},
+  {pic:'cafeteria', ic:'at',  frame:'I eat at the ___.',         say:'I eat at the cafeteria.'},
+  {pic:null,        ic:'on',  frame:'I go to class on ___.',     say:'I go to class on Mondays.'},
+  {pic:'library',   ic:'bridge', frame:'My favorite place is the ___ because ___.', say:'My favorite place is the library because it’s quiet.'}
+];
+const DAYS = ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays'];
+const REASONS = ['it’s quiet', 'the food is good', 'I can use a computer', 'it’s big', 'it’s fun', 'my friends are there'];
+const BUILD = {
+  frames: [
+    {key:'go',    frame:'I go to the ___.'},
+    {key:'study', frame:'I study in the ___.'},
+    {key:'eat',   frame:'I eat at the ___.'},
+    {key:'day',   frame:'I go to class on ___.'},
+    {key:'fav',   frame:'My favorite place is the ___ because ___.'}
+  ],
+  opts: {
+    go: PLACES.map(p => p.word),
+    study: ['library', 'classroom', 'computer lab'],
+    eat: ['cafeteria'],
+    day: DAYS,
+    fav: PLACES.map(p => p.word),
+    why: REASONS
+  },
+  model: [
+    'I go to the library.',
+    'I study in the computer lab.',
+    'I eat at the cafeteria.',
+    'I go to class on Mondays.',
+    'My favorite place is the library because it’s quiet.'
+  ]
+};
+const BUILD_STEPS = [
+  'Choose a place or a day for each frame.',
+  'Choose a reason. Say your five sentences alone.',
+  'Say them to a partner. Your partner says: "Me too!" or "Why?"'
+];
+
+/* ===== Practice: Listening, Two Friends on Campus ===== */
+const TALKS = [
+  {
+    key:'campus', name:'Nok and Ben',
+    lines:[
+      {who:'A', text:'Hi, Ben! Where do you study?'},
+      {who:'B', text:'I study in the library. I go there on Tuesdays.'},
+      {who:'A', text:'Why do you like the library?'},
+      {who:'B', text:'Because it’s quiet. Where do you eat lunch?'},
+      {who:'A', text:'I eat at the cafeteria. The food is good.'},
+      {who:'B', text:'Do you play sports?'},
+      {who:'A', text:'Yes! I play sports at the gym on Fridays.'}
+    ],
+    tasks: [
+      {q:'1. Where does Ben study?', options:['In the library', 'In the computer lab'], correct:0},
+      {q:'2. When does Ben go to the library?', options:['On Tuesdays', 'On Fridays'], correct:0},
+      {q:'3. Why does Ben like the library?', options:['It’s quiet.', 'It’s big.'], correct:0},
+      {q:'4. Where does Nok eat lunch?', options:['At the cafeteria', 'At the gym'], correct:0}
+    ]
+  }
+];
+const VOICE = {A:{pitch:1.15}, B:{pitch:0.8}};
+const SPEAKERS = {A:'Nok', B:'Ben'};
+
+/* ===== Model It: AVOID vs DO THIS ===== */
+const MODEL_IT = {
+  avoid: [
+    {who:'A', text:'Where do you study?'},
+    {who:'B', text:'Library.'},
+    {who:'A', text:'Why?'},
+    {who:'B', text:'Quiet.'}
+  ],
+  good: [
+    {who:'A', text:'Where do you study?'},
+    {who:'B', text:'I study in the library on Tuesdays.'},
+    {who:'A', text:'Why do you like it?'},
+    {who:'B', text:'My favorite place is the library because it’s quiet. How about you?'}
+  ],
+  cues: [
+    {head:'Place', text:'I study in the library.'},
+    {head:'Day', text:'I go there on Tuesdays.'},
+    {head:'Reason', text:'because it’s quiet.'},
+    {head:'Ask back', text:'How about you?'}
+  ],
+  pick: {q:'Which talk is clearer and more interesting?', options:['Talk 1: AVOID', 'Talk 2: DO THIS'], correct:1}
+};
+
+/* ===== Communicate: Campus Tour Mingle ===== */
+const MINGLE_MIN = 4;
+const MINGLE = {
+  mission: 'Welcome to the Campus Tour! Find out where four classmates study, eat and play.',
+  questions: [
+    {q:'Where do you study?', frame:'I study in the ___.'},
+    {q:'Where do you eat lunch?', frame:'I eat at the ___.'},
+    {q:'Where do you meet your friends?', frame:'I meet my friends at the ___.'},
+    {q:'Where do you play sports?', frame:'I play sports at the ___.'},
+    {q:'What is your favorite place on campus?', frame:'My favorite place is the ___.'},
+    {q:'Why do you like it?', frame:'Because ___.'}
+  ],
   steps: [
-    'Work in a group of 3 or 4. One student is the Keeper. The Keeper presses "Pick a secret place" and looks. Nobody else looks!',
-    'The others ask yes/no questions: "Is there a bed?" "Are there any books?" The Keeper answers: "Yes, there is." or "No, there isn’t."',
-    'You can ask only 8 questions. Then guess: "Is it the library?"',
-    'Right guess: you win a point. Then a new Keeper takes the phone.'
+    {ic:'find', head:'Find', text:'A classmate. Stand up.'},
+    {ic:'ask', head:'Ask', text:'Your questions. Listen.'},
+    {ic:'write', head:'Write', text:'Name and key words'},
+    {ic:'thanks', head:'Say', text:'"Thank you!"'},
+    {ic:'move', head:'Move', text:'Talk to four or more classmates'}
   ],
-  starters: ['Is there a ___?', 'Are there any ___?', 'Can you eat here?', 'Is it the ___?'],
-  answers: ['Yes, there is.', 'Yes, there are.', 'No, there isn’t.', 'No, there aren’t.']
+  demo: [
+    {who:'A', text:'Where do you study?'},
+    {who:'B', text:'I study in the library.'},
+    {who:'A', text:'Where do you eat lunch?'},
+    {who:'B', text:'I eat at the cafeteria.'},
+    {who:'A', text:'What is your favorite place?'},
+    {who:'B', text:'My favorite place is the library because it’s quiet.'},
+    {who:'A', text:'Thank you!'}
+  ],
+  columns: ['Classmate’s name', 'Studies in', 'Eats at', 'Meets friends at', 'Plays sports at', 'Favorite place and why']
 };
-const HIDDEN_CLUES = ['books', 'tables', 'food', 'offices', 'a field', 'motorbikes', 'stairs', 'a front desk'];
+const SAFETY_NET = [
+  {ic:'ask', head:'Question', say:'Where do you study?'},
+  {ic:'in', head:'Study', say:'I study in the ___.'},
+  {ic:'at', head:'Eat', say:'I eat at the ___.'},
+  {ic:'find', head:'Friends', say:'I meet my friends at the ___.'},
+  {ic:'bridge', head:'Favorite place', say:'My favorite place is the ___ because ___.'},
+  {ic:'back', head:'Ask back', say:'How about you?'}
+];
+const MINGLE_HELP = ['Can you say that again, please?', 'Slowly, please.', 'Me too!', 'Really?', 'Thank you!'];
 
-/* ===== Section 6: What Makes a Good School? ===== */
-const GOOD_IDEAS = [
-  {id:'teachers', text:'good teachers', say:'good teachers'},
-  {id:'library',  text:'a big library', say:'a big library'},
-  {id:'wifi',     text:'fast Wi-Fi', say:'fast Wi-Fi'},
-  {id:'food',     text:'cheap food', say:'cheap food'},
-  {id:'friends',  text:'friendly students', say:'friendly students'},
-  {id:'clean',    text:'clean toilets', say:'clean toilets'},
-  {id:'aircon',   text:'air conditioning', say:'air conditioning'},
-  {id:'safe',     text:'a safe campus', say:'a safe campus'}
-];
-const OPINION_FRAMES = [
-  {frame:'I think a good school has ___ because ___.', example:'I think a good school has good teachers because they help us.'},
-  {frame:'For me, ___ is number 1.', example:'For me, fast Wi-Fi is number 1.'},
-  {frame:'My number 1 is ___ because it’s ___.', example:'My number 1 is a big library because it’s quiet.'}
-];
-const RANK_STEPS = [
-  'Choose your top 3 ideas. Tap them in order: first is number 1.',
-  'Tell your partner: "My number 1 is ___ because ___."',
-  'Listen to your partner. Ask: "Why?"',
-  'Do you have the same number 1? Say "Me too!" If not, that is OK. Everyone can think differently.'
-];
-
-/* ===== Section 7: Speaking Task, School Tour ===== */
-const TOUR = {
-  title:'School Tour',
-  steps:[
-    'Find a partner you do not sit with every day. Your partner is a new student.',
-    'Use the PKRU map below. Look at the pictures, not at paper with sentences.',
-    'Tour 1: show 3 or more places. Say "This is the ___." and what is there.',
-    'Then give your opinion: "I think a good school has ___ because ___."',
-    'Your partner asks you 2 questions: "Is there a ___?" Answer with Yes, there is. or No, there isn’t.',
-    'Time: 1 to 2 minutes. Then change roles.'
-  ],
-  model:[
-    'Welcome to PKRU! This is the library.',
-    'There are many books and there are quiet tables.',
-    'This is the canteen. There is a lot of food.',
-    'This is the sports field. There is a big field and there are two goals.',
-    'I think a good school has good teachers because they help us.'
-  ],
-  questions:['Is there a library?', 'Is there a canteen?', 'Are there any computers?', 'Is there a parking lot?']
-};
-const PEER_CHECKLIST = [
-  'Named 3 or more places: "This is the ___."',
-  'Used There is / There are right (3 of 3).',
-  'Gave an opinion: "I think a good school has ___ because ___."',
-  'Answered 2 questions with Yes, there is. / No, there isn’t.',
-  'Spoke for 1 to 2 minutes.',
-  'Used the map only, eyes up (no reading).'
-];
-
-/* ===== Section 8: Self-Check ===== */
+/* ===== Reflect and Assess ===== */
 const CAN_DO = [
-  'I can name places at PKRU: This is the library.',
-  'I can say what is there with There is and There are.',
-  'I can answer: Is there a ___? Yes, there is. No, there isn’t.',
-  'I can give an opinion with I think and because.',
-  'I can understand a short description of a place.',
-  'I can give a 1 to 2 minute school tour with no paper.'
+  'I can name six campus places.',
+  'I can say where I study and eat.',
+  'I can use to, in, at and on.',
+  'I can give a reason with because.'
 ];
 const SCALE = [
   {v:1, label:'Not yet'},
   {v:2, label:'Almost'},
   {v:3, label:'Yes!'}
 ];
-
-/* ===== Extra practice (take-home, separate site) ===== */
-const EXTRA = {
-  label:'Extra practice: Wonder Library, English Expedition',
-  note:'Listen and read more English about places and school life. About 10 minutes, on your phone.',
-  href:'https://wonder-library.vercel.app/#/english'
-};
-
-/* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can give a short tour of my school with one opinion.",
-  "questions": [
-    {
-      "q": "There ___ two canteens at our school.",
-      "options": [
-        "is",
-        "are",
-        "am"
-      ],
-      "correct": 1
-    },
-    {
-      "q": "Which sentence is an opinion with a reason?",
-      "options": [
-        "I think a good school has good teachers because they help us.",
-        "This is the library.",
-        "There is a library."
-      ],
-      "correct": 0
-    }
-  ]
+  outcome: 'I can talk about my school.'
 };

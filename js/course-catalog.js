@@ -396,7 +396,7 @@ const COURSE_CATALOG = [
         unit: 'Unit 2: Small Talk',
         short: 'Unit 2',
         href: '/courses/communication/unit-2/index.html',
-        blurb: 'Small Talk. Learn the chat pattern: ask, answer, add, ask back. Listen to short chats, play Spin &amp; Talk, learn to open and close a chat, and meet someone new for a chat of about 2 minutes.',
+        blurb: 'Small Talk. Learn the chat pattern: ask, answer, add, ask back. Listen to short chats, play Spin &amp; Talk, learn to open and close a chat, and meet someone new for a chat of 2 to 3 minutes.',
         locked: false,
         practice: {
           activities: [
@@ -416,19 +416,26 @@ const COURSE_CATALOG = [
         unit: 'Unit 3: Likes and Dislikes',
         short: 'Unit 3',
         href: '/courses/communication/unit-3/index.html',
-        blurb: 'Likes and Dislikes. Say what you like and do not like, give a reason with because, listen to who likes what, play This or That, and interview a classmate about favorites.',
+        blurb: 'Likes and Dislikes. Preference Movement, eight hobby words, like, love and don\'t like with verb-ing, the Because Bridge, Fix the Frame, two listening talks, and a Hobby Expo Mingle with four classmates.',
         locked: false,
         practice: {
           activities: [
-            { label:'How Much Do You Like It?', section:'s2', icon:'👍' },
-            { label:'Who Likes What?', section:'s3', icon:'🎧' },
-            { label:'Say It!', section:'s4', icon:'🗣️' },
-            { label:'This or That', section:'s5', icon:'🎲' },
-            { label:'Notes and He/She', section:'s5b', icon:'📝' },
-            { label:'Favorites Interview', section:'s6', icon:'📋' }
+            { label:'Preference Movement', section:'s1', icon:'👍' },
+            { label:'Point & Say: Hobbies', section:'s2', icon:'🎨' },
+            { label:'Grammar Support: Fix the Frame', section:'s3', icon:'🛠️' },
+            { label:'Guided Speaking and Because Bridge', section:'s4', icon:'🌉' },
+            { label:'Listening: Mai and Tom', section:'s5', icon:'🎧' },
+            { label:'Model It', section:'s5b', icon:'🗣️' },
+            { label:'Hobby Expo Mingle', section:'s6', icon:'🤝' },
+            { label:'Check Yourself', section:'s7', icon:'✅' }
           ]
         },
-        downloads: { materials: [] },
+        downloads: {
+          materials: [
+            { title:'Likes and Dislikes Student Pack', type:'Study Guide', file:'/assets/study-guide/Unit3-Likes-and-Dislikes-Student-Pack.pdf', icon:'📄' },
+            { title:'Hobby Expo Mingle Worksheet and Cards', type:'Worksheet', file:'/assets/study-guide/Unit3-Hobby-Expo-Mingle-Worksheet-and-Cards.pdf', icon:'📄' }
+          ]
+        },
         assignment: null
       },
       {
@@ -436,19 +443,26 @@ const COURSE_CATALOG = [
         unit: 'Unit 4: My School',
         short: 'Unit 4',
         href: '/courses/communication/unit-4/index.html',
-        blurb: 'My School: What Makes a Good School? Name places at PKRU, say what is there with There is and There are, play Hidden Place, give an opinion with because, and give a school tour.',
+        blurb: 'My School. Campus Photo Talk, six PKRU places, go to, in, at and on, Match the Verb, five sentence frames with the Because Bridge, a listening talk with Nok and Ben, and a Campus Tour Mingle with four classmates.',
         locked: false,
         practice: {
           activities: [
-            { label:'PKRU Places', section:'s2', icon:'🏫' },
-            { label:'Mark the Map', section:'s3', icon:'🎧' },
-            { label:'Say It!', section:'s4', icon:'🗣️' },
-            { label:'Hidden Place', section:'s5', icon:'🔎' },
-            { label:'What Makes a Good School?', section:'s6', icon:'💬' },
-            { label:'School Tour', section:'s7', icon:'📋' }
+            { label:'Campus Photo Talk', section:'s1', icon:'📸' },
+            { label:'Point & Say: Campus Places', section:'s2', icon:'🏫' },
+            { label:'Grammar Support: Match the Verb', section:'s3', icon:'🛠️' },
+            { label:'Guided Speaking and Because Bridge', section:'s4', icon:'🌉' },
+            { label:'Listening: Nok and Ben', section:'s5', icon:'🎧' },
+            { label:'Model It', section:'s5b', icon:'🗣️' },
+            { label:'Campus Tour Mingle', section:'s6', icon:'🤝' },
+            { label:'Check Yourself', section:'s7', icon:'✅' }
           ]
         },
-        downloads: { materials: [] },
+        downloads: {
+          materials: [
+            { title:'My School Student Pack', type:'Study Guide', file:'/assets/study-guide/Unit4-My-School-Student-Pack.pdf', icon:'📄' },
+            { title:'Campus Tour Mingle Worksheet and Cards', type:'Worksheet', file:'/assets/study-guide/Unit4-Campus-Tour-Mingle-Worksheet-and-Cards.pdf', icon:'📄' }
+          ]
+        },
         assignment: null
       },
       {
@@ -456,17 +470,18 @@ const COURSE_CATALOG = [
         unit: 'Unit 5: My Daily Routine',
         short: 'Unit 5',
         href: '/courses/communication/unit-5/index.html',
-        blurb: 'My Daily Routine. Act out the 5 routine words, say clock times with at, listen for the time, play "Find Someone Who" Bingo, tell your day in 1 minute, and make a day-in-my-life vlog.',
+        blurb: 'My Daily Routine. Say clock times, use always, usually, sometimes and never, listen to Mina\'s day, find classmates in the Daily Routine Mingle, tell your day, and make a day-in-my-life vlog.',
         locked: false,
         practice: {
           activities: [
-            { label:'Vocabulary', tab:'vocab', icon:'🔤' },
-            { label:'Grammar Check', tab:'grammar', icon:'🧩' },
-            { label:'Your Time', tab:'time', icon:'⏰' },
-            { label:'Listen & Choose', tab:'listen', icon:'🎧' },
-            { label:'Speak It', tab:'speak', icon:'🗣️' },
-            { label:'Listen for the Time', section:'s3', icon:'👂' },
-            { label:'Tell Your Day', section:'s6', icon:'📋' }
+            { label:'Stand Up Sit Down', section:'s1', icon:'🙋' },
+            { label:'Point & Say', section:'s2', icon:'👆' },
+            { label:'Telling the Time', section:'s3', icon:'⏰' },
+            { label:'Always, Usually, Sometimes, Never', section:'s4', icon:'📊' },
+            { label:'Listen: Mina\'s Day', section:'s5', icon:'🎧' },
+            { label:'Because Bridge', section:'s5b', icon:'🌉' },
+            { label:'Daily Routine Mingle', section:'s6', icon:'🤝' },
+            { label:'Tell Your Day', section:'s7', icon:'📋' }
           ]
         },
         downloads: {
@@ -481,12 +496,12 @@ const COURSE_CATALOG = [
           requiredStatus: 'required',
           dueDate: '2026-08-14',
           submissionType: 'video',
-          description: 'Film a 1–2 minute vlog narrating your daily routine in English, just like a "day in my life" video.',
+          description: 'Make a short video of your day, about 1 minute (up to 2 minutes is OK). Tell what you do, in order.',
           instructions: [
-            'Length: 1–2 minutes.',
-            'Use at least 4 routine phrases from the unit.',
-            'Use at least 2 vlog phrases (a hook, a transition, or an outro).',
-            'Mention at least 3 different times of day.'
+            'Length: about 1 minute. Up to 2 minutes is OK.',
+            'Tell your day with 4 or 5 activities.',
+            'Use at least 2 order words: First, Then, After that, Finally.',
+            'Say 1 or 2 clock times with "at."'
           ],
           detailUrl: '/assignments/comm-u5-vlog/index.html'
         }
@@ -528,9 +543,9 @@ const COURSE_CATALOG = [
             'Work in a group of 3 or 4. Groups of 3 are preferred.',
             'Visit a real restaurant, café, or food court.',
             'Every student must speak English in the video.',
-            'Order your real food using simple English, like the Unit 6 model conversation.',
-            'Keep the video about 1 to 2 minutes long.',
-            'End politely, for example with "Thank you."'
+            'Order food and a drink: "I\'d like ___, please." Answer "Anything else?" with "No, thank you."',
+            'Ask for the bill: "Can I have the bill, please?" Say the total back: "___ baht. Thank you."',
+            'Keep the video about 1 to 2 minutes long.'
           ],
           detailUrl: '/assignments/comm-u6-roleplay/index.html'
         }
@@ -574,9 +589,9 @@ const COURSE_CATALOG = [
           description: 'With a partner, act out buying food at a market: one of you is the Customer, one is the Seller. Buy 3 different foods and stay under a 200 baht budget, then switch roles.',
           instructions: [
             'One partner plays Customer, the other plays Seller.',
-            'Customer: greet, say what you want, ask the price, pay, say thank you.',
-            'Seller: greet, ask how many, ask "Anything else?", give the price, say thank you.',
-            'Buy 3 different foods. Stay under 200 baht.',
+            'Customer: greet, say what you want, say "One bag, please.", ask the price, say thank you.',
+            'Seller: greet, ask "How many?", give the price, ask "Anything else?", say thank you.',
+            'Buy 3 different foods. Stay under 200 baht. Every price is for one bag.',
             'Switch roles and perform again.'
           ],
           detailUrl: '/assignments/comm-u7-market-roleplay/index.html'
@@ -584,21 +599,28 @@ const COURSE_CATALOG = [
       },
       {
         unitId: 'unit-8',
-        unit: 'Unit 8: Sociology: Free-Time Activities',
+        unit: 'Unit 8: Free Time Activities: Travel and Vacations',
         short: 'Unit 8',
         href: '/courses/communication/unit-8/index.html',
-        blurb: 'Sociology: Free-Time Activities. Real Q: Skills for Success listening audio, note-taking, do / play / go, and a free-time activity hunt: ask 4 classmates, take notes, and report with reasons.',
+        blurb: 'Free Time Activities: Travel and Vacations. Beach or Mountain?, six travel words, visit and travel to, by plane, bus, train and car, the Because Bridge, a vacation booking listening, and a Dream Vacation Agent mingle with four classmates.',
         locked: false,
         practice: {
           activities: [
-            { label:'Key Vocabulary', section:'s2', icon:'🔤' },
-            { label:'Note-Taking Skill', section:'s3', icon:'📝' },
-            { label:'Listening', section:'s4', icon:'🎧' },
-            { label:'Collocations: do/play/go', section:'s7', icon:'✏️' },
-            { label:'Free-Time Activity Hunt', section:'s8', icon:'📋' }
+            { label:'Beach or Mountain?', section:'s1', icon:'🏖️' },
+            { label:'Point & Say: Travel Words', section:'s2', icon:'🧳' },
+            { label:'Grammar Support: Travel Plans', section:'s3', icon:'✈️' },
+            { label:'Guided Speaking and Because Bridge', section:'s4', icon:'🌉' },
+            { label:'Listening: Booking a Vacation', section:'s5', icon:'🎧' },
+            { label:'Dream Vacation Agent Mingle', section:'s6', icon:'🗺️' },
+            { label:'Peer Feedback: 1 Star and 1 Wish', section:'s7', icon:'⭐' }
           ]
         },
-        downloads: { materials: [] },
+        downloads: {
+          materials: [
+            { title:'Travel and Vacations Student Pack', type:'Study Guide', file:'/assets/study-guide/Unit8-Travel-and-Vacations-Student-Pack.pdf', icon:'📄' },
+            { title:'Dream Vacation Mingle Worksheet and Cards', type:'Worksheet', file:'/assets/study-guide/Unit8-Dream-Vacation-Mingle-Worksheet-and-Cards.pdf', icon:'📄' }
+          ]
+        },
         assignment: {
           id: 'a-comm-u8-free-time-report',
           title: 'Free-Time Report Video',
@@ -607,13 +629,12 @@ const COURSE_CATALOG = [
           dueDate: '',   // set a date here, for example '2026-11-13'
           dueTimeNote: '11:59 PM',
           submissionType: 'video',
-          description: 'Ask 4 classmates about their free time, then record a 1 to 2 minute video report: what each one likes to do and why, and which kind of activity you prefer.',
+          description: 'Ask 3 classmates about their free time, then record a short video report (about 1 minute): what each one likes to do and why, and what you prefer.',
           instructions: [
-            'Ask 4 classmates: "What do you do in your free time?" and "Why do you like it?"',
+            'Ask 3 classmates: "What do you do in your free time?" and "Why?"',
             'Write keywords only. Do not write full sentences.',
-            'Record a 1 to 2 minute video. Report on all 4 classmates, with a reason for each.',
-            'Use do, play and go correctly, and he or she with -s.',
-            'End with your own preference: "I prefer indoor or outdoor activities because ___."'
+            'Record a video, about 1 minute (up to 2 is OK). Report on all 3 classmates, with "because."',
+            'End with your own preference: "I prefer ___ because ___."'
           ],
           detailUrl: '/assignments/comm-u8-free-time-report/index.html'
         }
@@ -623,7 +644,7 @@ const COURSE_CATALOG = [
         unit: 'Unit 9: Sociology: Agree, Disagree & Discuss',
         short: 'Unit 9',
         href: '/courses/communication/unit-9/index.html',
-        blurb: 'Sociology: Agree, Disagree &amp; Discuss. Build agree-or-disagree sentences with the right pronouns, discuss real statements, and practice live agree-or-disagree chats, and finish with a graded pair video speaking task about a trend.',
+        blurb: 'Sociology: Agree, Disagree &amp; Discuss. Learn four opinion frames, discuss familiar statements, practice live agree-or-disagree chats, and finish with a graded pair video about a topic.',
         locked: false,
         practice: {
           activities: [
@@ -644,13 +665,13 @@ const COURSE_CATALOG = [
           dueDate: '',   // set a date here, or change it live in the Teacher Dashboard (Deadlines)
           dueTimeNote: '11:59 PM',
           submissionType: 'video',
-          description: 'With your seatmate, record a 30 to 60 second video conversation about a trend. One of you agrees, one disagrees, and each gives one reason. Use pronouns correctly.',
+          description: 'With your seatmate, record a video conversation of about 30 seconds (up to 1 minute) about a topic. One of you agrees, one disagrees, and each gives one reason.',
           instructions: [
             'Sit with your seatmate and choose one topic.',
-            'Practice twice. One of you agrees, the other disagrees.',
-            'Use pronouns correctly: I, he, she, we, they, and me, him, her, us, them.',
-            'Use an agree or disagree phrase, and give one simple reason with because.',
-            'Record a 30 to 60 second video and send it.'
+            'Practice one or two times. One of you agrees, the other disagrees.',
+            'Say your opinion: "I think ___." Agree or disagree politely: "I agree because ___." "I don\'t agree because ___."',
+            'Give one reason with because. Answer your partner and keep talking.',
+            'Record a video of about 30 seconds and send it.'
           ],
           detailUrl: '/assignments/comm-u9-agree-disagree-video/index.html'
         }

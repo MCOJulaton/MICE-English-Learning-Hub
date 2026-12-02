@@ -101,15 +101,15 @@ const MAP_MODEL = [
 
 /* ===== Section 4: Agree and Disagree ===== */
 const AGREE_PHRASES = ['I agree.', 'Good idea!', 'Me too.'];
-const DISAGREE_PHRASES = ['I do not agree.', 'Sorry, I do not think so.', 'How about a garden?'];
+const DISAGREE_PHRASES = ['I don’t agree.', 'Sorry, I don’t think so.', 'How about a garden?'];
 /* A friend says an idea. You think something. Choose the polite answer. */
 const AGREE_ROUNDS = [
-  {icon:'pool', idea:'I want a pool.', think:'You think: a pool is expensive.', answer:'I do not agree. A pool is expensive.', wrong:['No! Bad idea.', 'I agree. A pool is cheap.']},
-  {icon:'garden', idea:'I want a garden.', think:'You think: a garden is beautiful.', answer:'I agree. A garden is beautiful.', wrong:['I do not agree. A garden is beautiful.', 'No! Bad idea.']},
-  {icon:'study', idea:'I want a study room.', think:'You think: we study a lot.', answer:'Good idea! We study a lot.', wrong:['I do not agree. We study a lot.', 'Me too. It is expensive.']},
-  {icon:'kitchen', idea:'I want a big kitchen.', think:'You think: it costs two coins. We have only a few coins.', answer:'I do not agree. It costs two coins.', wrong:['I agree. It is free.', 'No! Stop talking.']},
-  {icon:'balcony', idea:'I want a balcony.', think:'You think: a balcony is nice and it is only one coin.', answer:'Me too. A balcony is nice.', wrong:['No! I hate it.', 'I do not agree. It is nice.']},
-  {icon:'near', idea:'I want a home near the university.', think:'You think: we walk to class. It is not far.', answer:'I agree. We walk to class.', wrong:['I do not agree. We walk to class.', 'No! Bad idea.']}
+  {icon:'pool', idea:'I want a pool.', think:'You think: a pool is expensive.', answer:'I don’t agree. A pool is expensive.', wrong:['No! Bad idea.', 'I agree. A pool is cheap.']},
+  {icon:'garden', idea:'I want a garden.', think:'You think: a garden is beautiful.', answer:'I agree. A garden is beautiful.', wrong:['I don’t agree. A garden is beautiful.', 'No! Bad idea.']},
+  {icon:'study', idea:'I want a study room.', think:'You think: we study a lot.', answer:'Good idea! We study a lot.', wrong:['I don’t agree. We study a lot.', 'Me too. It is expensive.']},
+  {icon:'kitchen', idea:'I want a big kitchen.', think:'You think: it costs two coins. We have only a few coins.', answer:'I don’t agree. It costs two coins.', wrong:['I agree. It is free.', 'No! Stop talking.']},
+  {icon:'balcony', idea:'I want a balcony.', think:'You think: a balcony is nice and it is only one coin.', answer:'Me too. A balcony is nice.', wrong:['No! I hate it.', 'I don’t agree. It is nice.']},
+  {icon:'near', idea:'I want a home near the university.', think:'You think: we walk to class. It is not far.', answer:'I agree. We walk to class.', wrong:['I don’t agree. We walk to class.', 'No! Bad idea.']}
 ];
 const IDEA_CARDS = [
   {icon:'pool', text:'I want a pool because it is fun.'},
@@ -150,7 +150,7 @@ const GROUP_REASON_KEY = 'efc_u11_reason';
 const GROUP_TALK = [
   'I want a garden because it is beautiful.',
   'I agree.',
-  'I do not agree. A pool is expensive.',
+  'I don’t agree. A pool is expensive.',
   'How about a balcony?',
   'OK. Let us choose a balcony.'
 ];
@@ -178,24 +178,26 @@ const GROUP_REASONS = [
 /* ===== Section 8: Final Presentation ===== */
 const PRESENT_CHECKS = [
   {ic:'📐', title:'We have our floor plan', text:'Every room is in a place.'},
-  {ic:'🗣️', title:'Everyone has lines', text:'Every student says at least 3 sentences. Practice two times.'},
-  {ic:'📍', title:'We use "next to", "between", or "across from"', text:'Say where the rooms are.'},
-  {ic:'🤝', title:'We say why we agree', text:'Use "because".'},
+  {ic:'🗣️', title:'Everyone has lines', text:'Every student says at least 2 sentences. Practice two times.'},
+  {ic:'📍', title:'We say where 2 or 3 rooms are', text:'Use "next to" or "between".'},
+  {ic:'🤝', title:'We agree or disagree politely', text:'Say "I agree." or "I don\'t agree." Give a reason with "because".'},
   {ic:'🙏', title:'We say thank you', text:'Look at the class. Speak slowly.'}
 ];
 const RUBRIC_ROWS = [
-  {lbl:'Our information is clear.', sub:'The class can follow our ideas.'},
-  {lbl:'We use words from the unit.', sub:'Rooms, features, and places.'},
-  {lbl:'We use "in", "on", "next to", "between", "across from" correctly.', sub:'We say where things are.'},
-  {lbl:'We listen to our group.', sub:'We hear and use each idea.'},
-  {lbl:'We agree and disagree politely.', sub:'"I agree." "I do not agree. How about ...?"'}
+  {lbl:'We choose our home together with ' + BUDGET_GROUP + ' coins and say its rooms and features.', sub:'"It has two bedrooms." "It has a big kitchen." "Our home costs ' + BUDGET_GROUP + ' coins."'},
+  {lbl:'We say where 2 or 3 rooms are.', sub:'"The bedroom is next to the bathroom." "The kitchen is between the living room and the dining room."'},
+  {lbl:'We agree or disagree politely and give a reason.', sub:'"I agree." "I don\u2019t agree." "I want a garden because it is beautiful."'},
+  {lbl:'Everyone speaks. Our talk is about 2 to 3 minutes.', sub:'Every student says at least 2 sentences. A little shorter or longer is OK.'}
 ];
+
+const LESSON_OBJECTIVES = RUBRIC_ROWS.map(r=>r.lbl);
+
 const RUBRIC_SCALE = [
-  {pts:20, note:'Always. Almost every time.'},
-  {pts:15, note:'Often. Most of the time.'},
-  {pts:10, note:'Sometimes.'},
-  {pts:0, note:'Not yet.'}
+  {label:'Yes!', note:'We did this clearly.'},
+  {label:'Almost', note:'We did some of it.'},
+  {label:'Not yet', note:'We need more practice.'}
 ];
+
 const PRESENT_SECONDS = 180;
 
 /* ===================== OBE REVISION (2026-10-23) =====================
@@ -205,16 +207,16 @@ const PRESENT_SECONDS = 180;
    a REHEARSAL CHECK in Our Script (another group listens once, counts each student's
    sentences, and rates the 5 rubric rows as Met / Almost / Not yet), so every group
    knows what to fix before the graded presentation. */
-const REHEARSAL_MIN_SENTENCES = 3;
+const REHEARSAL_MIN_SENTENCES = 2;
 const REHEARSAL_LEVELS = [
-  {key:'met', label:'Met'},
+  {key:'met', label:'Yes!'},
   {key:'almost', label:'Almost'},
   {key:'not', label:'Not yet'}
 ];
 
 /* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can present our group home with my group.",
+  "outcome": "I can plan a home with my group, say where the rooms are, and agree or disagree politely.",
   "questions": [
     {
       "q": "Which sentence tells where the kitchen is?",
@@ -229,7 +231,7 @@ const EXIT_CFG = {
       "q": "You disagree politely with your group. What do you say?",
       "options": [
         "No!",
-        "I do not agree. How about a smaller kitchen?",
+        "I don’t agree. How about a smaller kitchen?",
         "That is bad."
       ],
       "correct": 1

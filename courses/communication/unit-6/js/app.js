@@ -28,7 +28,7 @@ function buildProgress(){
 /* ===================== DATA COLLECTION MODULE ===================== */
 const DATA_ENDPOINT = "https://script.google.com/macros/s/AKfycbxDECOuXf3HMxPVLT1fhfOHE5g-Gq1juG5enaCoUrShk9vEMfctgy-URKmqmvPGeoE/exec";
 
-const TRACKED_ACTIVITIES = ['s1','s2','s3','s4','s5','s6','practice','s7','exit'];
+const TRACKED_ACTIVITIES = ['s1','s2','s3','s4','s5','s6','s7','exit'];
 
 const Progress = {
   studentId:'', firstName:'', lastName:'', studentName:'',
@@ -377,6 +377,7 @@ function bigGrid(items, key){
   return `<div class="big-choice-grid">${items.map((it,i)=>`<div class="big-choice" data-${key}="${i}"><div class="bc-ic">${it.ic}</div><div class="bc-lbl">${esc(it.nm)}</div></div>`).join('')}</div>`;
 }
 
+const OPT = '<span class="opt-badge">Optional</span>';
 function renderCover(){
   const objectives = LESSON_OBJECTIVES.map(o=>`<li>${o}</li>`).join('');
   return `
@@ -388,6 +389,7 @@ function renderCover(){
     <div class="cover-objectives">
       <b>By the end of this lesson, you can:</b>
       <ul>${objectives}</ul>
+      <p class="opt-note">Activities with the ${OPT} label are extra practice. Do them if you have time.</p>
     </div>
     <div class="signdock">
       <div class="signchip"><span class="arrow">→</span> I’d like ___, please</div>
@@ -571,7 +573,7 @@ function ladderPanel(i){
       <p class="section-sub" style="margin-top:0;">Choose your meal. Then click "Hear mine" and say it.</p>
       <div class="order-step"><div class="order-step-title">1. Main dish</div>${bigGrid(BUILD_MAINS,'main')}</div>
       <div class="order-step"><div class="order-step-title">2. Drink</div>${bigGrid(BUILD_DRINKS,'drink')}</div>
-      <div class="order-step"><div class="order-step-title">3. Dessert</div>${bigGrid(BUILD_DESSERTS,'dessert')}</div>
+      <div class="order-step"><div class="order-step-title">3. Dessert ${OPT}</div>${bigGrid(BUILD_DESSERTS,'dessert')}</div>
       <p class="u6-live" id="myOrderText">${esc(orderSentence())}</p>
       <button type="button" class="reveal-btn" id="hearMine">Hear mine</button>
       <button type="button" class="startbtn u6-did" data-did="L2">I said it out loud →</button>`;
@@ -602,7 +604,7 @@ function renderS4(){
     ${phrases}
   </div>
   <div class="panel">
-    <h3 class="u6-h3">Sound tips</h3>
+    <h3 class="u6-h3">Sound tips ${OPT}</h3>
     <div class="u6-tip"><b>1. "I would like" is short</b><p>${esc(t.contraction.note)}</p><div class="u6-contr"><span>${esc(t.contraction.written)}</span><b>→</b><span class="u6-short">${esc(t.contraction.fast)}</span>${sayBtn(t.contraction.ex)}</div></div>
     <div class="u6-tip"><b>2. Prices: 13 or 30?</b>${nums}</div>
     <div class="u6-tip"><b>3. A polite question goes up</b><div class="u6-into"><span class="u6-into-text">${esc(t.polite.text)}</span><span class="u6-into-note">${esc(t.polite.note)}</span>${sayBtn(t.polite.text)}</div></div>
@@ -614,7 +616,7 @@ function renderS4(){
     <div class="u6-progress" id="lvlProgress"></div>
   </div>
   <div class="panel">
-    <div class="assign-box"><h3>Class game: Echo Race</h3>${stepsList(ECHO_RACE.steps)}</div>
+    <div class="assign-box"><h3>Class game: Echo Race ${OPT}</h3>${stepsList(ECHO_RACE.steps)}</div>
   </div>`;
 }
 function wireS4(){
@@ -752,7 +754,7 @@ function wireS5(){
 /* ===== Section 6: Speaking Task, Sunny Café ===== */
 function renderS6(){
   const menu = RESTAURANT_MENU.map(cat=>`
-    <div class="menu-card"><h4>${cat.cat}</h4>
+    <div class="menu-card"><h4>${cat.cat}${cat.optional ? ' ' + OPT : ''}</h4>
       <div class="menu-rows">${cat.items.map(it=>`<div class="menu-row"><span>${it.nm}</span><span class="price">${it.price} baht</span></div>`).join('')}</div>
     </div>`).join('');
   const conversation = MODEL_CONVERSATION.map(line=>`
@@ -854,7 +856,7 @@ function renderPractice(){
       <div class="choices" data-cq="${i}">${q.opts.map((o,j)=>`<button class="choice-btn" data-i="${j}"><span class="letter">${String.fromCharCode(65+j)}</span> ${o}</button>`).join('')}</div></div>`).join('');
   const tip = CULTURE_TIP.map(t=>`<li>${t}</li>`).join('');
   return `
-  <div class="section-eyebrow">Practice Lab</div>
+  <div class="section-eyebrow">Practice Lab ${OPT}</div>
   <h2 class="section-title">Practice Lab</h2>
   <p class="section-sub">Practice more at home. (Optional)</p>
   <div class="panel">
@@ -967,8 +969,9 @@ function wireS7(){
     document.getElementById('canTotal').textContent = vals.length ? `Your score: ${total} / ${CAN_DO.length*3}` : '';
     const msg = document.getElementById('canMsg');
     if(vals.length >= CAN_DO.length){
-      msg.className = 'feedback show ' + (total >= 15 ? 'good' : 'meh');
-      msg.textContent = total >= 15 ? 'Great! You are ready for Unit 7.' : 'Good start! Practice the "Not yet" ones with a friend.';
+      const goodAt = Math.ceil(CAN_DO.length*3*0.8);
+      msg.className = 'feedback show ' + (total >= goodAt ? 'good' : 'meh');
+      msg.textContent = total >= goodAt ? 'Great! You are ready for Unit 7.' : 'Good start! Practice the "Not yet" ones with a friend.';
       markActivityComplete('s7', {score:`${total}/${CAN_DO.length*3}`});
     }
   }

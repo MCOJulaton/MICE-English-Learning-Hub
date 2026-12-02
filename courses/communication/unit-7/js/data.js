@@ -8,6 +8,17 @@
      -> ask for food and prices -> ladder -> food habits survey -> role-play.
    Spot the Difference, Food Habits and the Practice Lab moved to take-home.
    The computer voice is the browser's own text-to-speech (en-US).
+   REVISED 2026-11-23: the output is the market role-play: buy 3 different
+   foods, ask the price, use "Anything else? No, thank you.", stay under 200
+   baht and say or understand the total. ALL PRICES ARE FOR ONE BAG of food
+   (PRICE_RULE below). CORE path: about 80 minutes (Warm-Up, Find the Food,
+   Basket and Budget, the market phrases in Useful English, Say It!, Market
+   Role-Play Prep, the role-play, Self-Check, Exit Ticket). The "Likes and
+   needs" grammar practice, the Food Survey, Echo Race, sound tips, the
+   world food table and the Practice Lab are OPTIONAL (shown with an
+   "Optional" label). The four success criteria are the SAME in the cover
+   objectives, the partner checklist and the self-check. Met / Almost / Not
+   yet is formative, not pass or fail.
    A1 level: instructions stay short, vocabulary stays small and repeated, and
    market items use large emoji icons (they need several identical tiles). */
 
@@ -96,6 +107,8 @@ const BUDGET_PRICES = {
 const BUDGET_LIMIT = 200;
 const BUDGET_MISSION_ITEMS = 3;
 
+const PRICE_RULE = 'Every price is for one bag.';
+
 /* ===== Section 2E: reasons (used in Speaking Task 1) ===== */
 const TASTE_REASONS = [
   {ic:'🍬', lbl:'sweet'}, {ic:'🌶️', lbl:'spicy'}, {ic:'💧', lbl:'juicy'},
@@ -144,15 +157,15 @@ const SURVEY_QUESTIONS = [
 /* ===== Section 6 (in-app s11): Market Role-Play Prep ===== */
 const ROLE_CUSTOMER = {
   title: 'You are the CUSTOMER',
-  tasks: ['Greet', 'Say what you want', 'Ask how many / how much', 'Pay', 'Say thank you'],
-  phrases: ["Hello.", "I'd like ___, please.", "How much is it?", "Anything else? No, thank you.", "Thank you."]
+  tasks: ['Greet', 'Say what you want', 'Say how many (One bag, please.)', 'Ask the price', 'Say No, thank you. Pay. Say thank you'],
+  phrases: ["Hello.", "I'd like ___, please.", "One bag, please.", "How much is it?", "No, thank you.", "Thank you."]
 };
 const ROLE_SELLER = {
   title: 'You are the SELLER',
-  tasks: ['Greet', 'Ask how many', 'Ask "Anything else?"', 'Give the price', 'Say thank you'],
+  tasks: ['Greet', 'Ask how many', 'Give the price', 'Ask "Anything else?"', 'Say the total. Say thank you'],
   phrases: ["Hello. Can I help you?", "How many?", "Anything else?", "It's ___ baht.", "Thank you. Have a nice day."]
 };
-const ROLEPLAY_MISSION = ['Buy 3 different foods.', 'Stay under 200 baht.', 'Use English with your partner.'];
+const ROLEPLAY_MISSION = ['Buy 3 different foods.', 'Stay under 200 baht.', 'Every price is for one bag.', 'Use English with your partner.'];
 
 /* ===== Practice Lab ===== */
 const LAB_VOCAB = [
@@ -228,11 +241,10 @@ const STUDY_GUIDE_FILENAME = "Unit7-Food-Culture-Study-Guide.jpg";
 
 /* ===================== REBUILD ADDITIONS (2026-10-23) ===================== */
 const LESSON_OBJECTIVES = [
-  'Talk about where you buy food and who you eat with.',
-  'Say the market foods and add up prices in baht.',
-  'Ask for food and prices: "I’d like ___, please. How much is it?"',
-  'Play both the customer and the seller.',
-  'Buy 3 foods under 200 baht in a market role-play, with no script.'
+  'Buy 3 different foods: "I’d like ___, please."',
+  'Ask and say the price: "How much is it?" "It’s ___ baht."',
+  'Use "Anything else?" and "No, thank you."',
+  'Stay under 200 baht. Say or understand the total.'
 ];
 
 /* ===== Section 1 extras ===== */
@@ -247,13 +259,14 @@ const CULTURE_STEPS = [
 /* ===== Section 3: Basket and Budget ===== */
 const BASKET_STEPS = [
   'Part A: choose 3 or 4 foods. Say: "I’d like ___, please."',
-  'Part B: you have 200 baht. Buy 3 foods. Add up the prices.',
-  'Say the total: "That is ___ baht."'
+  'Part B: you have 200 baht. Buy 3 different foods. Every price is for one bag.',
+  'Add up the prices. Say the total: "That is ___ baht."'
 ];
 
 /* ===== Section 4: Useful English extras ===== */
 const MARKET_PHRASES = [
   {who:'Customer', say:'I’d like ___, please.', ex:'I’d like mangoes, please.'},
+  {who:'Customer', say:'One bag, please.', ex:'One bag, please.'},
   {who:'Customer', say:'How much is it?', ex:'How much is it?'},
   {who:'Customer', say:'No, thank you.', ex:'No, thank you.'},
   {who:'Seller', say:'Can I help you?', ex:'Can I help you?'},
@@ -273,7 +286,7 @@ const SOUND_TIPS = {
 };
 const LADDER_MODEL = [
   'Hello. I’d like mangoes, please.',
-  'How many? Three, please.',
+  'How many? One bag, please.',
   'How much is it? It’s sixty baht.',
   'Anything else? No, thank you. Thank you.'
 ];
@@ -302,10 +315,11 @@ const SURVEY_REPORT = {
 const MARKET_TASK = {
   steps: [
     'Find a partner. One is the Customer, one is the Seller. Look at the price board, not at paper with sentences.',
-    'Customer: buy 3 different foods and stay under 200 baht. Ask the price of each.',
-    'Seller: ask "How many?", say the price, ask "Anything else?" and say the total.',
-    'Say "Thank you." Then change roles and do it again.',
-    'This is the same as your graded video. Practice twice, then record.'
+    'Every price is for one bag.',
+    'Customer: buy 3 different foods and stay under 200 baht. Say: "I’d like ___, please." "One bag, please." "How much is it?"',
+    'Seller: ask "How many?", say the price ("It’s ___ baht."), and ask "Anything else?" At the end, say the total.',
+    'Customer: say "No, thank you." and "Thank you." Then change roles and do it again.',
+    'This is the same as your video. Practice twice, then record.'
   ]
 };
 const MARKET_MODEL = [
@@ -313,32 +327,30 @@ const MARKET_MODEL = [
   {who:'S', text:'Hello. Can I help you?'},
   {who:'C', text:'I’d like mangoes, please.'},
   {who:'S', text:'How many?'},
-  {who:'C', text:'Three, please. How much is it?'},
+  {who:'C', text:'One bag, please. How much is it?'},
   {who:'S', text:'It’s sixty baht. Anything else?'},
-  {who:'C', text:'Yes. Bananas, please.'},
-  {who:'S', text:'It’s thirty baht. That’s ninety baht in all.'},
+  {who:'C', text:'Yes. Bananas, please. One bag.'},
+  {who:'S', text:'It’s thirty baht. Anything else?'},
+  {who:'C', text:'Yes. Carrots, please. One bag.'},
+  {who:'S', text:'It’s twenty baht. Anything else?'},
+  {who:'C', text:'No, thank you.'},
+  {who:'S', text:'That’s one hundred ten baht in all.'},
   {who:'C', text:'Thank you.'},
   {who:'S', text:'Thank you. Have a nice day.'}
 ];
 const PEER_CHECKLIST = [
-  'Bought 3 different foods.',
-  'Stayed under 200 baht.',
-  'Customer: said "I’d like ___, please" and "How much is it?"',
-  'Seller: said "How many?", the price, and "Anything else?"',
-  'Said the prices and the total right.',
-  'Both students played both roles.',
-  'Said "Thank you."',
-  'No script: used the price board only, eyes up.'
+  'Bought 3 different foods: "I’d like ___, please."',
+  'Asked or said the price: "How much is it?" "It’s ___ baht."',
+  'Used "Anything else?" and "No, thank you."',
+  'Stayed under 200 baht. Said or understood the total.'
 ];
 
 /* ===== Section 9: Self-check ===== */
 const CAN_DO = [
-  'I can talk about where I buy food and who I eat with.',
-  'I can name market foods.',
-  'I can add up prices and say the total.',
-  'I can ask: How much is it? How many?',
-  'I can ask for food: I’d like ___, please.',
-  'I can play the customer and the seller with no script.'
+  'I can buy 3 different foods: I’d like ___, please.',
+  'I can ask and say the price: How much is it? It’s ___ baht.',
+  'I can use Anything else? and No, thank you.',
+  'I can say or understand the total, under 200 baht.'
 ];
 const SCALE = [
   {v:1, label:'Not yet'},
@@ -350,7 +362,7 @@ const PLURAL_FOOD = {apple:'apples', mango:'mangoes', banana:'bananas', pineappl
 
 /* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can buy food at a market and stay on budget.",
+  "outcome": "I can buy 3 foods at a market and ask the price.",
   "questions": [
     {
       "q": "You want to know the price of mangoes. What do you ask?",

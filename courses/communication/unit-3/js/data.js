@@ -1,24 +1,24 @@
 /* ===================== UNIT 3 CONTENT DATA, LIKES AND DISLIKES =====================
-   English for Communication, third class. Same speaking-first ladder as
-   Units 1 and 2: see it, hear it, say it, then use it with no paper, and the
-   paper support fades on purpose.
-   The core idea: say what you like or do not like, ALWAYS add "because", and
-   ask back. It builds on the Unit 2 chat pattern (Ask, Answer, Add, Ask back):
-   the ADD is now a reason with "because".
-   All content is ORIGINAL, written for this site. A1 language, American
-   English, no dashes. The computer voice is the browser's own text-to-speech
-   (en-US), so there are no audio files to host.
-   Planned for about 90 minutes in a 2-hour class slot. */
+   English for Communication, Unit 3. A 2 hour, speaking-first lesson for A1 (some A2).
+   Rebuilt 2026-12-02 as one-screen slides (same engine as Units 1, 2, 5 and 8). The old scrolling
+   page is kept as a backup in _deliverables/EFC-Unit3-old-page-backup-2026-12-02/.
+   Lesson (minutes): Engage 15 (Preference Movement), Learn 20 (Point and Say: hobbies),
+   Learn 10 (Grammar Support and Fix the Frame), Practice 15 (Guided Speaking and Because Bridge),
+   Practice 15 (Listening and Model It), Communicate 30 (Hobby Expo Mingle, four classmates or more),
+   Reflect and Assess 15 (Self-Check, Exit Ticket) = 120.
+   Grammar focus: like / love / don't like + verb-ing, and because. "Hate" and the he/she report
+   are not in the main lesson. A1 American English, no dashes.
+   Words and sentences have recorded voices (js/efc-voice.js). */
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},
-  {key:'s1', label:'Warm-Up: Thumbs Up, Thumbs Down'},
-  {key:'s2', label:'How Much Do You Like It?'},
-  {key:'s3', label:'Listen: Who Likes What?'},
-  {key:'s4', label:'Say It!'},
-  {key:'s5', label:'Games: This or That'},
-  {key:'s5b', label:'Notes and He/She'},
-  {key:'s6', label:'Speaking Task: Favorites Interview'},
+  {key:'s1', label:'Engage: Preference Movement'},
+  {key:'s2', label:'Point & Say: Hobbies'},
+  {key:'s3', label:'Grammar Support: Like, Love, Don’t Like'},
+  {key:'s4', label:'Guided Speaking and Because Bridge'},
+  {key:'s5', label:'Listening: Who Likes What?'},
+  {key:'s5b', label:'Model It'},
+  {key:'s6', label:'Hobby Expo Mingle'},
   {key:'s7', label:'Self-Check'},
   {key:'exit', label:'Exit Ticket'},
   {key:'complete', label:'Complete'}
@@ -32,265 +32,227 @@ const COURSE_META = {
 };
 
 const LESSON_OBJECTIVES = [
-  'Say what you like and what you do not like.',
-  'Give a reason with "because".',
-  'Ask and answer: "What’s your favorite ___?"',
-  'Take short keyword notes when you listen.',
-  'Tell a new partner what your partner likes.'
+  'Say eight hobbies.',
+  'Say what you like, love and don’t like with a verb-ing word.',
+  'Give a reason with because.',
+  'Listen to a short talk about likes, dislikes and reasons.',
+  'Ask four classmates about their hobbies.'
 ];
+const LESSON_GOAL = 'At the end, you talk to four classmates about what they like and don’t like.';
 
-/* ===== Section 1: Warm-Up, Thumbs Up, Thumbs Down ===== */
-const THUMBS = {
-  steps: [
-    'Your teacher says a sentence, like "I like coffee."',
-    'Show your thumb: thumbs up means you like it. Thumbs down means you do not like it.',
-    'Look at a classmate. If you are the same, say: "Me too!" or "Me neither."',
-    'If you are different, ask: "Why?" Your classmate says: "Because..."',
-    'Your teacher says more sentences. Try to say something every time.'
-  ],
-  sentences: ['I like pizza.', 'I love music.', 'I don’t like rainy days.', 'I hate waking up early.', 'I like swimming.'],
-  helpers: ['Me too!', 'Me neither.', 'Why?', 'Because it’s fun.']
+const ART = 'efc-u3/';
+const PIC = {
+  soccer:   {file:ART + 'soccer.jpg',   alt:'Students playing soccer on a field'},
+  music:    {file:ART + 'music.jpg',    alt:'A young woman listening to music with headphones'},
+  movies:   {file:ART + 'movies.jpg',   alt:'Two friends watching a movie with popcorn'},
+  cooking:  {file:ART + 'cooking.jpg',  alt:'A young man cooking in a kitchen'},
+  games:    {file:ART + 'games.jpg',    alt:'Friends playing video games'},
+  swimming: {file:ART + 'swimming.jpg', alt:'A young woman swimming in a pool'},
+  reading:  {file:ART + 'reading.jpg',  alt:'A young man reading a book in a library'},
+  running:  {file:ART + 'running.jpg',  alt:'A young woman running in a park'}
 };
 
-/* ===== Section 2: How Much Do You Like It? ===== */
-const SCALE_CARDS = [
-  {say:'I love pizza.', level:'plus2', label:'love', note:'Very, very good. A strong word.'},
-  {say:'I like pizza.', level:'plus1', label:'like', note:'Good.'},
-  {say:'I don’t like pizza.', level:'minus1', label:'don’t like', note:'Not good. This is polite and clear.'},
-  {say:'I hate pizza.', level:'minus2', label:'hate', note:'Very, very bad. A strong word. Use it for small things, like Mondays!'}
-];
-const SCALE_TIP = '"Dislike" and "don’t like" mean the same. In speaking we say "I don’t like it."';
-
-const STRONGER_QUIZ = [
-  {q:'Which word is stronger?', options:['like','love'], correct:1},
-  {q:'Which word is stronger?', options:['don’t like','hate'], correct:1},
-  {q:'You think spiders are terrible! You say: "I ___ spiders."', options:['hate','like','love'], correct:0}
+/* The eight hobbies (the six words from Unit 1 plus playing games and running).
+   plural: the hobby word is a plural noun, so the reason says "they're". */
+const HOBBIES = [
+  {pic:'soccer',   word:'playing soccer'},
+  {pic:'music',    word:'listening to music'},
+  {pic:'movies',   word:'watching movies', plural:true},
+  {pic:'cooking',  word:'cooking'},
+  {pic:'games',    word:'playing games', plural:true},
+  {pic:'swimming', word:'swimming'},
+  {pic:'reading',  word:'reading'},
+  {pic:'running',  word:'running'}
 ];
 
-const REASON_WORDS = [
-  {word:'fun', ex:'I like swimming because it’s fun.'},
-  {word:'boring', ex:'I don’t like homework because it’s boring.'},
-  {word:'delicious', ex:'I love pizza because it’s delicious.'},
-  {word:'relaxing', ex:'I like music because it’s relaxing.'},
-  {word:'exciting', ex:'I like soccer because it’s exciting.'},
-  {word:'too hot', ex:'I don’t like April because it’s too hot.'},
-  {word:'expensive', ex:'I don’t like shopping because it’s expensive.'},
-  {word:'interesting', ex:'I like movies because they’re interesting.'}
+/* ===== Engage: Preference Movement ===== */
+const MOVE = {
+  steps: [
+    'Listen to the sentence. Look at the photo.',
+    'Is it true for you? Show your thumb: up or down.',
+    'Then walk to the Thumbs Up side or the Thumbs Down side of the room.'
+  ],
+  prompts: [
+    {pic:'soccer', say:'I like playing soccer.'},
+    {pic:'music', say:'I like listening to music.'},
+    {pic:'movies', say:'I enjoy watching movies.'},
+    {pic:'cooking', say:'I don’t like cooking.'},
+    {pic:'games', say:'I love playing games.'}
+  ],
+  talk: ['Do you like it?', 'Why?'],
+  answers: ['Me too!', 'Me neither.', 'I like it because it’s fun.', 'I don’t like it because it’s boring.']
+};
+
+/* ===== Learn: Point & Say ===== */
+const POINT_SAY = {
+  steps: [
+    'Work with a partner.',
+    'Partner A points to a photo.',
+    'Partner B says the hobby. Example: "playing soccer".',
+    'Switch roles. Do all eight hobbies.'
+  ]
+};
+const PIC_QUIZ = [
+  {pic:'cooking', options:['reading', 'cooking', 'running'], correct:1},
+  {pic:'games', options:['playing games', 'playing soccer', 'watching movies'], correct:0},
+  {pic:'music', options:['swimming', 'listening to music', 'cooking'], correct:1},
+  {pic:'running', options:['running', 'swimming', 'reading'], correct:0}
 ];
 
-const FRAMES = [
-  {frame:'I like ___ because it’s ___.', example:'I like coffee because it’s delicious.'},
-  {frame:'I don’t like ___ because it’s ___.', example:'I don’t like rainy days because they’re boring.'},
-  {frame:'My favorite ___ is ___.', example:'My favorite food is noodles.'},
-  {frame:'What’s your favorite ___?', example:'What’s your favorite color?'},
-  {frame:'I like ___, but I don’t like ___.', example:'I like tea, but I don’t like coffee.'}
+/* ===== Learn: Grammar Support ===== */
+const PATTERN1 = [
+  {pic:'soccer', say:'I like playing soccer.'},
+  {pic:'music', say:'I love listening to music.'},
+  {pic:'cooking', say:'I like cooking.'}
+];
+const PATTERN2 = {
+  good: ['I don’t like running.', 'I don’t like cooking.'],
+  bad: 'I am not like running.',
+  note: 'don’t like + verb-ing'
+};
+const PATTERN3 = [
+  {main:'I like swimming', because:'it’s relaxing', say:'I like swimming because it’s relaxing.'},
+  {main:'I like playing games', because:'they’re fun', say:'I like playing games because they’re fun.'},
+  {main:'I don’t like running', because:'it’s tiring', say:'I don’t like running because it’s tiring.'}
+];
+const FIX_FRAME = [
+  {wrong:'I like cook.', options:['I like cooks.', 'I like cooking.', 'I like to cooking.'], correct:1},
+  {wrong:'I am not like sports.', options:['I don’t like sports.', 'I not like sports.', 'I no like sports.'], correct:0},
+  {wrong:'I love play games.', options:['I love played games.', 'I love to playing games.', 'I love playing games.'], correct:2}
 ];
 
-const BECAUSE_QUIZ = [
-  {q:'I like swimming ___ it’s fun.', options:['because','but','or'], correct:0},
-  {q:'I like tea, ___ I don’t like coffee.', options:['because','but','so'], correct:1},
-  {q:'I don’t like homework ___ it’s boring.', options:['but','because','and'], correct:1}
+/* ===== Practice: Guided Speaking and Because Bridge ===== */
+const FRAME4 = [
+  {ic:'like', frame:'I like ___.', say:'I like swimming.'},
+  {ic:'love', frame:'I love ___.', say:'I love playing games.'},
+  {ic:'dislike', frame:'I don’t like ___.', say:'I don’t like running.'},
+  {ic:'bridge', frame:'I like ___ because it’s ___.', say:'I like swimming because it’s relaxing.'}
 ];
-const PICK_QUESTION = [
-  {goal:'You want to know your partner’s favorite food.', options:['What’s your favorite food?','What food favorite?','Do you favorite food?'], correct:0},
-  {goal:'You want to know the reason.', options:['Why do you like it?','Why you like?','What because?'], correct:0},
-  {goal:'You want to know if they like music.', options:['Do you like music?','You like music do?','Are you like music?'], correct:0}
+const ADJ = ['fun', 'relaxing', 'interesting', 'exciting', 'difficult', 'tiring'];
+const BUILD = {
+  frames: [
+    {key:'like', frame:'I like ___.'},
+    {key:'love', frame:'I love ___.'},
+    {key:'dislike', frame:'I don’t like ___.'},
+    {key:'why', frame:'I like ___ because ___.'}
+  ],
+  model: ['I like swimming.', 'I love playing games.', 'I don’t like running.', 'I like swimming because it’s relaxing.']
+};
+const BUILD_STEPS = [
+  'Choose one hobby for each frame.',
+  'Choose a reason word. Say your four sentences alone.',
+  'Say them to a partner. Your partner says: "Me too!" or "Why?"'
 ];
+const hobbyOf = word => HOBBIES.find(h => h.word === word);
+/* "swimming" + "relaxing" -> "it’s relaxing"; "playing games" + "fun" -> "they’re fun" */
+const becauseText = (word, adj) => ((hobbyOf(word) || {}).plural ? 'they’re ' : 'it’s ') + adj;
 
-/* ===== Section 3: Listen, Who Likes What? =====
-   Part A: three speakers, three topics each. Students tick Like or Don't like.
-   Part B: listen for the reason after "because". */
-const SPEAKERS = [
+/* ===== Practice: Listening, Who Likes What? ===== */
+const TALKS = [
   {
-    name:'Mai', pitch:1.15,
-    say:'I love pizza. I like swimming. I don’t like rainy days.',
-    items:[{topic:'pizza', like:true},{topic:'swimming', like:true},{topic:'rainy days', like:false}]
+    key:'mai', name:'Mai', who:'A',
+    lines:['Hi, I’m Mai.', 'I like swimming because it’s relaxing.', 'I love listening to music because it’s fun.', 'I don’t like running because it’s tiring.'],
+    tasks: [
+      {q:'1. What does Mai love?', options:['Listening to music', 'Playing games'], correct:0},
+      {q:'2. What doesn’t Mai like?', options:['Swimming', 'Running'], correct:1},
+      {q:'3. Why does Mai like swimming?', options:['It’s relaxing.', 'It’s tiring.'], correct:0}
+    ]
   },
   {
-    name:'Tom', pitch:0.8,
-    say:'I hate spicy food. I like coffee. I love soccer.',
-    items:[{topic:'spicy food', like:false},{topic:'coffee', like:true},{topic:'soccer', like:true}]
-  },
-  {
-    name:'Fon', pitch:1.1,
-    say:'I don’t like early mornings. I like music. I hate homework.',
-    items:[{topic:'early mornings', like:false},{topic:'music', like:true},{topic:'homework', like:false}]
+    key:'tom', name:'Tom', who:'B',
+    lines:['Hello, I’m Tom.', 'I love playing soccer because it’s exciting.', 'I like watching movies because they’re interesting.', 'I don’t like cooking because it’s difficult.'],
+    tasks: [
+      {q:'1. What does Tom love?', options:['Playing soccer', 'Reading'], correct:0},
+      {q:'2. What doesn’t Tom like?', options:['Watching movies', 'Cooking'], correct:1},
+      {q:'3. Why does Tom like watching movies?', options:['They’re fun.', 'They’re interesting.'], correct:1}
+    ]
   }
 ];
-const REASON_LISTEN = [
-  {say:'I like swimming because it’s fun.', pitch:1.15, q:'Why does the speaker like swimming?', options:['It’s fun.','It’s cheap.','It’s hot.'], correct:0},
-  {say:'I don’t like homework because it’s boring.', pitch:0.8, q:'Why doesn’t the speaker like homework?', options:['It’s difficult.','It’s boring.','It’s long.'], correct:1},
-  {say:'I love music because it’s relaxing.', pitch:1.1, q:'Why does the speaker love music?', options:['It’s relaxing.','It’s loud.','It’s new.'], correct:0}
-];
+const VOICE = {A:{pitch:1.15}, B:{pitch:0.8}};
 
-/* ===== Section 4: Say It! ===== */
-const SOUND_TIPS = {
-  stress: [
-    {text:'I LOVE pizza.', note:'The feeling word is the important word. Say it louder and longer.'},
-    {text:'I don’t LIKE it.', note:'In "don’t like", the word "like" is strong.'}
+/* ===== Model It: AVOID vs DO THIS ===== */
+const MODEL_IT = {
+  avoid: [
+    {who:'A', text:'What do you like doing?'},
+    {who:'B', text:'Soccer.'},
+    {who:'A', text:'Why?'},
+    {who:'B', text:'Fun.'}
   ],
-  because: {written:'because', fast:'"b’cuz"', ex:'I like it because it’s fun.', note:'In fast speech, "because" is short: "b’cuz".'},
-  choice: {text:'Tea or coffee?', note:'The voice goes up on "tea" and down on "coffee".'}
+  good: [
+    {who:'A', text:'What do you like doing?'},
+    {who:'B', text:'I like playing soccer because it’s exciting.'},
+    {who:'A', text:'What don’t you like doing?'},
+    {who:'B', text:'I don’t like cooking because it’s difficult. How about you?'}
+  ],
+  cues: [
+    {head:'Like', text:'I like playing soccer.'},
+    {head:'Reason', text:'because it’s exciting.'},
+    {head:'Don’t like', text:'I don’t like cooking.'},
+    {head:'Ask back', text:'How about you?'}
+  ],
+  pick: {q:'Which talk is clearer and more interesting?', options:['Talk 1: AVOID', 'Talk 2: DO THIS'], correct:1}
 };
-const LADDER_MODEL = [
-  'I like music.',
-  'I like music because it’s relaxing.',
-  'I don’t like homework.',
-  'I don’t like homework because it’s boring.'
-];
-const ECHO_RACE = {
+
+/* ===== Communicate: Hobby Expo Mingle ===== */
+const MINGLE_MIN = 4;
+const MINGLE = {
+  mission: 'Welcome to the Hobby Expo! Find out what four classmates like and don’t like.',
+  questions: [
+    {q:'What do you like doing?', frame:'I like ___.'},
+    {q:'What do you love doing?', frame:'I love ___.'},
+    {q:'What don’t you like doing?', frame:'I don’t like ___.'},
+    {q:'Why do you like it?', frame:'I like ___ because it’s ___.'}
+  ],
   steps: [
-    'Make 2 teams. Your teacher says a topic, like "pizza" or "rainy days".',
-    'Team 1 says a full sentence: "I like pizza because it’s delicious."',
-    'Give 1 point for the right sentence and 1 point for a reason with "because".',
-    'Team 2 gets the next topic. Keep going.',
-    'Last round: one student from each team says two sentences alone: one like and one dislike.'
-  ]
-};
-
-/* ===== Section 5: Games ===== */
-const THIS_OR_THAT = [
-  {a:'tea', b:'coffee'},
-  {a:'beach', b:'mountains'},
-  {a:'cats', b:'dogs'},
-  {a:'rainy days', b:'sunny days'},
-  {a:'pizza', b:'noodles'},
-  {a:'morning', b:'night'},
-  {a:'reading books', b:'watching movies'},
-  {a:'hot weather', b:'cool weather'}
-];
-const TOT_CHECKS = ['I chose one', 'I said because', 'I asked back'];
-const TOT_RULES = [
-  'Sit with a partner. Press "Next" to get two choices.',
-  'Choose one. Say: "I like ___ because it’s ___."',
-  'Then ask back: "What about you?" Your partner chooses and gives a reason.',
-  'Check each box when you do it. Do 3 pairs at least.'
-];
-const BAR_GRAPH = {
-  title:'Extra game, if there is time: Human Bar Graph',
-  steps: [
-    'Your teacher asks a question with 3 choices, like "What is your favorite season? Hot, rainy, or cool?"',
-    'Walk to the corner of the room for your choice. Stand in a line with your group.',
-    'Now the class is a bar graph! Count how many students are in each line.',
-    'Say a sentence about the class: "Eight students like the rainy season."',
-    'Ask a student in another line: "Why do you like the cool season?" They answer with "because".'
-  ]
-};
-const QUESTION_BALL = {
-  title:'Game: Question Ball',
-  steps: [
-    'Stand in a big circle. The teacher has a soft ball.',
-    'The teacher asks a student: "What’s your favorite food?" and throws the ball.',
-    'The student answers with "because", then asks a NEW question to another student and throws the ball.',
-    'You cannot repeat a question. Listen to the others!'
+    {ic:'find', head:'Find', text:'A classmate. Stand up.'},
+    {ic:'ask', head:'Ask', text:'Four questions. Listen.'},
+    {ic:'write', head:'Write', text:'Name and key words'},
+    {ic:'thanks', head:'Say', text:'"Thank you!"'},
+    {ic:'move', head:'Move', text:'Talk to four or more classmates'}
   ],
-  questions:['What’s your favorite food?', 'What’s your favorite sport?', 'What’s your favorite place in Phuket?', 'What’s your favorite day of the week?', 'Do you like hot weather?']
-};
-
-/* ===== Section 5b: Notes and He/She =====
-   Two skills the interview report needs: write keywords (not sentences) while
-   you listen, and say he/she with the -s. */
-const NOTES_TIP = 'Notes are keywords only. Write "noodles, delicious". Do not write "My favorite food is noodles because they are delicious."';
-const NOTES_LISTEN = [
-  {say:'My favorite food is noodles because they’re delicious.', pitch:1.1, model:'food: noodles, delicious'},
-  {say:'I don’t like rainy days because they’re boring.', pitch:0.85, model:'rainy days (no), boring'},
-  {say:'My favorite place in Phuket is the beach because it’s relaxing.', pitch:1.05, model:'place: beach, relaxing'}
-];
-const HESHE_DRILL = [
-  {i:'I like music.', she:'She likes music.'},
-  {i:'I love pizza.', she:'He loves pizza.'},
-  {i:'I don’t like rainy days.', she:'She doesn’t like rainy days.'},
-  {i:'My favorite food is noodles.', she:'His favorite food is noodles.'},
-  {i:'I hate homework.', she:'He hates homework.'},
-  {i:'I like swimming because it’s fun.', she:'She likes swimming because it’s fun.'}
-];
-
-/* ===== Section 6: Speaking Task, Favorites Interview ===== */
-const INTERVIEW = {
-  title:'Favorites Interview',
-  steps:[
-    'Find a partner you do not sit with every day.',
-    'Ask 5 questions. Use "What’s your favorite ___?" for each one.',
-    'After each answer, ask: "Why do you like it?" Listen for "because".',
-    'Write short notes on your partner card. Notes only, not full sentences.',
-    'Then change partners. Tell your new partner what your first partner likes.'
-  ]
-};
-const CARD_FIELDS = [
-  {key:'f1', label:'Favorite food', why:'because ...'},
-  {key:'f2', label:'Favorite music', why:'because ...'},
-  {key:'f3', label:'Favorite sport or activity', why:'because ...'},
-  {key:'f4', label:'Favorite place in Phuket', why:'because ...'},
-  {key:'f5', label:'Favorite day of the week', why:'because ...'}
-];
-const REPORT = {
-  title:'Tell the class about your partner',
-  model:[
-    'Mai’s favorite food is pizza because it’s delicious.',
-    'She likes music because it’s relaxing.',
-    'She doesn’t like rainy days because they’re boring.'
+  demo: [
+    {who:'A', text:'What do you like doing?'},
+    {who:'B', text:'I like swimming.'},
+    {who:'A', text:'What do you love doing?'},
+    {who:'B', text:'I love listening to music.'},
+    {who:'A', text:'What don’t you like doing?'},
+    {who:'B', text:'I don’t like running.'},
+    {who:'A', text:'Why do you like it?'},
+    {who:'B', text:'I like swimming because it’s relaxing.'},
+    {who:'A', text:'Thank you!'}
   ],
-  sTip:[
-    {i:'I like', she:'She likes'},
-    {i:'I love', she:'She loves'},
-    {i:'I don’t like', she:'She doesn’t like (no s on like)'},
-    {i:'My favorite food is', she:'Her favorite food is'}
-  ],
-  sTipNote:'For he or she, add -s to like, love and hate. After "doesn’t", do not add -s.'
+  columns: ['Classmate’s name', 'Likes', 'Loves', 'Doesn’t like', 'Why']
 };
-const PEER_CHECKLIST = [
-  'Asked 5 favorite questions: "What’s your favorite ___?"',
-  'Asked "Why?" after each answer.',
-  'My partner gave a reason with "because" every time.',
-  'Wrote keyword notes, not full sentences.',
-  'Reported 3 sentences about my partner, with "because".',
-  'Used he/she and -s right in at least 2 of 3 sentences.',
-  'Spoke with no paper, eyes up.'
+const SAFETY_NET = [
+  {ic:'ask', head:'Question', say:'What do you like doing?'},
+  {ic:'like', head:'Like', say:'I like ___.'},
+  {ic:'love', head:'Love', say:'I love ___.'},
+  {ic:'dislike', head:'Don’t like', say:'I don’t like ___.'},
+  {ic:'bridge', head:'Because Bridge', say:'I like ___ because it’s ___.'},
+  {ic:'back', head:'Ask back', say:'How about you?'}
 ];
+const MINGLE_HELP = ['Can you say that again, please?', 'Slowly, please.', 'Me too!', 'Really?', 'Thank you!'];
 
-/* ===== Section 7: Self-Check ===== */
+/* ===== Reflect and Assess ===== */
 const CAN_DO = [
-  'I can say what I like and what I do not like.',
-  'I can give a reason with because.',
-  'I can ask: What’s your favorite ___?',
-  'I can understand when someone says what they like.',
-  'I can take keyword notes when I listen.',
-  'I can tell a new partner what my partner likes.'
+  'I can name hobbies.',
+  'I can say what I like and don’t like.',
+  'I can use verb-ing after like, love and don’t like.',
+  'I can give a reason with because.'
 ];
 const SCALE = [
   {v:1, label:'Not yet'},
   {v:2, label:'Almost'},
   {v:3, label:'Yes!'}
 ];
-
-/* ===== Extra practice (take-home, separate site) ===== */
 const EXTRA = {
   label:'Extra practice: English Expedition, Station 1 "Meet the World"',
   note:'Review "I like..." sentences, hobbies and word order. About 12 minutes, on your phone.',
   href:'https://wonder-library.vercel.app/#/english'
 };
-
-/* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
 const EXIT_CFG = {
-  "outcome": "I can ask about favorites and tell a partner what my classmate likes.",
-  "questions": [
-    {
-      "q": "Which sentence gives a reason?",
-      "options": [
-        "I like pizza.",
-        "Do you like pizza?",
-        "I like pizza because it is delicious."
-      ],
-      "correct": 2
-    },
-    {
-      "q": "Mai likes music. How do you tell the class about Mai?",
-      "options": [
-        "Mai like music.",
-        "She likes music.",
-        "She like music."
-      ],
-      "correct": 1
-    }
-  ]
+  outcome: 'I can talk about what I like and don’t like.',
+  like: 'One activity you like',
+  dislike: 'One activity you don’t like',
+  sentence: {a:'I like', b:'because'}
 };

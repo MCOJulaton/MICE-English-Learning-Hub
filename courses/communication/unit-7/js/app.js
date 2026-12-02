@@ -28,7 +28,7 @@ function buildProgress(){
 /* ===================== DATA COLLECTION MODULE ===================== */
 const DATA_ENDPOINT = "https://script.google.com/macros/s/AKfycbxDECOuXf3HMxPVLT1fhfOHE5g-Gq1juG5enaCoUrShk9vEMfctgy-URKmqmvPGeoE/exec";
 
-const TRACKED_ACTIVITIES = ['s1','s2','s3','s4','s5','s6','s7','s8','practice','s9','exit'];
+const TRACKED_ACTIVITIES = ['s1','s2','s3','s4','s5','s7','s8','s9','exit'];
 
 const Progress = {
   studentId:'', firstName:'', lastName:'', studentName:'',
@@ -376,6 +376,7 @@ function checkRows(attr, list){
 function itemOf(id){ return MARKET_ITEMS.find(m=>m.id===id); }
 function listOf(names){ return names.length === 1 ? names[0] : names.slice(0,-1).join(', ') + ' and ' + names[names.length-1]; }
 
+const OPT = '<span class="opt-badge">Optional</span>';
 function renderCover(){
   const objectives = LESSON_OBJECTIVES.map(o=>`<li>${o}</li>`).join('');
   return `
@@ -386,6 +387,7 @@ function renderCover(){
     <div class="cover-objectives">
       <b>By the end of this lesson, you can:</b>
       <ul>${objectives}</ul>
+      <p class="opt-note">Activities with the ${OPT} label are extra practice. Do them if you have time.</p>
     </div>
     <div class="signdock">
       <div class="signchip"><span class="arrow">→</span> Market words</div>
@@ -418,7 +420,7 @@ function renderS1(){
     ${chipRow(CULTURE_SAY)}
   </div>
   <div class="panel" id="s1culture" style="display:none;">
-    <div class="section-eyebrow">Around the World</div>
+    <div class="section-eyebrow">Around the World ${OPT}</div>
     <h3 class="u7-h3" style="margin-top:6px;">How do people eat?</h3>
     <div class="culture-table-wrap" style="margin-top:14px;"><table class="culture-table"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
     <div class="rule-box" style="margin-top:18px;"><b>Remember</b><ul style="margin:10px 0 0 18px;padding:0;line-height:1.8;">${tip}</ul></div>
@@ -503,7 +505,7 @@ function renderS3(){
   return `
   <div class="section-eyebrow">Section 3 · Numbers and Money</div>
   <h2 class="section-title">Basket and Budget</h2>
-  <p class="section-sub">Choose foods. Add up the prices. Say the total.</p>
+  <p class="section-sub">Choose foods. Add up the prices. Say the total. ${esc(PRICE_RULE)}</p>
   <div class="panel">
     <div class="assign-box"><h3>How to do it</h3>${stepsList(BASKET_STEPS)}</div>
   </div>
@@ -587,13 +589,13 @@ function renderS4(){
   <h2 class="section-title">Useful English</h2>
   <p class="section-sub">Listen. Say it out loud. Choose the right word. Build your own sentence.</p>
   <div class="panel"><h3 class="u7-h3">At the market</h3>${market}</div>
-  <div class="panel"><h3 class="u7-h3">Likes and needs</h3>${patterns}</div>
+  <div class="panel"><h3 class="u7-h3">Likes and needs ${OPT}</h3>${patterns}</div>
   <div class="panel">
-    <h3 class="u7-h3">Choose the correct word.</h3>
+    <h3 class="u7-h3">Choose the correct word. ${OPT}</h3>
     ${quizHtml(USEFUL_MCQ, 'data-uq')}
   </div>
   <div class="panel">
-    <h3 class="u7-h3">Build your own sentence.</h3>
+    <h3 class="u7-h3">Build your own sentence. ${OPT}</h3>
     <p class="section-sub" style="margin-top:6px;">Click one, then the other.</p>
     <div class="keyword-row" style="margin-top:16px;">${starters}</div>
     <div class="keyword-row">${endings}</div>
@@ -603,6 +605,7 @@ function renderS4(){
 }
 function wireS4(){
   wireSay();
+  document.querySelectorAll('#app [data-say]').forEach(b=> b.addEventListener('click', ()=> markActivityComplete('s4', {completionStatus:'reached'})));
   const done = new Set(); let right = 0;
   wireQuiz('data-uq', USEFUL_MCQ, done, ()=>{ right++; }, ()=>{
     if(done.size >= USEFUL_MCQ.length) markActivityComplete('s4', {score:`${right}/${USEFUL_MCQ.length}`});
@@ -677,7 +680,7 @@ function renderS5(){
   <h2 class="section-title">Say It!</h2>
   <p class="section-sub">Each level has fewer words. At the end, you buy food with no paper.</p>
   <div class="panel">
-    <h3 class="u7-h3">Sound tips</h3>
+    <h3 class="u7-h3">Sound tips ${OPT}</h3>
     <div class="u7-tip"><b>1. "I would like" is short</b><p>${esc(t.contraction.note)}</p><div class="u7-contr"><span>${esc(t.contraction.written)}</span><b>→</b><span class="u7-short">${esc(t.contraction.fast)}</span>${sayBtn(t.contraction.ex)}</div></div>
     <div class="u7-tip"><b>2. Prices: 15 or 50?</b>${nums}</div>
     <div class="u7-tip"><b>3. A question goes up</b><div class="u7-into"><span class="u7-into-text">${esc(t.question.text)}</span><span class="u7-into-note">${esc(t.question.note)}</span>${sayBtn(t.question.text)}</div></div>
@@ -689,7 +692,7 @@ function renderS5(){
     <div class="u7-progress" id="lvlProgress"></div>
   </div>
   <div class="panel">
-    <div class="assign-box"><h3>Class game: Echo Race</h3>${stepsList(ECHO_RACE.steps)}</div>
+    <div class="assign-box"><h3>Class game: Echo Race ${OPT}</h3>${stepsList(ECHO_RACE.steps)}</div>
   </div>`;
 }
 function wireS5(){
@@ -736,7 +739,7 @@ function renderS6(){
   const questions = SURVEY_QUESTIONS.map((q,i)=>`<div class="big-choice" data-sq="${i}" style="min-height:90px;"><div class="bc-lbl">${esc(q)}</div></div>`).join('');
   const report = SURVEY_REPORT.model.map(l=>`${esc(l)} ${sayBtn(l)}`).join('<br>');
   return `
-  <div class="section-eyebrow">Section 6 · Ask and Answer</div>
+  <div class="section-eyebrow">Section 6 · Ask and Answer ${OPT}</div>
   <h2 class="section-title">Food Survey</h2>
   <p class="section-sub">Ask classmates about food habits. Write short notes.</p>
   <div class="panel">
@@ -816,13 +819,13 @@ function renderS8(){
   return `
   <div class="section-eyebrow">Section 8 · Speaking Task</div>
   <h2 class="section-title">Market Role-Play</h2>
-  <p class="section-sub">Buy 3 foods under 200 baht. Both roles. No reading from paper!</p>
+  <p class="section-sub">Buy 3 foods under 200 baht. Every price is for one bag. Both roles. No reading from paper!</p>
   <div class="panel">
     <div class="assign-box"><h3>How to do it</h3>${stepsList(MARKET_TASK.steps)}</div>
     <div class="role-row" style="margin-top:14px;">
       <span class="role-badge delegate">Customer</span><span class="role-arrow">→</span><span class="role-badge staff">Seller</span>
     </div>
-    <h3 class="u7-h3" style="margin-top:16px;">The price board</h3>
+    <h3 class="u7-h3" style="margin-top:16px;">The price board: every price is for one bag</h3>
     <div class="u7-board">${board}</div>
     <div class="u7-timer-row"><button class="reveal-btn" id="tourBtn">Start 4 minutes</button><span class="u7-timer" id="tourTimer">4:00</span></div>
   </div>
@@ -903,7 +906,7 @@ function renderPractice(){
     <div class="diff-photo-col"><div class="diff-scene-title">Image ${side.toUpperCase()}</div>
       <div class="diff-photo-wrap" data-side="${side}"><img src="${MARKET_DIFF_IMAGES[side].src}" alt="${MARKET_DIFF_IMAGES[side].alt}">${hotspots}</div></div>`;
   return `
-  <div class="section-eyebrow">Practice Lab</div>
+  <div class="section-eyebrow">Practice Lab ${OPT}</div>
   <h2 class="section-title">Practice Lab</h2>
   <p class="section-sub">Practice more at home. (Optional)</p>
   <div class="panel">
@@ -1042,8 +1045,9 @@ function wireS9(){
     document.getElementById('canTotal').textContent = vals.length ? `Your score: ${total} / ${CAN_DO.length*3}` : '';
     const msg = document.getElementById('canMsg');
     if(vals.length >= CAN_DO.length){
-      msg.className = 'feedback show ' + (total >= 15 ? 'good' : 'meh');
-      msg.textContent = total >= 15 ? 'Great! You are ready for Unit 8.' : 'Good start! Practice the "Not yet" ones with a friend.';
+      const goodAt = Math.ceil(CAN_DO.length*3*0.8);
+      msg.className = 'feedback show ' + (total >= goodAt ? 'good' : 'meh');
+      msg.textContent = total >= goodAt ? 'Great! You are ready for Unit 8.' : 'Good start! Practice the "Not yet" ones with a friend.';
       markActivityComplete('s9', {score:`${total}/${CAN_DO.length*3}`});
     }
   }

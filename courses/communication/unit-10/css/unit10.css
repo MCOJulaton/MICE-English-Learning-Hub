@@ -697,3 +697,17 @@ html,body{overflow-x:clip;}
 .cw-count{display:inline-block;margin-bottom:10px;padding:4px 14px;border-radius:99px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;}
 .your-turn{margin-top:18px;}
 .client-pick:focus-visible{outline:3px solid var(--navy);outline-offset:3px;}
+
+/* Optional label (extra practice) */
+.opt-badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--orange-deep);border:1.5px solid var(--orange-deep);vertical-align:middle;}
+.opt-note{margin-top:10px;font-size:14px;color:var(--muted);}
+
+.cover-objectives{margin-top:22px;max-width:60ch;}
+.cover-objectives b{font-family:var(--font-display);font-size:12.5px;letter-spacing:.1em;color:var(--orange);text-transform:uppercase;}
+.cover-objectives ul{margin:12px 0 0 18px;padding:0;line-height:1.8;color:#e7edf3;font-size:14.5px;}
+.cover-objectives .opt-note{color:#cfd9e3;}
+.rubric-row .rate button{width:auto;min-width:46px;height:auto;min-height:40px;padding:6px 16px;border-radius:999px;white-space:nowrap;line-height:1.2;}
+@media (max-width:600px){
+  .rubric-row{grid-template-columns:1fr;}
+  .rate{flex-wrap:wrap;}
+}

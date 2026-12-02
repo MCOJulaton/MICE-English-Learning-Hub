@@ -669,13 +669,19 @@ function wireGoto(){
 }
 
 /* ===================== SECTION RENDERERS ===================== */
+const OPT = '<span class="opt-badge">Optional</span>';
 function renderCover(){
   return `
   <div class="cover cover-photo">
     <div class="cover-text">
       <div class="cover-badge">ENGLISH FOR COMMUNICATION</div>
       <h1>Design a <span>Home</span></h1>
-      <p>Unit 11: Architecture. Work with your group. Plan one home. Present it to the class.</p>
+      <p>Unit 11: Architecture. Work with your group. Plan one home. Present it to the class. Use what you learned in Units 1 to 10.</p>
+      <div class="cover-objectives">
+        <b>By the end of this lesson, your group can:</b>
+        <ul>${LESSON_OBJECTIVES.map(o=>`<li>${o}</li>`).join('')}</ul>
+        <p class="opt-note">Activities with the ${OPT} label are extra practice. Do them if you have time.</p>
+      </div>
       <div class="signdock">
         <div class="signchip"><span class="arrow">→</span> Where is it?</div>
         <div class="signchip"><span class="arrow">→</span> Our neighborhood</div>
@@ -733,18 +739,23 @@ function renderS2(){
   return `
   <div class="section-eyebrow">Section 2 · Learn</div>
   <h2 class="section-title">Where Is It?</h2>
-  <p class="section-sub">Look at the ball. Where is it? Click a picture to zoom in.</p>
+  <p class="section-sub">Look at the ball. Where is it? Click a picture to zoom in. Your key words are <b>next to</b> and <b>between</b>.</p>
   <div class="panel"><div class="prep-grid">${cards}</div></div>
   <div class="panel">
     <h3 class="step-title">Say it</h3>
     <ol class="speech-list">${PREPS.map(p=>`<li><span>${p.say}</span> ${listenBtn(p.say)}</li>`).join('')}</ol>
   </div>
-  <div class="panel" id="s2quiz"></div>`;
+  <div class="panel"><h3 class="step-title">Game: Where is the ball? ${OPT}</h3><div id="s2quiz"></div></div>`;
 }
 function wireS2(){
   bindSay(document.getElementById('app'));
   const items = PREPS.map(p=>({word:p.word, svg:prepDiagram(p.id)}));
-  bindKeys(document, '#app [data-prep]', c=> openZoom(items, PREPS.findIndex(p=>p.id === c.dataset.prep)));
+  const viewedPreps = new Set();
+  bindKeys(document, '#app [data-prep]', c=>{
+    openZoom(items, PREPS.findIndex(p=>p.id === c.dataset.prep));
+    viewedPreps.add(c.dataset.prep);
+    if(viewedPreps.size >= 2) markActivityComplete('s2', {completionStatus:'completed', answers:`viewed: ${[...viewedPreps].join(', ')}`});
+  });
   const rounds = PREP_ROUNDS.map(id=>({id, answer: PREPS.find(p=>p.id === id).word}));
   runQuiz({
     el: document.getElementById('s2quiz'),
@@ -799,24 +810,27 @@ function renderS3(){
   <div class="panel"><div class="big-choice-grid place-grid">${cards}</div></div>
   <div class="panel">
     <h3 class="step-title">Look at the map</h3>
-    <p class="section-sub" style="margin:4px 0 12px;">Click a place. Read where it is.</p>
+    <p class="section-sub" style="margin:4px 0 12px;">Click 3 places. Read where each one is. Say the sentences.</p>
     ${mapHtml(null, true)}
     <div class="map-facts" id="s3facts" aria-live="polite"><p class="sentence-hint">Click a place on the map.</p></div>
   </div>
-  <div class="panel" id="s3quiz"></div>
+  <div class="panel"><h3 class="step-title">Game: Read the map ${OPT}</h3><div id="s3quiz"></div></div>
   <div class="panel" id="s3say" style="display:none;"></div>`;
 }
 function wireS3(){
   const items = PLACES.map(p=>({word:p.word, svg:placeIcon(p.id, 260)}));
   bindKeys(document, '#app [data-learnplace]', c=> openZoom(items, PLACES.findIndex(p=>p.id === c.dataset.learnplace)));
   const facts = document.getElementById('s3facts');
+  const viewedPlaces = new Set();
   bindKeys(document.querySelector('#app .street-map'), '[data-place]', c=>{
+    viewedPlaces.add(c.dataset.place);
+    if(viewedPlaces.size >= 3) markActivityComplete('s3', {completionStatus:'completed', answers:`places: ${viewedPlaces.size}`});
     document.querySelectorAll('#app .street-map .map-place').forEach(x=> x.classList.remove('hl'));
     c.classList.add('hl');
     facts.innerHTML = `<h4 class="map-facts-title">${capFirst(placeById(c.dataset.place).the)}</h4><ul class="say-list">${placeFacts(c.dataset.place).map(f=>`<li><span>${f}</span> ${listenBtn(f)}</li>`).join('')}</ul>`;
     bindSay(facts);
   });
-  const rounds = shuffle(MAP_ROUNDS);
+  const rounds = shuffle(MAP_ROUNDS).slice(0, 5);
   runQuiz({
     el: document.getElementById('s3quiz'),
     rounds,
@@ -845,18 +859,18 @@ function renderS4(){
   return `
   <div class="section-eyebrow">Section 4 · Say</div>
   <h2 class="section-title">Agree and Disagree</h2>
-  <p class="section-sub">In a group, you do not always think the same. Be polite. Say why.</p>
+  <p class="section-sub">In a group, you do not always think the same. Be polite. Say why with "because".</p>
   <div class="panel"><div class="agree-grid">
     ${col('Agree', 'yes', AGREE_PHRASES)}
     ${col('Disagree', 'no', DISAGREE_PHRASES)}
   </div>
-  <div class="rule-box" style="margin-top:14px;"><b>Say why</b><p style="margin-top:6px;">I do not agree. A pool is expensive.</p><p>I agree. A garden is beautiful.</p></div></div>
+  <div class="rule-box" style="margin-top:14px;"><b>Say why</b><p style="margin-top:6px;">I don’t agree. A pool is expensive.</p><p>I agree. A garden is beautiful.</p></div></div>
   <div class="panel" id="s4quiz"></div>
   <div class="panel" id="s4cards" style="display:none;"></div>`;
 }
 function wireS4(){
   bindSay(document.getElementById('app'));
-  const rounds = shuffle(AGREE_ROUNDS);
+  const rounds = shuffle(AGREE_ROUNDS).slice(0, 4);
   runQuiz({
     el: document.getElementById('s4quiz'),
     rounds,
@@ -879,7 +893,7 @@ function wireS4(){
         const idea = IDEA_CARDS[+b.dataset.idea];
         const out = document.getElementById('s4out');
         out.innerHTML = `<p><b>Student A:</b> "${idea.text}" ${listenBtn(idea.text)}</p>
-          <p><b>Group:</b> "I agree." or "I do not agree. How about ...?"</p>`;
+          <p><b>Group:</b> "I agree." or "I don’t agree. How about ...?"</p>`;
         bindSay(out);
       }));
     }
@@ -1041,7 +1055,7 @@ function wireS7(){
     return `
     <div class="panel" id="s7rehearsal">
       <h3 class="step-title">Rehearsal check</h3>
-      <p class="section-sub" style="margin-top:4px;">Present to another group, once. They listen, count each student's sentences, and rate the 5 lines. Everyone says at least ${REHEARSAL_MIN_SENTENCES} sentences.</p>
+      <p class="section-sub" style="margin-top:4px;">Present to another group, once. They listen, count each student's sentences, and choose Yes!, Almost, or Not yet for the 4 lines. Everyone says at least ${REHEARSAL_MIN_SENTENCES} sentences.</p>
       ${students}
       ${rows}
       <div class="feedback" id="s7rfb"></div>
@@ -1076,8 +1090,8 @@ function wireS7(){
       const counted = Array.from({length: groups.length}, (_,i)=> rehearsal.counts[i] || 0).every(c => c >= REHEARSAL_MIN_SENTENCES);
       const needWork = Object.values(rehearsal.rubric).filter(v => v !== 'met').length;
       if(!rated){ fb.className = 'feedback'; fb.textContent = ''; return; }
-      if(counted && needWork === 0){ fb.className = 'feedback show good'; fb.textContent = 'Your group is ready. Every line is Met and everyone spoke.'; }
-      else { fb.className = 'feedback show meh'; fb.textContent = `Fix first: ${!counted ? 'every student needs at least ' + REHEARSAL_MIN_SENTENCES + ' sentences. ' : ''}${needWork ? needWork + ' line(s) are not Met yet.' : ''} Practice again, then check once more.`; }
+      if(counted && needWork === 0){ fb.className = 'feedback show good'; fb.textContent = 'Your group is ready. Every line is Yes! and everyone spoke.'; }
+      else { fb.className = 'feedback show meh'; fb.textContent = `Fix first: ${!counted ? 'every student needs at least ' + REHEARSAL_MIN_SENTENCES + ' sentences. ' : ''}${needWork ? needWork + ' line(s) need more practice.' : ''} Practice again, then check once more.`; }
     }
     body.querySelectorAll('[data-cplus]').forEach(b=> b.addEventListener('click', ()=>{ const i = +b.dataset.cplus; rehearsal.counts[i] = (rehearsal.counts[i] || 0) + 1; document.getElementById('rc' + i).textContent = rehearsal.counts[i]; rehearsalFeedback(); }));
     body.querySelectorAll('[data-cminus]').forEach(b=> b.addEventListener('click', ()=>{ const i = +b.dataset.cminus; rehearsal.counts[i] = Math.max(0, (rehearsal.counts[i] || 0) - 1); document.getElementById('rc' + i).textContent = rehearsal.counts[i]; rehearsalFeedback(); }));
@@ -1109,12 +1123,12 @@ function renderS8(){
       <div class="present-text"><b>${s.title}</b><span>${s.text}</span></div>
       <div class="present-check" aria-hidden="true">✓</div>
     </div>`).join('');
-  const scaleHead = RUBRIC_SCALE.map(s=>`<th>${s.pts}</th>`).join('');
+  const scaleHead = RUBRIC_SCALE.map(s=>`<th>${s.label}</th>`).join('');
   const rows = RUBRIC_ROWS.map(r=>`<tr><td><b>${r.lbl}</b><div class="rubric-sub">${r.sub}</div></td>${RUBRIC_SCALE.map(()=>'<td class="rubric-box"></td>').join('')}</tr>`).join('');
   return `
   <div class="section-eyebrow">Section 8 · Present</div>
   <h2 class="section-title">Final Group Presentation</h2>
-  <p class="section-sub">Show your dream home to the class. Everyone speaks. You have 3 minutes. Click each step when it is done.</p>
+  <p class="section-sub">Show your dream home to the class. Everyone speaks. Your talk is about 2 to 3 minutes. Click each step when it is done.</p>
   <div class="panel">${checks}<div class="feedback" id="s8fb"></div></div>
   <div class="panel timer-panel">
     <h3 class="step-title">Timer</h3>
@@ -1122,10 +1136,10 @@ function renderS8(){
     <div class="timer-actions"><button type="button" class="startbtn" id="s8start">Start</button><button type="button" class="reset-small" id="s8reset">Reset</button></div>
   </div>
   <div class="panel">
-    <h3 class="step-title">How we are scored (100 points)</h3>
-    <p class="section-sub" style="margin:4px 0 10px;">Your teacher gives 20, 15, 10, or 0 points for each line. In the rehearsal, Met means 20, Almost means 15 or 10, and Not yet means 0.</p>
+    <h3 class="step-title">Feedback for our group</h3>
+    <p class="section-sub" style="margin:4px 0 10px;">Your teacher uses these 4 lines to give feedback: Yes!, Almost, or Not yet. The timer is a guide, not a hard stop. Use the same 4 lines in your rehearsal.</p>
     <div class="scroll"><table class="rubric-table"><thead><tr><th>Our group</th>${scaleHead}</tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="rubric-scale">${RUBRIC_SCALE.map(s=>`<b>${s.pts}</b> ${s.note}`).join(' &nbsp; ')}</p>
+    <p class="rubric-scale">${RUBRIC_SCALE.map(s=>`<b>${s.label}</b> ${s.note}`).join(' &nbsp; ')}</p>
   </div>`;
 }
 function wireS8(){
@@ -1154,7 +1168,7 @@ function wireS8(){
     startBtn.textContent = 'Pause';
     timer = setInterval(()=>{
       left--;
-      clock.textContent = left > 0 ? fmt(left) : 'Time is up';
+      clock.textContent = left > 0 ? fmt(left) : 'Time is up. Finish your sentence.';
       clock.classList.toggle('over', left <= 0);
       if(left <= 0) stop();
     }, 1000);
@@ -1168,7 +1182,7 @@ function renderComplete(){
   <div class="cover complete-cover">
     <div class="cover-badge">UNIT 11 COMPLETE</div>
     <h1>You designed a home <span>with your group.</span></h1>
-    <p>You can say where things are. You can agree and disagree. Great work!</p>
+    <p>You can say where things are. You can agree and disagree. Great work! This is the end of the course units. You can now talk about yourself, your day, food, free time, opinions, and your home in English.</p>
     <div class="complete-actions">
       <button class="tb-btn primary" id="completePracticeBtn" style="padding:16px 26px;font-size:15px;"><span class="icon-inline">${icon('rotateCcw',{size:16})}</span> Practice Again</button>
       <button class="tb-btn" id="completeHomeBtn" style="padding:16px 26px;font-size:15px;"><span class="icon-inline">${icon('home',{size:16})}</span> Back to Start</button>

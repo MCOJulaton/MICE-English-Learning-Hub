@@ -1,25 +1,23 @@
-/* ===================== UNIT 8 CONTENT DATA — SOCIOLOGY: FREE-TIME ACTIVITIES =====================
-   Paired with real Q: Skills for Success (3rd Ed., Listening & Speaking Intro)
-   recordings for Unit 4 "Sociology" (licensed audio, used with the instructor's
-   own course materials — see /assets/audio/comm-unit8/). Comprehension questions,
-   vocabulary explanations, and practice activities below are ORIGINAL, written
-   for this site — not copied from the textbook. Correct answers are grounded in
-   the real Teacher's Book answer key so they stay accurate to the audio content.
-   Architecture and component library carried over from Unit 7 (SECTION_META/
-   RENDERERS router, VoiceEngine, big-choice-grid, etc.) plus a new AudioPlayer
-   module in app.js for the real MP3 tracks (first unit on the site to use one). */
+/* ===================== UNIT 8 CONTENT DATA, FREE TIME ACTIVITIES: TRAVEL AND VACATIONS =====================
+   English for Communication, Unit 8. A 2 hour, speaking-first lesson for A1 (some A2).
+   Rebuilt 2026-12-02 as one-screen slides (same engine as Units 1, 2 and 5). The unit keeps its
+   Free Time Activities title and now teaches Travel and Vacations.
+   Lesson (minutes): Engage 15 (Beach or Mountain), Learn 15 (Point and Say), Learn 10 (Grammar Support),
+   Practice 15 (Guided Speaking and Because Bridge), Practice 20 (Listening and Model It),
+   Communicate 30 (Dream Vacation Agent Mingle), Reflect and Assess 15 (Peer Feedback, Exit Ticket) = 120.
+   A1 American English, no dashes. Words and sentences have recorded voices (js/efc-voice.js). */
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},
-  {key:'s1', label:'Warm-Up: What Do You Enjoy?'},
-  {key:'s2', label:'Key Vocabulary'},
-  {key:'s3', label:'Note-Taking Skill'},
-  {key:'s4', label:'Listening: Free-Time Activities'},
-  {key:'s5', label:'Listening for Reasons'},
-  {key:'s6', label:'Noticing Differences'},
-  {key:'s7', label:'Collocations: do / play / go'},
-  {key:'s8', label:'Speaking Task: Free-Time Activity Hunt'},
-  {key:'s9', label:'Self-Check'},
+  {key:'s1', label:'Engage: Beach or Mountain?'},
+  {key:'s2', label:'Point & Say: Travel Words'},
+  {key:'s3', label:'Grammar Support: Travel Plans'},
+  {key:'s4', label:'Guided Speaking and Because Bridge'},
+  {key:'s5', label:'Listening: Booking a Vacation'},
+  {key:'s5b', label:'Model It'},
+  {key:'s6', label:'Dream Vacation Agent Mingle'},
+  {key:'s7', label:'Peer Feedback: 1 Star and 1 Wish'},
+  {key:'s8', label:'Self-Check'},
   {key:'exit', label:'Exit Ticket'},
   {key:'complete', label:'Complete'}
 ];
@@ -27,203 +25,238 @@ const SECTION_META = [
 const COURSE_META = {
   course: 'English for Communication',
   courseCode: 'communication',
-  unit: 'Unit 8, Sociology: Free-Time Activities',
+  unit: 'Unit 8: Free Time Activities: Travel and Vacations',
   unitCode: 'unit-8'
 };
 
-/* ===== Audio tracks (real licensed recordings) ===== */
-const AUDIO = {
-  qClassroom: '../../../assets/audio/comm-unit8/01-q-classroom.mp3',
-  notetaking: '../../../assets/audio/comm-unit8/02-notetaking-skill.mp3',
-  listening: '../../../assets/audio/comm-unit8/03-listening-activities.mp3'
+const LESSON_OBJECTIVES = [
+  'Say six travel words: plane, hotel, beach, luggage, ticket, map.',
+  'Say where you want to travel.',
+  'Say how you want to travel.',
+  'Give a reason with because.',
+  'Have a short talk about vacation plans.'
+];
+const LESSON_GOAL = 'At the end, you talk to four classmates about your dream vacation.';
+
+const ART = 'efc-u8/';
+const PIC = {
+  beach:     {file:ART + 'beach.jpg',     alt:'A tropical beach with turquoise water and a longtail boat'},
+  mountain:  {file:ART + 'mountain.jpg',  alt:'Green misty mountains at sunrise'},
+  phuket:    {file:ART + 'phuket.jpg',    alt:'Limestone cliffs and a beach in Phuket'},
+  chiangmai: {file:ART + 'chiangmai.jpg', alt:'A golden temple on a mountain in Chiang Mai'},
+  bangkok:   {file:ART + 'bangkok.jpg',   alt:'Wat Arun and the river in Bangkok'},
+  japan:     {file:ART + 'japan.jpg',     alt:'Mount Fuji, a pagoda and cherry blossoms in Japan'},
+  singapore: {file:ART + 'singapore.jpg', alt:'The Singapore skyline and Gardens by the Bay'},
+  korea:     {file:ART + 'korea.jpg',     alt:'A palace in Seoul, South Korea'},
+  hotel:     {file:ART + 'hotel.jpg',     alt:'A hotel entrance'},
+  resort:    {file:ART + 'resort.jpg',    alt:'A beach resort with a pool'},
+  plane:     {file:ART + 'plane.jpg',     alt:'An airplane in the sky'},
+  luggage:   {file:ART + 'luggage.jpg',   alt:'A blue suitcase'},
+  ticket:    {file:ART + 'ticket.jpg',    alt:'An airplane ticket and a passport'},
+  map:       {file:ART + 'map.jpg',       alt:'A travel map with a pin'},
+  train:     {file:ART + 'train.svg',     alt:'A train'},
+  bus:       {file:ART + 'bus.svg',       alt:'A bus'},
+  car:       {file:ART + 'car.svg',       alt:'A car'}
 };
 
-/* ===== Section 1: Warm-Up ===== */
-const WARMUP_QUESTIONS = [
-  'What do you like to do in your free time?',
-  'Do you like activities you do alone, or activities with other people?',
-  'Is there an activity you have done since you were a child?'
-];
-const WARMUP_PHOTO_PROMPT = 'Look at your classmates. Point to someone. Guess one thing they enjoy doing in their free time.';
-
-/* ===== Section 2: Key Vocabulary ===== */
-const VOCAB = [
-  {id:'modern', ic:'🏙️', nm:'Modern', type:'adj.', def:'New and up to date, not old-fashioned.', ex:'That is a very modern shopping mall.', img:'../../../assets/images/comm-unit8-vocab/modern.jpg'},
-  {id:'outdoors', ic:'🌳', nm:'Outdoors', type:'adv.', def:'Outside, not inside a building.', ex:'I love spending my free time outdoors.', img:'../../../assets/images/comm-unit8-vocab/outdoors.jpg'},
-  {id:'crowded', ic:'👥', nm:'Crowded', type:'adj.', def:'Full of many people.', ex:'The night market gets very crowded on weekends.', img:'../../../assets/images/comm-unit8-vocab/crowded.jpg'},
-  {id:'provide', ic:'🎁', nm:'Provide', type:'v.', def:'To give someone something they need.', ex:'The park provides free bikes for visitors.', img:'../../../assets/images/comm-unit8-vocab/provide.jpg'},
-  {id:'nature', ic:'🍃', nm:'Nature', type:'n.', def:'The outdoor world of plants, animals, and land, away from cities.', ex:'She feels calm whenever she is close to nature.', img:'../../../assets/images/comm-unit8-vocab/nature.jpg'},
-  {id:'scene', ic:'🎭', nm:'Scene', type:'n.', def:'The general feeling or atmosphere of a place.', ex:'The coffee shop has a relaxing scene in the evening.', img:'../../../assets/images/comm-unit8-vocab/scene.jpg'},
-  {id:'relaxing', ic:'😌', nm:'Relaxing', type:'adj.', def:'Making you feel calm, not stressed.', ex:'Reading before bed is relaxing for me.', img:'../../../assets/images/comm-unit8-vocab/relaxing.jpg'},
-  {id:'tradition', ic:'🎎', nm:'Tradition', type:'n.', def:'Something people have done for a long time and still do.', ex:'Playing cards with family on weekends is a tradition in her house.', img:'../../../assets/images/comm-unit8-vocab/tradition.jpg'}
-];
-const VOCAB_FILL = [
-  {sentence:'On Sunday, our house is always ___ with cousins and aunts and uncles.', answer:'crowded'},
-  {sentence:'I like phones that are simple, not the newest, most ___ model.', answer:'modern'},
-  {sentence:'Walking in the mountains puts me close to ___.', answer:'nature'},
-  {sentence:'A hot bath after a long day is very ___.', answer:'relaxing'},
-  {sentence:'The gym ___ free towels for every member.', answer:'provide'},
-  {sentence:'Every August, my family visits our grandparents. It is a family ___.', answer:'tradition'},
-  {sentence:'I would rather sit ___ than stay inside all day.', answer:'outdoors'},
-  {sentence:'This cafe has a quiet, friendly ___ in the morning.', answer:'scene'}
-];
-
-/* ===== Section 3: Note-Taking Skill (real audio: notetaking) ===== */
-const NOTETAKING_TIP = [
-  'Speakers often give a reason for what they do.',
-  'Listen for the clue words why, because, and since.',
-  'Write only the key words for the reason, not the whole sentence.'
-];
-const NOTETAKING_ROWS = [
-  {activity:'goes to the mall on Saturday', answer:'to buy clothes'},
-  {activity:'eats at the food court after class', answer:'because the food is delicious'},
-  {activity:'sits at a coffee shop most afternoons', answer:'to meet friends'},
-  {activity:'sits on a bench near the entrance', answer:'to watch people walk by'},
-  {activity:'visits three or four clothing stores in one trip', answer:'to buy clothes'},
-  {activity:'calls a friend before going out', answer:'to meet friends for coffee'}
-];
-
-/* ===== Section 4: Listening: Free-Time Activities (real audio: listening) ===== */
-const LISTEN_TF = [
-  {stmt:'The speakers agree that free-time activities have not changed at all in recent years.', answer:'F', note:'Not true. The discussion notes a change: board games have become more popular.'},
-  {stmt:'One clear point in the discussion is that sales of board games have gone up.', answer:'T', note:'Correct. The speakers mention that board game sales have increased.'},
-  {stmt:'The speakers give the exact number of board games sold last year.', answer:'N', note:'Not enough information. A general increase is mentioned, not an exact number.'},
-  {stmt:'Every speaker in the discussion says they dislike board games.', answer:'F', note:'Not true. At least one speaker explains a personal reason for enjoying them.'},
-  {stmt:'A speaker named Gia says the main reason she likes board games is that she wants to win.', answer:'F', note:'Not quite. Gia\'s reason is closer to relaxing and spending time with people, not winning.'}
-];
-const LISTEN_MC = [
-  {q:'What are the people in the discussion mainly talking about?', opts:['A new restaurant','Free-time activities','A school assignment','A trip they are planning'], correct:1},
-  {q:'What change in free-time activities does the discussion mention?', opts:['Fewer people play sports','More people are traveling','Board games have become more popular','People are reading less'], correct:2},
-  {q:'What reason is given for enjoying an activity in person, with other people?', opts:['It feels more social','It is cheaper online','It takes less time','It requires no planning'], correct:0},
-  {q:'Which word best describes how one speaker feels about their free-time activity?', opts:['Boring','Relaxing','Stressful','Expensive'], correct:1},
-  {q:'What does one speaker say people should NOT focus too much on during the activity?', opts:['The rules','Winning','The time','The score sheet'], correct:1},
-  {q:'Overall, what feeling do the speakers connect most with their free-time activity?', opts:['Excitement','Relaxation','Competition','Confusion'], correct:1}
-];
-
-/* ===== Section 5: Listening for Reasons (same audio, listen again) ===== */
-const REASONS_CHART = [
-  {q:'Why has interest in board games gone up recently, according to the discussion?', answer:'People enjoy doing it in person, together.'},
-  {q:'Why does one speaker say the activity is good for spending time with people?', answer:'It brings family and friends together.'},
-  {q:'Why does a speaker call the activity relaxing?', answer:'It is cheap and calm, a break from a busy day.'},
-  {q:'What does a speaker say the activity makes you do?', answer:'It makes you think.'},
-  {q:'What does a speaker warn people not to worry about too much?', answer:'Winning too much, or focusing only on winning.'},
-  {q:'What overall feeling do most speakers connect with the activity?', answer:'A relaxing feeling.'}
-];
-
-/* ===== Section 6: Noticing Differences (critical thinking) ===== */
-const CONTRAST_TIP = [
-  'Speakers show a difference using words like but, while, and however.',
-  'Listen for these words. They often signal two people feel differently, or one thing is unlike another.'
-];
-const CONTRAST_ITEMS = [
-  {sentence:'Mai loves playing video games alone, ___ her brother prefers playing board games with the whole family.', answer:'while'},
-  {sentence:'Board games can be relaxing, ___ some people still get too competitive.', answer:'but'},
-  {sentence:'I enjoy quiet activities like reading; my roommate, ___, loves loud, crowded events.', answer:'however'},
-  {sentence:'She likes activities outdoors, ___ he prefers staying inside.', answer:'while'}
-];
-
-/* ===== Section 7: Building Vocabulary — Collocations with do / play / go ===== */
-const COLLOCATIONS = {
-  do: ['aerobics', 'crosswords', 'gymnastics', 'judo', 'nothing'],
-  play: ['baseball', 'chess', 'soccer', 'tennis', 'video games'],
-  go: ['hiking', 'jogging', 'shopping', 'skiing', 'swimming']
+/* ===== Engage: Beach or Mountain? ===== */
+const CHOICE = {
+  steps: [
+    'Look at the two places.',
+    'Choose one. Stand on the beach side or the mountain side.',
+    'Tell a partner. Say why.'
+  ],
+  places: [
+    {pic:'beach', label:'the beach', say:'I like the beach.'},
+    {pic:'mountain', label:'the mountains', say:'I like the mountains.'}
+  ],
+  prompts: ['Do you like the beach?', 'Do you like the mountains?', 'Which place do you like?', 'Why?'],
+  answers: ['I like the beach.', 'I like the mountains.', 'I like the beach because it’s beautiful.']
 };
-const COLLOC_FILL = [
-  {sentence:'On weekends, I usually ___ shopping with my sister.', answer:'go'},
-  {sentence:'My father likes to ___ crosswords every morning with his coffee.', answer:'do'},
-  {sentence:'We ___ soccer every Friday after class.', answer:'play'},
-  {sentence:'She wants to ___ hiking in the mountains next month.', answer:'go'},
-  {sentence:'On rainy days, I usually ___ nothing and just relax at home.', answer:'do'},
-  {sentence:'They ___ chess online almost every night.', answer:'play'}
+
+/* ===== Learn: Point & Say ===== */
+const WORDS = [
+  {pic:'plane', word:'plane'},
+  {pic:'hotel', word:'hotel'},
+  {pic:'beach', word:'beach'},
+  {pic:'luggage', word:'luggage'},
+  {pic:'ticket', word:'ticket'},
+  {pic:'map', word:'map'}
 ];
-const COLLOC_PERSONAL = [
-  'What is one thing you do in your free time?',
-  'What is one thing you play, or would like to play?',
-  'What is one place you go, or would like to go?'
+const POINT_SAY = {
+  steps: [
+    'Work with a partner.',
+    'Partner A points to a picture.',
+    'Partner B says the word. Example: "plane".',
+    'Switch roles. Do all six words.'
+  ]
+};
+const PIC_QUIZ = [
+  {pic:'luggage', options:['map', 'luggage', 'ticket'], correct:1},
+  {pic:'hotel', options:['hotel', 'beach', 'plane'], correct:0},
+  {pic:'map', options:['ticket', 'plane', 'map'], correct:2},
+  {pic:'ticket', options:['ticket', 'hotel', 'luggage'], correct:0}
 ];
 
-/* ===== Section 8: Free-Time Activity Hunt (classroom application task) =====
-   The one speaking/application activity for this unit -- built to be a
-   worksheet, not a graded quiz. Students find 4 classmates, ask about their
-   free-time activity and the reason for it, sort the 4 activities into
-   indoor/outdoor, then give a short spoken report using their own notes.
-   No "correct answer" exists here (the data is real, self-reported
-   information from classmates), so this section intentionally never uses
-   the .reveal-btn/.model-answer pattern -- the two model reports below are
-   always-visible examples, not answers to unlock. */
-const HUNT_ACTIVITY_EXAMPLES = [
-  'watch movies', 'play games', 'listen to music', 'go shopping', 'play sports', 'spend time with friends'
+/* ===== Learn: Grammar Support ===== */
+const PATTERN1 = [
+  {pic:'japan', say:'I want to visit Japan.'},
+  {pic:'chiangmai', say:'I want to travel to Chiang Mai.'},
+  {pic:'singapore', say:'I want to go to Singapore.'}
 ];
-const HUNT_REASON_BANK = {
-  "It's...": ['fun.', 'relaxing.', 'interesting.', 'exciting.'],
-  'I can...': ['spend time with friends.', 'relax.', 'learn something new.', 'enjoy myself.']
+const VISIT_RULE = {
+  good: ['I want to visit Japan.', 'I want to travel to Japan.'],
+  bad: 'I want to visit to Japan.',
+  note: 'Visit has no "to." Travel needs "to."'
 };
-const HUNT_INDOOR_OUTDOOR_EXAMPLES = {
-  indoor: ['watch movies', 'play games', 'listen to music'],
-  outdoor: ['play sports', 'go hiking', 'go swimming']
-};
-const HUNT_MODEL_REPORT_LONG = "I talked to four classmates. May likes watching movies because it is relaxing. Bank likes playing games because it is fun. Fon likes listening to music because it is interesting. Jane likes shopping because she likes spending time with friends. I prefer outdoor activities because I like sports.";
-const HUNT_MODEL_REPORT_SHORT = "I talked to four classmates. May likes watching movies. Bank likes playing games. Fon likes music. Jane likes shopping. I prefer outdoor activities.";
+const PATTERN2 = [
+  {pic:'plane', label:'plane', say:'I want to go by plane.'},
+  {pic:'train', label:'train', say:'I want to go by train.'},
+  {pic:'bus', label:'bus', say:'I want to travel by bus.'},
+  {pic:'car', label:'car', say:'I want to travel by car.'}
+];
+const PATTERN3 = [
+  {main:'I want to visit Japan', because:'I love Japanese food', say:'I want to visit Japan because I love Japanese food.'},
+  {main:'I want to go to Phuket', because:'the beaches are beautiful', say:'I want to go to Phuket because the beaches are beautiful.'},
+  {main:'I want to visit Chiang Mai', because:'I like the mountains', say:'I want to visit Chiang Mai because I like the mountains.'}
+];
+const FIX_FRAME = [
+  {wrong:'I want to visit to Japan.', options:['I want to visit Japan.', 'I want to visiting Japan.', 'I want visit to Japan.'], correct:0},
+  {wrong:'I want to go in plane.', options:['I want to go with plane.', 'I want to go by plane.', 'I want to go at plane.'], correct:1},
+  {wrong:'I want to go to Phuket because beautiful.', options:['I want to go to Phuket because it’s beautiful.', 'I want to go to Phuket because of beautiful.', 'I want to go to Phuket beautiful because.'], correct:0}
+];
 
-/* ===================== OBE REVISION (2026-10-23) =====================
-   Built backward from the output: ask 4 classmates about free time, take
-   keyword notes, then report to a new partner (what each likes and why, and
-   which kind of activity you prefer). do / play / go must be right in 3 of 4
-   sentences. The unit's 8 teaching sections stay as they were. What is new:
-   say-it practice for do / play / go, a spoken two-round report in the
-   Activity Hunt, a peer checklist that matches the teacher rubric, and a
-   Self-Check. The licensed audio is for class use only. */
-const COLLOC_SAY = ['I do yoga.', 'We play games.', 'She goes shopping.', 'He plays soccer.', 'They go swimming.', 'I do my homework.'];
-const HUNT_STEPS = [
-  'Ask 4 classmates: "What do you do in your free time?" and "Why do you like it?"',
-  'Write keywords only on your worksheet. Do not write full sentences.',
-  'Ask yourself: indoor or outdoor? Choose what you prefer, and a reason.',
-  'Round 1: report to a partner. You may look at your worksheet.',
-  'Round 2: a new partner. Press "Hide my worksheet" and report with no paper.'
+/* ===== Practice: Guided Speaking and Because Bridge ===== */
+const PLAN = {
+  frames: [
+    {key:'dest', label:'Destination', frame:'I want to visit ___.'},
+    {key:'trans', label:'Transportation', frame:'I want to go by ___.'},
+    {key:'stay', label:'Accommodation', frame:'I want to stay at a ___.'},
+    {key:'why', label:'Reason', frame:'I want to go there because ___.'}
+  ],
+  dest: [
+    {pic:'phuket', word:'Phuket'}, {pic:'chiangmai', word:'Chiang Mai'}, {pic:'bangkok', word:'Bangkok'},
+    {pic:'japan', word:'Japan'}, {pic:'singapore', word:'Singapore'}, {pic:'korea', word:'South Korea'}
+  ],
+  trans: ['plane', 'train', 'bus', 'car'],
+  stay: ['hotel', 'resort'],
+  why: ['It’s beautiful.', 'I love the food.', 'I like shopping.', 'I want to relax.', 'I like nature.'],
+  model: ['I want to visit Japan.', 'I want to go by plane.', 'I want to stay at a hotel because I want to explore the city.']
+};
+const PLAN_STEPS = ['Choose one from each box.', 'Say your plan.', 'Share it with a partner.'];
+/* "It's beautiful." becomes "it's beautiful" after because. */
+const becauseText = r => { const t = r.replace(/\.$/, ''); return /^I\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
+
+/* ===== Practice: Listening, Booking a Vacation ===== */
+const BOOKING = {
+  title:'Booking a Vacation',
+  lines: [
+    {who:'A', text:'Hello! Welcome to Sunny Travel. How can I help you?'},
+    {who:'B', text:'I want to book a vacation.'},
+    {who:'A', text:'Where do you want to go?'},
+    {who:'B', text:'I want to visit Japan.'},
+    {who:'A', text:'How do you want to travel?'},
+    {who:'B', text:'I want to go by plane.'},
+    {who:'A', text:'How long do you want to stay?'},
+    {who:'B', text:'Seven days.'},
+    {who:'A', text:'Great! Have a nice trip!'}
+  ],
+  tasks: [
+    {q:'1. Where does the customer want to go?', options:['Japan', 'Chiang Mai'], correct:0},
+    {q:'2. How will the customer travel?', options:['Plane', 'Bus'], correct:0},
+    {q:'3. How many days will the customer stay?', options:['Three days', 'Seven days'], correct:1}
+  ]
+};
+const VOICE = {A:{pitch:1.15}, B:{pitch:0.8}};
+
+/* ===== Model It: AVOID vs DO THIS ===== */
+const MODEL_IT = {
+  avoid: [
+    {who:'A', text:'Where do you want to go?'},
+    {who:'B', text:'Japan.'},
+    {who:'A', text:'How do you want to travel?'},
+    {who:'B', text:'Plane.'}
+  ],
+  good: [
+    {who:'A', text:'Where do you want to go?'},
+    {who:'B', text:'I want to visit Japan because I love the food.'},
+    {who:'A', text:'How do you want to travel?'},
+    {who:'B', text:'I want to go by plane. How about you?'}
+  ],
+  cues: [
+    {head:'Place', text:'I want to visit Japan.'},
+    {head:'Travel', text:'I want to go by plane.'},
+    {head:'Reason', text:'because I love the food.'},
+    {head:'Ask back', text:'How about you?'}
+  ],
+  pick: {q:'Which talk is clearer and more interesting?', options:['Talk 1: AVOID', 'Talk 2: DO THIS'], correct:1}
+};
+
+/* ===== Communicate: Dream Vacation Agent Mingle ===== */
+const MINGLE = {
+  mission: 'You are a travel agent. Find the dream vacations of four classmates.',
+  questions: [
+    {q:'Where do you want to go?', frame:'I want to visit ___.'},
+    {q:'How do you want to travel?', frame:'I want to go by ___.'},
+    {q:'Why do you want to go there?', frame:'I want to go there because ___.'}
+  ],
+  steps: [
+    {ic:'find', head:'Find', text:'A classmate. Stand up.'},
+    {ic:'ask', head:'Ask', text:'Three questions. Listen.'},
+    {ic:'write', head:'Write', text:'Name, place, travel, reason'},
+    {ic:'thanks', head:'Say', text:'"Have a great trip!"'},
+    {ic:'move', head:'Move', text:'Find a new classmate'}
+  ],
+  demo: [
+    {who:'A', text:'Where do you want to go?'},
+    {who:'B', text:'I want to visit Japan.'},
+    {who:'A', text:'How do you want to travel?'},
+    {who:'B', text:'I want to go by plane.'},
+    {who:'A', text:'Why do you want to go there?'},
+    {who:'B', text:'I want to go there because I love the food.'},
+    {who:'A', text:'Have a great trip!'}
+  ],
+  columns: ['Classmate’s name', 'Destination', 'Transportation', 'Reason']
+};
+const SAFETY_NET = [
+  {ic:'ask', head:'Question', say:'Where do you want to travel for vacation?'},
+  {ic:'plane', head:'Answer', say:'I want to visit ___.'},
+  {ic:'bus', head:'Transportation', say:'I want to go by ___.'},
+  {ic:'bridge', head:'Because Bridge', say:'I want to go there because ___.'},
+  {ic:'back', head:'Return', say:'Where do you want to go?'},
+  {ic:'thanks', head:'Close', say:'Have a great trip!'}
 ];
-const HUNT_TIP = 'For he or she, add -s: likes, plays, goes. After "likes", use -ing: likes playing games. Use do, play and go with the right activity: do yoga, play games, go shopping.';
-const HUNT_PEER_CHECKLIST = [
-  'Asked 4 classmates, with "Why?" each time.',
-  'Used do / play / go right in 3 of 4 sentences.',
-  'Said "likes ___ing because ___" with -s right in 3 of 4 sentences.',
-  'Said one preference: "I prefer ___ activities because ___."',
-  'Spoke from keyword notes only, eyes up (round 2 with no worksheet).'
-];
+const MINGLE_HELP = ['Can you say that again, please?', 'Slowly, please.', 'Me too!', 'Really?', 'Thank you!'];
+
+/* ===== Reflect and Assess ===== */
+const FEEDBACK = {
+  steps: [
+    'Tell your partner your dream vacation. Use your four sentences.',
+    'Your partner gives you 1 Star and 1 Wish.',
+    'Then change roles.'
+  ],
+  star: ['You clearly said your destination.', 'You gave a reason using because.'],
+  wish: ['Try to speak more clearly.']
+};
 const CAN_DO = [
-  'I can say free-time activities with do, play and go.',
-  'I can ask: What do you do in your free time? Why?',
-  'I can take keyword notes when I listen.',
-  'I can understand reasons and differences when I listen.',
-  'I can say what my classmates like, with because.',
-  'I can say what I prefer, indoor or outdoor, and why.'
+  'I can name six travel words.',
+  'I can say where I want to travel.',
+  'I can say how I want to travel.',
+  'I can give a reason with because.',
+  'I can talk about vacation plans.'
 ];
 const SCALE = [
   {v:1, label:'Not yet'},
   {v:2, label:'Almost'},
   {v:3, label:'Yes!'}
 ];
-
-/* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
+const EXTRA = {
+  note:'Practice more at home: say your dream vacation to a friend. Tap the button to open the unit assignment.',
+  label:'Open the assignment',
+  href:'../../../assignments/comm-u8-free-time-report/index.html'
+};
 const EXIT_CFG = {
-  "outcome": "I can report what my classmates do in their free time, and why.",
-  "questions": [
-    {
-      "q": "Which sentence is correct?",
-      "options": [
-        "I go games.",
-        "I do games.",
-        "I play games."
-      ],
-      "correct": 2
-    },
-    {
-      "q": "Which sentence about Mai is correct?",
-      "options": [
-        "Mai likes watching movies because it is relaxing.",
-        "Mai like watching movies because it is relaxing.",
-        "Mai likes watch movies because it is relaxing."
-      ],
-      "correct": 0
-    }
-  ]
+  outcome: 'I can talk about my dream vacation.',
+  words: ['Travel word 1', 'Travel word 2'],
+  sentence: {a:'I want to travel to', b:'because'}
 };

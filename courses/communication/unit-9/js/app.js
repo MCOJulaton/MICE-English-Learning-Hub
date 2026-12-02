@@ -28,7 +28,7 @@ function buildProgress(){
 /* ===================== DATA COLLECTION MODULE ===================== */
 const DATA_ENDPOINT = "https://script.google.com/macros/s/AKfycbxDECOuXf3HMxPVLT1fhfOHE5g-Gq1juG5enaCoUrShk9vEMfctgy-URKmqmvPGeoE/exec";
 
-const TRACKED_ACTIVITIES = ['s0','s1','s2','s3','s6','s4','s5','exit'];
+const TRACKED_ACTIVITIES = ['s0','s2','s3','s4','s5','exit'];
 
 const Progress = {
   studentId:'', firstName:'', lastName:'', studentName:'',
@@ -339,6 +339,7 @@ function wireAudioTracks(){
 }
 
 /* ===================== SECTION RENDERERS ===================== */
+const OPT = '<span class="opt-badge">Optional</span>';
 function renderCover(){
   const objectives = LESSON_OBJECTIVES.map(o=>`<li>${o}</li>`).join('');
   return `
@@ -350,9 +351,10 @@ function renderCover(){
     <div class="cover-objectives">
       <b>By the end of this lesson, you can:</b>
       <ul>${objectives}</ul>
+      <p class="opt-note">Activities with the ${OPT} label are extra practice. Do them if you have time.</p>
     </div>
     <div class="signdock">
-      <div class="signchip"><span class="arrow">→</span> Grammar practice</div>
+      <div class="signchip"><span class="arrow">→</span> Opinion frames</div>
       <div class="signchip"><span class="arrow">→</span> Agree or disagree chats</div>
       <div class="signchip"><span class="arrow">→</span> Video speaking task</div>
     </div>
@@ -408,9 +410,9 @@ function renderS1(){
   const together = PRONOUN_SENTENCE_PRACTICE.slice(0,5).map(practiceCard).join('');
   const onYourOwn = PRONOUN_SENTENCE_PRACTICE.slice(5).map((p,i)=>practiceCard(p,i+5)).join('');
   return `
-  <div class="section-eyebrow">Section 2 · Grammar</div>
-  <h2 class="section-title">Agree or Disagree, With the Right Pronoun</h2>
-  <p class="section-sub">Subject pronouns come before the verb. Object pronouns come after the verb, or after a preposition. Each sentence below reacts to a statement, just like Section 1, only now it's a full sentence.</p>
+  <div class="section-eyebrow">Section 2 · Grammar ${OPT}</div>
+  <h2 class="section-title">Pronouns in Agree and Disagree Sentences</h2>
+  <p class="section-sub">Subject pronouns come before the verb. Object pronouns come after the verb, or after a preposition. Each sentence below reacts to a statement, just like Section 1, only now it's a full sentence. This section is extra practice. You can skip it.</p>
   <div class="panel">
     <div class="scenario-message">${PRONOUN_HOOK.line1}<br>${PRONOUN_HOOK.line2}</div>
     <p style="margin-top:12px;color:var(--ink);font-size:14.5px;">${PRONOUN_HOOK.note}</p>
@@ -467,7 +469,7 @@ function renderS2(){
   const discussCards = DISCUSS_STATEMENTS.map((d,i)=>`
     <div class="sit-card">
       <p style="font-weight:700;color:var(--navy);">${i+1}. ${d.text}</p>
-      <p class="section-sub" style="margin:6px 0 0;">Do you agree or disagree? Write your own sentence, then read it out loud.</p>
+      <p class="section-sub" style="margin:6px 0 0;">Do you agree or disagree? Write one sentence with because. Then say it out loud.</p>
       <textarea class="challenge-textarea" data-dstext="${i}" rows="2" placeholder="Type your sentence here...">${escapeForTextarea(discussAnswers[i])}</textarea>
       <button class="reveal-btn" data-dsreveal="${i}" style="margin-top:12px;">Need an idea? Show one example</button>
       <div class="answer-key" id="dsmodel${i}"><b>One example:</b> ${d.model}</div>
@@ -482,10 +484,10 @@ function renderS2(){
   return `
   <div class="section-eyebrow">Section 3 · Discussion</div>
   <h2 class="section-title">Let's Discuss It</h2>
-  <p class="section-sub">Read each statement. Decide for yourself, agree or disagree, then write your own full sentence explaining why.</p>
+  <p class="section-sub">Read each statement. Decide for yourself. Write: I agree because ___. or I don't agree because ___. Do at least ${DISCUSS_REQUIRED} statements.</p>
   <div class="panel">${discussCards}</div>
   <div class="panel" style="background:var(--cream);">
-    <h3 style="font-size:16px;color:var(--navy);">Bonus: Practice the Reduced Sounds</h3>
+    <h3 style="font-size:16px;color:var(--navy);">Bonus: Practice the Reduced Sounds ${OPT}</h3>
     <p class="section-sub" style="margin-top:2px;">Optional. In fast, natural speech, pronouns change how they sound.</p>
     <div class="rule-box" style="margin-top:14px;"><b>Tip</b><ul style="margin:10px 0 0 18px;padding:0;line-height:1.8;">${tip}</ul></div>
     ${renderAudioTrack(AUDIO.pronExamples, 'Examples', 'Listen to reduced pronouns in short example sentences.')}
@@ -508,10 +510,10 @@ function wireS2(){
       discussAnswers[i] = textarea.value;
       if(!textarea.value.trim() || done.has(i)) return;
       done.add(i);
-      if(done.size >= DISCUSS_STATEMENTS.length) markActivityComplete('s2', {completionStatus:'reached'});
+      if(done.size >= DISCUSS_REQUIRED) markActivityComplete('s2', {completionStatus:'reached'});
     });
   });
-  if(done.size >= DISCUSS_STATEMENTS.length) markActivityComplete('s2', {completionStatus:'reached'});
+  if(done.size >= DISCUSS_REQUIRED) markActivityComplete('s2', {completionStatus:'reached'});
   const bonusBtn = document.getElementById('s2bonusdone');
   if(bonusBtn) bonusBtn.addEventListener('click', ()=>{
     bonusBtn.textContent = 'Nice, you tried it!';
@@ -535,29 +537,36 @@ function renderS3(){
       <div class="fr-num">${i+1}</div>
       <div class="fr-prompt" style="flex:2;">${p}</div>
     </div>`).join('');
+  const frames = AGREE_FRAMES.map(f=>`<div class="phrase-card"><span class="txt">${f.ex}</span><button class="audio-mini" data-say="${f.say.replace(/"/g,'')}"><span class="icon-inline">${icon('headphones',{size:14})}</span></button></div>`).join('');
   return `
   <div class="section-eyebrow">Section 4 · Speaking Skill</div>
   <h2 class="section-title">Agreeing and Disagreeing</h2>
-  <p class="section-sub">Use these expressions to agree or disagree politely in a conversation.</p>
+  <p class="section-sub">Use these four frames to say your opinion and agree or disagree politely. Listen, then say each one.</p>
   <div class="panel">
+    <h3 style="font-size:16px;color:var(--navy);">Your four frames</h3>
+    <div class="phrase-list">${frames}</div>
+  </div>
+  <div class="panel">
+    <h3 style="font-size:16px;color:var(--navy);">More ways to agree and disagree ${OPT}</h3>
     <div class="phrase-list">${phrases}</div>
     ${renderAudioTrack(AUDIO.speakExamples, 'Examples', 'Listen to short example conversations.')}
   </div>
   <div class="panel">
-    <h3 style="font-size:16px;color:var(--navy);">Listen and decide: agree or disagree?</h3>
+    <h3 style="font-size:16px;color:var(--navy);">Listen and decide: agree or disagree? ${OPT}</h3>
     ${renderAudioTrack(AUDIO.speakActivity, 'Practice Conversations', 'Listen to 6 short exchanges. There is no single right answer — discuss what you hear with a partner.')}
     ${listen}
-    <button class="startbtn" id="s3done" style="margin-top:20px;">We discussed all 6 →</button>
+    <button class="startbtn" id="s3done" style="margin-top:20px;">Next section →</button>
   </div>
   <div class="panel">
     <h3 style="font-size:16px;color:var(--navy);">Now it's your turn.</h3>
-    <p class="section-sub" style="margin-top:0;">Complete each sentence about yourself. Share it with a partner. Agree or disagree with each other.</p>
+    <p class="section-sub" style="margin-top:0;">Complete each sentence about yourself. Say it to a partner. Your partner answers: "I agree because ___." or "I don't agree because ___."</p>
     ${create}
   </div>`;
 }
 function wireS3(){
   wireAudioTracks();
-  document.querySelectorAll('#app .audio-mini').forEach(b=>b.addEventListener('click', ()=>{
+  document.querySelectorAll('#app .audio-mini[data-say]').forEach(b=>b.addEventListener('click', ()=>speak(b.dataset.say)));
+  document.querySelectorAll('#app .audio-mini[data-audio-src]').forEach(b=>b.addEventListener('click', ()=>{
     new Audio(b.dataset.audioSrc).play();
   }));
   AGREE_LISTEN_PROMPTS.forEach((p,i)=>{
@@ -568,7 +577,8 @@ function wireS3(){
       btn.classList.add('correct');
     });
   });
-  document.getElementById('s3done').addEventListener('click', ()=>{ markActivityComplete('s3'); goNext(); });
+  document.getElementById('s3done').addEventListener('click', ()=>{ goNext(); });
+  document.querySelectorAll('#app .audio-mini[data-say]').forEach(b=>b.addEventListener('click', ()=>markActivityComplete('s3')));
 }
 
 /* ===== Section 4 (key s4): Practice, Agree or Disagree Chats (live, unscripted) ===== */
@@ -621,7 +631,7 @@ function renderS5(){
     <div class="rubric-row">
       <div><div class="lbl">${r.lbl}</div><div class="sub">${r.sub}</div></div>
       <div class="rate" data-rubric="${i}">
-        ${RUBRIC_SCALE.map(s=>`<button data-pts="${s.pts}" title="${s.note}">${s.pts}</button>`).join('')}
+        ${RUBRIC_SCALE.map(s=>`<button data-pts="${s.pts}" title="${s.note}">${s.label}</button>`).join('')}
       </div>
     </div>`).join('');
   return `
@@ -642,13 +652,13 @@ function renderS5(){
   </div>
   <div class="panel">
     <h3 style="font-size:16px;color:var(--navy);">Your graded video</h3>
-    <p class="section-sub" style="margin-top:2px;">Practice twice, then record one 30 to 60 second video with your seatmate.</p>
+    <p class="section-sub" style="margin-top:2px;">Practice once or twice, then record one video of about 30 seconds (up to 1 minute) with your seatmate.</p>
     <p><span class="deadline-chip" data-deadline="a-comm-u9-agree-disagree-video">Deadline to be announced</span></p>
     <a class="startbtn" style="display:inline-flex;text-decoration:none;" href="../../../assignments/comm-u9-agree-disagree-video/index.html">Agree or Disagree Video: full instructions →</a>
   </div>
   <div class="panel">
-    <h3 style="font-size:16px;color:var(--navy);">Self-Check Rubric</h3>
-    <p class="section-sub" style="margin-top:4px;">Rate yourself honestly after your video. Your teacher will also grade you with this rubric.</p>
+    <h3 style="font-size:16px;color:var(--navy);">Self-Check</h3>
+    <p class="section-sub" style="margin-top:4px;">Choose Yes!, Almost, or Not yet after your video. This is feedback to help you improve. Your teacher will use the same four items.</p>
     ${rubric}
     <div id="s5total" style="margin-top:18px;font-family:var(--font-display);color:var(--navy);font-size:16px;"></div>
   </div>`;
@@ -662,8 +672,9 @@ function wireS5(){
       btn.classList.add('sel');
       scores[row.dataset.rubric] = +btn.dataset.pts;
       const total = Object.values(scores).reduce((a,b)=>a+b,0);
-      document.getElementById('s5total').textContent = `Self-Check Total: ${total} / ${RUBRIC_ROWS.length*20} points`;
-      if(Object.keys(scores).length >= RUBRIC_ROWS.length) markActivityComplete('s5', {score:`${total}/${RUBRIC_ROWS.length*20}`});
+      const met = Object.values(scores).filter(v=>v===3).length;
+      document.getElementById('s5total').textContent = `You did ${met} of ${RUBRIC_ROWS.length}`;
+      if(Object.keys(scores).length >= RUBRIC_ROWS.length) markActivityComplete('s5', {score:`${total}/${RUBRIC_ROWS.length*3}`});
     });
   });
 }
@@ -686,9 +697,9 @@ function renderS6(){
       <div class="checklist-lbl">${a.label}</div>
     </div>`).join('');
   return `
-  <div class="section-eyebrow">Section 5 · Listening Quiz</div>
+  <div class="section-eyebrow">Section 5 · Listening Quiz ${OPT}</div>
   <h2 class="section-title">Listening Quiz</h2>
-  <p class="section-sub">Two parts. Listen carefully, then answer.</p>
+  <p class="section-sub">Two parts. This quiz is extra practice. You can skip it.</p>
   <div class="panel">
     <h3 style="font-size:16px;color:var(--navy);">Part A: Complete the Dialogue</h3>
     ${renderAudioTrack(AUDIO.pronActivity, 'Practice Dialogue', 'Listen and complete the dialogue below.')}
