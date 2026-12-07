@@ -1,7 +1,8 @@
 /* ===================== UNIT 5 CONTENT DATA, MY DAILY ROUTINE =====================
    English for Communication, Unit 5. A 2 hour, speaking-first lesson for A1 (some A2).
    Rebuilt 2026-12-02 as one-screen slides (same engine as Units 1 and 2) and revised:
-   telling the time with clocks, always / usually / sometimes / never with the position
+   telling the time with clocks (2026-12-04: students already read the time, so the new
+   skill is the second way: o'clock, minutes past, quarter past, half past, quarter to), always / usually / sometimes / never with the position
    rule, Fix the Frame, and a Daily Routine Mingle with four goals.
    Output (unchanged, matches the vlog assignment): Tell Your Day. 4 or 5 activities,
    at least 2 order words, 1 or 2 clock times with "at", one answer to a partner question.
@@ -34,7 +35,7 @@ const COURSE_META = {
 };
 
 const LESSON_OBJECTIVES = [
-  'Say the time: six o’clock, seven thirty, eight fifteen.',
+  'Say the time two ways: seven thirty or half past seven.',
   'Say what you do with always, usually, sometimes and never.',
   'Ask classmates about their day and write their answers.',
   'Tell a partner about your day.'
@@ -93,45 +94,56 @@ const PIC_QUIZ = [
 ];
 
 /* ===== Section 3: Telling the time ===== */
+/* Two ways. "num" is the way they know (numbers). "say" is the new way (past and to).
+   Minutes past: :05 to :25. After :30, people usually say the numbers (twelve forty);
+   :45 is quarter to. */
 const CORE_TIMES = [
-  {clock:'clock-600.svg', digital:'6:00', ap:'AM', say:'six o’clock', ex:'I wake up at six o’clock.', note:'o’clock'},
-  {clock:'clock-730.svg', digital:'7:30', ap:'AM', say:'seven thirty', ex:'I get ready at seven thirty.', note:'thirty'},
-  {clock:'clock-815.svg', digital:'8:15', ap:'AM', say:'eight fifteen', ex:'I go to class at eight fifteen.', note:'fifteen'},
-  {clock:'clock-1045.svg', digital:'10:45', ap:'PM', say:'ten forty-five', ex:'I go to bed at ten forty-five.', note:'forty-five'}
+  {clock:'clock-730.svg', digital:'7:30', ap:'AM', num:'seven thirty', say:'half past seven'},
+  {clock:'clock-815.svg', digital:'8:15', ap:'AM', num:'eight fifteen', say:'quarter past eight'},
+  {clock:'clock-1210.svg', digital:'12:10', ap:'PM', num:'twelve ten', say:'ten past twelve'},
+  {clock:'clock-1045.svg', digital:'10:45', ap:'PM', num:'ten forty-five', say:'quarter to eleven'}
 ];
 const TIME_RULES = [
   {digits:':00', say:'o’clock', ex:'6:00 six o’clock'},
-  {digits:':15', say:'fifteen', ex:'8:15 eight fifteen'},
-  {digits:':30', say:'thirty', ex:'7:30 seven thirty'},
-  {digits:':45', say:'forty-five', ex:'10:45 ten forty-five'}
+  {digits:':15', say:'quarter past', ex:'8:15 quarter past eight'},
+  {digits:':30', say:'half past', ex:'12:30 half past twelve'},
+  {digits:':45', say:'quarter to', ex:'10:45 quarter to eleven'}
 ];
-const AT_RULE = 'Use "at" with a time: I wake up at six o’clock.';
+const PAST_TO = ['Past means after the hour.', 'To means before the next hour.'];
+const MINUTES_PAST = [
+  {clock:'clock-1205.svg', digital:'12:05', num:'twelve oh five', say:'five past twelve'},
+  {clock:'clock-1210.svg', digital:'12:10', num:'twelve ten', say:'ten past twelve'},
+  {clock:'clock-1220.svg', digital:'12:20', num:'twelve twenty', say:'twenty past twelve'},
+  {clock:'clock-1225.svg', digital:'12:25', num:'twelve twenty-five', say:'twenty-five past twelve'}
+];
+const MINUTES_NOTE = 'After :30, say the numbers: 12:40 is twelve forty. Only :45 is quarter to.';
+const AT_RULE = 'Use "at" with a time: I have lunch at half past twelve.';
 const AMPM_RULE = ['AM is the morning.', 'PM is the afternoon and the night.'];
 const CLOCK_SET_A = [
   {clock:'clock-900.svg', say:'nine o’clock', digital:'9:00'},
-  {clock:'clock-530.svg', say:'five thirty', digital:'5:30'},
-  {clock:'clock-1215.svg', say:'twelve fifteen', digital:'12:15'},
-  {clock:'clock-445.svg', say:'four forty-five', digital:'4:45'},
-  {clock:'clock-700.svg', say:'seven o’clock', digital:'7:00'},
-  {clock:'clock-130.svg', say:'one thirty', digital:'1:30'}
+  {clock:'clock-530.svg', say:'half past five', digital:'5:30'},
+  {clock:'clock-1215.svg', say:'quarter past twelve', digital:'12:15'},
+  {clock:'clock-445.svg', say:'quarter to five', digital:'4:45'},
+  {clock:'clock-1010.svg', say:'ten past ten', digital:'10:10'},
+  {clock:'clock-130.svg', say:'half past one', digital:'1:30'}
 ];
 const CLOCK_SET_B = [
-  {clock:'clock-930.svg', say:'nine thirty', digital:'9:30'},
-  {clock:'clock-315.svg', say:'three fifteen', digital:'3:15'},
-  {clock:'clock-1100.svg', say:'eleven o’clock', digital:'11:00'},
-  {clock:'clock-630.svg', say:'six thirty', digital:'6:30'},
-  {clock:'clock-800.svg', say:'eight o’clock', digital:'8:00'},
-  {clock:'clock-1030.svg', say:'ten thirty', digital:'10:30'}
+  {clock:'clock-930.svg', say:'half past nine', digital:'9:30'},
+  {clock:'clock-315.svg', say:'quarter past three', digital:'3:15'},
+  {clock:'clock-220.svg', say:'twenty past two', digital:'2:20'},
+  {clock:'clock-745.svg', say:'quarter to eight', digital:'7:45'},
+  {clock:'clock-305.svg', say:'five past three', digital:'3:05'},
+  {clock:'clock-925.svg', say:'twenty-five past nine', digital:'9:25'}
 ];
 const TIME_QUIZ = [
-  {clock:'clock-900.svg', options:['9:00', '9:30', '3:00'], correct:0},
-  {clock:'clock-530.svg', options:['5:15', '5:30', '6:30'], correct:1},
-  {clock:'clock-1215.svg', options:['12:15', '12:45', '3:12'], correct:0},
-  {clock:'clock-445.svg', options:['4:15', '9:20', '4:45'], correct:2}
+  {clock:'clock-1230.svg', options:['half past twelve', 'half past six', 'quarter past twelve'], correct:0},
+  {clock:'clock-745.svg', options:['quarter past seven', 'quarter to eight', 'quarter to seven'], correct:1},
+  {clock:'clock-220.svg', options:['two twenty past', 'twenty to two', 'twenty past two'], correct:2},
+  {clock:'clock-1215.svg', options:['quarter past twelve', 'quarter to twelve', 'fifteen to twelve'], correct:0}
 ];
 const TIME_PAIR = [
   'Work with a partner.',
-  'Partner A points to a clock. Partner B says the time.',
+  'Partner A points to a clock. Partner B says the time two ways: "Five thirty. Half past five."',
   'Switch roles. Say all six times.'
 ];
 
@@ -162,18 +174,19 @@ const FREQ_SAY = {
 
 /* ===== Section 5: Listen ===== */
 const LISTEN_TIMES = [
-  {say:'I wake up at seven thirty.', pitch:1.15, options:['clock-730.svg', 'clock-700.svg', 'clock-630.svg'], correct:0},
-  {say:'I go to class at eight fifteen.', pitch:0.8, options:['clock-815.svg', 'clock-800.svg', 'clock-445.svg'], correct:0},
-  {say:'I go to bed at ten forty-five.', pitch:1.15, options:['clock-1030.svg', 'clock-1045.svg', 'clock-1100.svg'], correct:1}
+  {say:'I wake up at half past seven.', pitch:1.15, options:['clock-730.svg', 'clock-700.svg', 'clock-630.svg'], correct:0},
+  {say:'I go to class at quarter past eight.', pitch:0.8, options:['clock-815.svg', 'clock-800.svg', 'clock-745.svg'], correct:0},
+  {say:'I have lunch at twenty past twelve.', pitch:1.15, options:['clock-1210.svg', 'clock-1220.svg', 'clock-1230.svg'], correct:1},
+  {say:'I go to bed at quarter to eleven.', pitch:0.8, options:['clock-1030.svg', 'clock-1045.svg', 'clock-1100.svg'], correct:1}
 ];
 const MINA = {
   name:'Mina',
-  lines:['Hi, I’m Mina.', 'I always wake up at six thirty.', 'I usually eat breakfast at seven.', 'I go to class at eight fifteen.', 'I sometimes exercise after class.', 'I never drink coffee.', 'I go to bed at ten forty-five.'],
+  lines:['Hi, I’m Mina.', 'I always wake up at half past six.', 'I usually eat breakfast at seven o’clock.', 'I go to class at quarter past eight.', 'I have lunch at half past twelve.', 'I sometimes exercise after class.', 'I never drink coffee.', 'I go to bed at quarter to eleven.'],
   tasks:[
     {q:'What time does Mina wake up?', options:['6:30', '7:30', '6:00'], correct:0},
-    {q:'What time does Mina go to class?', options:['8:45', '8:15', '9:15'], correct:1},
+    {q:'What time does Mina have lunch?', options:['12:15', '12:30', '2:30'], correct:1},
     {q:'Mina ___ exercises after class.', options:['always', 'sometimes', 'never'], correct:1},
-    {q:'Does Mina drink coffee?', options:['Yes, always.', 'Yes, sometimes.', 'No, never.'], correct:2}
+    {q:'What time does Mina go to bed?', options:['10:45', '11:45', '10:15'], correct:0}
   ]
 };
 const VOICE = {A:{pitch:1.15}, B:{pitch:0.8}};
@@ -224,16 +237,16 @@ const TELL_DAY = {
     'Find a partner. Look at your picture cards, not at paper with sentences.',
     'Tell your day. Say 4 or 5 activities. About 1 minute is a good goal.',
     'Use at least 2 order words: First, Then, After that, Finally.',
-    'Say 1 or 2 clock times with "at." Example: "I wake up at six thirty."',
+    'Say 1 or 2 clock times with "at." Example: "I wake up at half past six."',
     'Your partner asks you one question. Answer it. Then change roles.',
     'Round 2 (optional): find a new partner and say it again with no cards.'
   ],
   model:[
-    'First, I wake up at six thirty.',
+    'First, I wake up at half past six.',
     'Then, I always eat breakfast.',
-    'After that, I go to class at eight fifteen.',
+    'After that, I go to class at quarter past eight.',
     'I sometimes exercise after class.',
-    'Finally, I go to bed at ten forty-five.'
+    'Finally, I go to bed at quarter to eleven.'
   ],
   order:['First,', 'Then,', 'After that,', 'Finally,'],
   cards:['wake', 'breakfast', 'class', 'exercise', 'bed'],
@@ -258,7 +271,7 @@ const VLOG_HELP = {
 
 /* ===== Self-check and exit ticket ===== */
 const CAN_DO = [
-  'I can say the time.',
+  'I can say the time two ways.',
   'I can use always, usually, sometimes and never.',
   'I can ask and answer questions about my day.',
   'I can tell my day with order words and clock times.'
@@ -277,6 +290,6 @@ const EXIT_CFG = {
   outcome: 'I can say the time and tell my daily routine.',
   questions: [
     {q:'Which sentence is correct?', options:['I sleep always late.', 'I always sleep late.', 'Always I sleep late.'], correct:1},
-    {q:'How do we say 8:15?', options:['eight fifteen', 'eighty fifteen', 'eight five'], correct:0}
+    {q:'8:15. What is another way to say it?', options:['quarter past eight', 'quarter to eight', 'eight past quarter'], correct:0}
   ]
 };

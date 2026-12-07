@@ -133,7 +133,8 @@
   /* ----- Taps that only this unit has ----- */
   function click(t, slide, deck){
     const d = t.dataset;
-    if(d.chat){ speakChat({a:CHAT_A, b:CHAT_B, model:MODEL_CHAT, food:CHATS[0].lines, video1:MODEL_VIDEO_1, video2:MODEL_VIDEO_2}[d.chat]); return true; }
+    const nok = lines => lines.map(l => l.who === 'B' ? {who:'C', text:l.text} : l);
+    if(d.chat){ speakChat({a:CHAT_A, b:CHAT_B, model:MODEL_CHAT, food:CHATS[0].lines, video1:nok(MODEL_VIDEO_1), video2:nok(MODEL_VIDEO_2)}[d.chat]); return true; }
     if(d.line !== undefined){ const l = CHATS[0].lines[+d.line]; speak(l.text, VOICE[l.who]); return true; }
     if(d.react !== undefined){ const r = REACTION_LISTEN[+d.react]; speak(r.say, {pitch:r.pitch}); return true; }
     /* A number on a food chat question is the choice, and also plays that line. */

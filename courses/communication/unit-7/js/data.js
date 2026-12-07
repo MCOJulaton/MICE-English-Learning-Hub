@@ -1,230 +1,30 @@
-/* ===================== UNIT 7 CONTENT DATA — FOOD CULTURE: MARKETS, MEALS & EATING HABITS =====================
-   Rebuilt 2026-10-23 backward from its output (OBE): role-play a market. The
-   customer buys 3 different foods and stays under 200 baht, the seller gives
-   prices and the total, then they swap roles. It is also the graded video
-   assignment (assignments/comm-u7-market-roleplay). Every class section trains
-   one skill the role-play needs:
-     food culture (warm-up) -> market words -> add up prices (budget)
-     -> ask for food and prices -> ladder -> food habits survey -> role-play.
-   Spot the Difference, Food Habits and the Practice Lab moved to take-home.
-   The computer voice is the browser's own text-to-speech (en-US).
-   REVISED 2026-11-23: the output is the market role-play: buy 3 different
-   foods, ask the price, use "Anything else? No, thank you.", stay under 200
-   baht and say or understand the total. ALL PRICES ARE FOR ONE BAG of food
-   (PRICE_RULE below). CORE path: about 80 minutes (Warm-Up, Find the Food,
-   Basket and Budget, the market phrases in Useful English, Say It!, Market
-   Role-Play Prep, the role-play, Self-Check, Exit Ticket). The "Likes and
-   needs" grammar practice, the Food Survey, Echo Race, sound tips, the
-   world food table and the Practice Lab are OPTIONAL (shown with an
-   "Optional" label). The four success criteria are the SAME in the cover
-   objectives, the partner checklist and the self-check. Met / Almost / Not
-   yet is formative, not pass or fail.
-   A1 level: instructions stay short, vocabulary stays small and repeated, and
-   market items use large emoji icons (they need several identical tiles). */
-
-/* ===== Section 1: Food Culture Around Us ===== */
-const CULTURE_CHOICE_QUESTIONS = [
-  { q:'Where do you buy food?', opts:[
-    {ic:'🏠', lbl:'Home'}, {ic:'🍽️', lbl:'Restaurant'}, {ic:'🥭', lbl:'Market'}, {ic:'🛒', lbl:'Supermarket'}
-  ]},
-  { q:'Who do you eat with?', opts:[
-    {ic:'👨‍👩‍👧', lbl:'Family'}, {ic:'👥', lbl:'Friends'}, {ic:'🧑', lbl:'Alone'}
-  ]},
-  { q:'When do you eat breakfast?', opts:[
-    {ic:'🌅', lbl:'Early'}, {ic:'🌤️', lbl:'Late'}, {ic:'🚫', lbl:'I don\'t eat breakfast'}
-  ]}
-];
-const CULTURE_TABLE = {
-  rows: ['Where do people buy food?', 'What time do people eat?', 'Eating with?', 'Common food place'],
-  countries: [
-    {flag:'🇹🇭', name:'Thailand', values:['Markets and supermarkets', '3 times a day', 'Family', 'Fresh market']},
-    {flag:'🇯🇵', name:'Japan', values:['Supermarkets and small shops', '3 times a day', 'Family', 'Convenience store']},
-    {flag:'🇺🇸', name:'USA', values:['Supermarkets', '3 times a day', 'Family / Friends', 'Grocery store']}
-  ]
-};
-const CULTURE_INTRO_TIP = [
-  'People buy food in different places.',
-  'Meal times can be different too.',
-  'There is no one "right" way to eat.',
-  'Be curious. Be respectful.'
-];
-
-/* ===== Section 2A: Find the Food (Farmers' Market scene) =====
-   A grid of market items. Each mission asks students to click a set
-   number of one target item. Two missions, back to back. */
-const MARKET_ITEMS = [
-  {id:'apple',      ic:'🍎', nm:'apple',      tag:'fruit'},
-  {id:'mango',      ic:'🥭', nm:'mango',      tag:'fruit'},
-  {id:'banana',     ic:'🍌', nm:'banana',     tag:'fruit'},
-  {id:'pineapple',  ic:'🍍', nm:'pineapple',  tag:'fruit'},
-  {id:'orange',     ic:'🍊', nm:'orange',     tag:'fruit'},
-  {id:'carrot',     ic:'🥕', nm:'carrot',     tag:'vegetable'},
-  {id:'tomato',     ic:'🍅', nm:'tomato',     tag:'vegetable'},
-  {id:'vegetables', ic:'🥬', nm:'vegetables', tag:'vegetable'}
-];
-/* Fixed scene layout so "find 3 apples" always has exactly 3 apples in it.
-   Each tile references a MARKET_ITEMS id. */
-const FIND_SCENE = [
-  'apple','mango','banana','apple','carrot','tomato','apple','mango',
-  'pineapple','orange','vegetables','banana','tomato','mango','carrot','orange'
-];
-const FIND_MISSIONS = [
-  { targetId:'apple', count:3, instruction:'Find 3 apples.' },
-  { targetId:'mango', count:3, instruction:'Find 3 mangoes.' }
-];
-
-/* ===== Section 2B: Spot the Difference =====
-   Two real photos of the same market stall, framed identically, with 8
-   real differences between them (sign text, blackboard text, lamp color,
-   a shopper's hat, a weighing scale, a blue basket, the seller's apron,
-   and the price sign). Each hotspot is a percentage-based rectangle over
-   the shared photo area (both images are the same 756x741 crop, so one
-   set of coordinates works for both), generously sized around the real
-   object per Unit 7's brief -- students click near the object, not on
-   an exact pixel. */
-const MARKET_DIFF_IMAGES = {
-  a: { src:'../../../assets/images/u7-market-diff-a.png', alt:'Market scene A: a customer points and talks with a market seller at a vegetable stall' },
-  b: { src:'../../../assets/images/u7-market-diff-b.png', alt:'Market scene B: the same market stall, with eight small differences from Scene A' }
-};
-const MARKET_DIFFERENCES = [
-  { id:'sign',       label:'The market sign is different.',        hotspot:{left:0,  top:2,  width:28, height:36} },
-  { id:'blackboard', label:'The blackboard is different.',         hotspot:{left:36, top:1,  width:36, height:25} },
-  { id:'lamp',       label:'The lamp is different.',                hotspot:{left:76, top:0,  width:23, height:15} },
-  { id:'shopper',    label:'The shopper is wearing a hat.',         hotspot:{left:52, top:31, width:19, height:22} },
-  { id:'scale',      label:'There is a weighing scale.',            hotspot:{left:54, top:41, width:18, height:19} },
-  { id:'basket',     label:'There is a blue basket.',               hotspot:{left:48, top:56, width:17, height:16} },
-  { id:'apron',      label:"The seller's apron is different.",     hotspot:{left:72, top:43, width:26, height:40} },
-  { id:'price',      label:'The price is different: 25 / 30.',      hotspot:{left:40, top:70, width:18, height:12} }
-];
-
-/* ===== Section 2C: Build Your Market Basket ===== */
-const BASKET_CHOICES = ['mango','banana','apple','carrot','tomato','vegetables'];
-
-/* ===== Section 2D: Market Budget Challenge ===== */
-const BUDGET_PRICES = {
-  mango:60, banana:30, apple:50, carrot:20, vegetables:70, pineapple:90, orange:45, tomato:20
-};
-const BUDGET_LIMIT = 200;
-const BUDGET_MISSION_ITEMS = 3;
-
-const PRICE_RULE = 'Every price is for one bag.';
-
-/* ===== Section 2E: reasons (used in Speaking Task 1) ===== */
-const TASTE_REASONS = [
-  {ic:'🍬', lbl:'sweet'}, {ic:'🌶️', lbl:'spicy'}, {ic:'💧', lbl:'juicy'},
-  {ic:'🥗', lbl:'healthy'}, {ic:'💰', lbl:'cheap'}, {ic:'🥕', lbl:'fresh'}
-];
-
-/* ===== Section 3 (in-app s6): Food Habits & Cultural Differences ===== */
-const HABITS_QUESTIONS = [
-  {q:'Chopsticks or fork?', opts:['Chopsticks','Fork']},
-  {q:'Home or restaurant?', opts:['Home','Restaurant']},
-  {q:'Breakfast early or late?', opts:['Early','Late']},
-  {q:'Family or friends?', opts:['Family','Friends']}
-];
-const HABITS_TIP = [
-  'In Thailand, many people eat with a spoon and fork.',
-  'People may eat breakfast at different times.',
-  'Some people eat with family. Some eat alone.',
-  'Different habits, same goal: enjoy your food.'
-];
-
-/* ===== Section 4 (in-app s7): Useful English ===== */
-const USEFUL_PATTERNS = [
-  { pattern:'I like + -ing', examples:['I like eating noodles.', 'I like cooking.'] },
-  { pattern:'I love + -ing', examples:['I love eating mangoes.', 'I love cooking.'] },
-  { pattern:'I want + to', examples:['I want to try sushi.', 'I want to buy mangoes.'] },
-  { pattern:'I need + to', examples:['I need to buy vegetables.'] }
-];
-const USEFUL_MCQ = [
-  {q:'I like ___ noodles.', opts:['eat','eating','to eating'], correct:1},
-  {q:'I want ___ sushi.', opts:['try','trying','to try'], correct:2},
-  {q:'I need ___ vegetables.', opts:['buy','buying','to buy'], correct:2},
-  {q:'I love ___ mangoes.', opts:['eat','eating','to eat'], correct:1}
-];
-const SENTENCE_STARTERS = ['I like', 'I love', 'I want to', 'I need to'];
-const SENTENCE_ENDINGS = ['eating noodles', 'cooking', 'buy mangoes', 'try sushi', 'buy vegetables', 'eating mangoes'];
-
-/* ===== Section 5 (in-app s9): Food Survey ===== */
-const SURVEY_QUESTIONS = [
-  'What food do you like?',
-  'Where do you buy food?',
-  'What food do you want to try?',
-  'Do you eat fast food?',
-  'Why do you like it?'
-];
-
-/* ===== Section 6 (in-app s11): Market Role-Play Prep ===== */
-const ROLE_CUSTOMER = {
-  title: 'You are the CUSTOMER',
-  tasks: ['Greet', 'Say what you want', 'Say how many (One bag, please.)', 'Ask the price', 'Say No, thank you. Pay. Say thank you'],
-  phrases: ["Hello.", "I'd like ___, please.", "One bag, please.", "How much is it?", "No, thank you.", "Thank you."]
-};
-const ROLE_SELLER = {
-  title: 'You are the SELLER',
-  tasks: ['Greet', 'Ask how many', 'Give the price', 'Ask "Anything else?"', 'Say the total. Say thank you'],
-  phrases: ["Hello. Can I help you?", "How many?", "Anything else?", "It's ___ baht.", "Thank you. Have a nice day."]
-};
-const ROLEPLAY_MISSION = ['Buy 3 different foods.', 'Stay under 200 baht.', 'Every price is for one bag.', 'Use English with your partner.'];
-
-/* ===== Practice Lab ===== */
-const LAB_VOCAB = [
-  {q:'Which word means 🍎?', opts:['Apple','Mango','Carrot'], correct:0},
-  {q:'Which word means 🥭?', opts:['Banana','Mango','Orange'], correct:1},
-  {q:'Which word is a vegetable?', opts:['Pineapple','Carrot','Banana'], correct:1},
-  {q:'Which word means 🍍?', opts:['Pineapple','Orange','Tomato'], correct:0}
-];
-const LAB_CULTURE = [
-  {q:'In Thailand, people often eat with a spoon and...', opts:['Chopsticks','Fork','Knife'], correct:1},
-  {q:'A place with many small food stalls outside is a...', opts:['Market','Office','Bank'], correct:0},
-  {q:'True or false: everyone in one culture eats the same way.', opts:['True','False'], correct:1}
-];
-const LAB_USEFUL = [
-  {q:'I ___ eating mangoes.', opts:['want to','love','need to'], correct:1},
-  {q:'I ___ to buy vegetables.', opts:['like','love','need'], correct:2},
-  {q:'I want ___ sushi.', opts:['to try','trying','try'], correct:0}
-];
-const LAB_LISTEN = [
-  {audio:"I'd like mangoes, please.", opts:["I'd like mangoes.","I'd like bananas.","I don't like mangoes."], correct:0},
-  {audio:'How much is it?', opts:['How many is it?','How much is it?','How are you?'], correct:1},
-  {audio:"It's forty baht.", opts:["It's fourteen baht.","It's forty baht.","It's four baht."], correct:1}
-];
-const LAB_SPEAK_PROMPTS = [
-  {text:'Say: "I want to buy mangoes."'},
-  {text:'Say: "How much is it?"'},
-  {text:'Tell your partner your favorite market food.'}
-];
-const LAB_MARKET_EXPR = [
-  {q:'You want to buy something. What do you say?', opts:['How much is it?',"I'd like ___, please.",'Hello.'], correct:1},
-  {q:'You want to know the price. What do you say?', opts:['How much is it?','Anything else?','Thank you.'], correct:0},
-  {q:'The seller asks "Anything else?" You want nothing more. What do you say?', opts:['Yes, please.','No, thank you.','How many?'], correct:1}
-];
-
-/* ===== Reflection ===== */
-const REFLECTION_ITEMS = [
-  {k:'culture', lbl:'I can talk about food culture.'},
-  {k:'market',  lbl:'I can find and buy food at a market.'},
-  {k:'useful',  lbl:'I can use I like / love / want / need.'},
-  {k:'ask',     lbl:'I can ask and answer questions about food.'}
-];
-const FEELING_OPTIONS = [
-  {ic:'😊', lbl:'Good'},
-  {ic:'🙂', lbl:'Okay'},
-  {ic:'😕', lbl:'Difficult'}
-];
+/* ===================== UNIT 7 CONTENT DATA, FOOD CULTURE: MARKETS, MEALS AND EATING HABITS =====================
+   English for Communication, Unit 7. A 2 hour, speaking-first lesson for A1 (some A2).
+   Rebuilt 2026-12-04 as one-screen slides (same engine as Units 1 to 5 and 8) from the NotebookLM
+   master plan and the user's revision prompt. The NotebookLM activities stay in their order; the
+   only new piece is the Thai Market Role-Play at the end (the output the course presentation
+   promises: buy food at a market). The old page is backed up in
+   _deliverables/EFC-Unit7-old-page-backup-2026-12-04.
+   Lesson (minutes): Engage 10 (Night Market or Mall Restaurant?), Learn 15 (Point & Say, 8 words),
+   Learn 10 (Grammar and Sentence Review), Practice 15 (Guided Speaking and Because Bridge),
+   Practice 15 (Listening: At the Night Market, Model It), Communicate 25 (International Food Fair
+   Mingle), Communicate 15 (Thai Market Role-Play), Reflect and Assess 15 (Peer Feedback, Exit Ticket) = 120.
+   The graded video (assignments/comm-u7-market-roleplay: buy 3 foods, under 200 baht, every price
+   is for one bag) is NOT changed. Round 2 of the role-play is the practice for it.
+   A1 American English, no dashes. New sentences use the browser voice until they are recorded. */
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},
-  {key:'s1', label:'Warm-Up: Food Culture Around Us'},
-  {key:'s2', label:'Find the Food'},
-  {key:'s3', label:'Basket and Budget'},
-  {key:'s4', label:'Useful English'},
-  {key:'s5', label:'Say It!'},
-  {key:'s6', label:'Food Survey'},
-  {key:'s7', label:'Market Role-Play Prep'},
-  {key:'s8', label:'Speaking Task: Market Role-Play'},
-  {key:'practice', label:'Practice Lab'},
-  {key:'s9', label:'Self-Check & Take Home'},
+  {key:'s1', label:'Engage: Night Market or Mall Restaurant?'},
+  {key:'s2', label:'Point & Say: Food Culture Words'},
+  {key:'s3', label:'Grammar and Sentence Review'},
+  {key:'s4', label:'Guided Speaking and Because Bridge'},
+  {key:'s5', label:'Listening: At the Night Market'},
+  {key:'s5b', label:'Model It'},
+  {key:'s6', label:'International Food Fair Mingle'},
+  {key:'s6b', label:'Thai Market Role-Play'},
+  {key:'s7', label:'Peer Feedback: 1 Star and 1 Wish'},
+  {key:'s8', label:'Self-Check'},
   {key:'exit', label:'Exit Ticket'},
   {key:'complete', label:'Complete'}
 ];
@@ -232,155 +32,274 @@ const SECTION_META = [
 const COURSE_META = {
   course: 'English for Communication',
   courseCode: 'communication',
-  unit: 'Unit 7, Cultural Studies: Food Culture (Markets, Meals & Eating Habits)',
+  unit: 'Unit 7: Food Culture: Markets, Meals and Eating Habits',
   unitCode: 'unit-7'
 };
 
-const STUDY_GUIDE_DATA_URI = "../../../assets/study-guide/Unit7-Food-Culture-Study-Guide.jpg";
-const STUDY_GUIDE_FILENAME = "Unit7-Food-Culture-Study-Guide.jpg";
-
-/* ===================== REBUILD ADDITIONS (2026-10-23) ===================== */
 const LESSON_OBJECTIVES = [
-  'Buy 3 different foods: "I’d like ___, please."',
-  'Ask and say the price: "How much is it?" "It’s ___ baht."',
-  'Use "Anything else?" and "No, thank you."',
-  'Stay under 200 baht. Say or understand the total.'
+  'Say eight food culture words.',
+  'Say how we eat: "We usually share food." "We eat noodles with chopsticks."',
+  'Talk about a famous food from your hometown and say why with because.',
+  'Buy food at a market. Play the customer and the food seller.'
 ];
+const LESSON_GOAL = 'At the end, you buy food at a Thai market. You play the customer and the food seller.';
 
-/* ===== Section 1 extras ===== */
-const CULTURE_SAY = ['I buy food at the market.', 'I eat with my family.', 'I eat breakfast early.', 'What about you?'];
-const CULTURE_STEPS = [
-  'Look at the questions. Choose one answer for each.',
-  'Look at how people eat in Thailand, Japan and the USA.',
-  'Tell a partner: "I buy food at ___. I eat with ___."',
-  'Ask: "What about you?" Say "Me too!" or "Really?"'
-];
+const ART = 'efc-u7/';
+const PIC = {
+  market:   {file:ART + 'night-market.jpg',      alt:'A busy Thai night market with food stalls and lights'},
+  mall:     {file:ART + 'mall-restaurant.jpg',   alt:'A modern restaurant inside a shopping mall'},
+  stall:    {file:ART + 'food-stall.jpg',        alt:'A street food stall with pans and food'},
+  seller:   {file:ART + 'food-seller.jpg',       alt:'A smiling food seller hands a bag of food to a customer'},
+  share:    {file:ART + 'sharing-food.jpg',      alt:'A Thai family sharing dishes at the table'},
+  spoon:    {file:ART + 'spoon-fork.jpg',        alt:'A plate of rice and chicken with a spoon and fork'},
+  chop:     {file:ART + 'chopsticks.jpg',        alt:'Chopsticks lift noodles from a bowl of noodle soup'},
+  local:    {file:ART + 'local-food.jpg',        alt:'A bowl of tom yum goong soup with shrimp'},
+  habits:   {file:ART + 'eating-habits.jpg',     alt:'A student eats a healthy lunch with vegetables, fish, fruit and water'},
+  mango:    {file:ART + 'mango-sticky-rice.jpg', alt:'Mango sticky rice on a plate'},
+  rice:     {file:ART + 'fried-rice.jpg',        alt:'A plate of Thai fried rice with egg'},
+  chicken:  {file:ART + 'grilled-chicken.jpg',   alt:'Grilled chicken on sticks at a street stall'}
+};
 
-/* ===== Section 3: Basket and Budget ===== */
-const BASKET_STEPS = [
-  'Part A: choose 3 or 4 foods. Say: "I’d like ___, please."',
-  'Part B: you have 200 baht. Buy 3 different foods. Every price is for one bag.',
-  'Add up the prices. Say the total: "That is ___ baht."'
-];
-
-/* ===== Section 4: Useful English extras ===== */
-const MARKET_PHRASES = [
-  {who:'Customer', say:'I’d like ___, please.', ex:'I’d like mangoes, please.'},
-  {who:'Customer', say:'One bag, please.', ex:'One bag, please.'},
-  {who:'Customer', say:'How much is it?', ex:'How much is it?'},
-  {who:'Customer', say:'No, thank you.', ex:'No, thank you.'},
-  {who:'Seller', say:'Can I help you?', ex:'Can I help you?'},
-  {who:'Seller', say:'How many?', ex:'How many?'},
-  {who:'Seller', say:'It’s ___ baht.', ex:'It’s sixty baht.'},
-  {who:'Seller', say:'Anything else?', ex:'Anything else?'}
-];
-
-/* ===== Section 5: Say It! ===== */
-const SOUND_TIPS = {
-  contraction: {written:'I would like', fast:'"I’d like"', ex:'I’d like mangoes, please.', note:'In speech, "I would like" is short: "I’d like".'},
-  numbers: [
-    {text:'fifTEEN (15)', note:'-teen numbers: the end is strong. fif-TEEN.', say:'fifteen baht'},
-    {text:'FIFty (50)', note:'-ty numbers: the start is strong. FIF-ty.', say:'fifty baht'}
+/* ===== Engage: Night Market or Mall Restaurant? ===== */
+const CHOICE = {
+  steps: [
+    'Look at the two places.',
+    'Choose one. Stand on the night market side or the mall side.',
+    'Tell a partner. Say why.'
   ],
-  question: {text:'Anything else?', note:'The voice goes up at the end of a question.'}
+  places: [
+    {pic:'market', label:'Night market', say:'I like the night market.'},
+    {pic:'mall', label:'Mall restaurant', say:'I like the mall restaurant.'}
+  ],
+  prompts: ['Do you like night markets?', 'Where do you like to eat?', 'Why?'],
+  answers: ['I like the night market because the food is cheap.', 'I like the mall restaurant because it is cool.', 'Me too!']
 };
-const LADDER_MODEL = [
-  'Hello. I’d like mangoes, please.',
-  'How many? One bag, please.',
-  'How much is it? It’s sixty baht.',
-  'Anything else? No, thank you. Thank you.'
+
+/* ===== Learn: Point & Say (8 core words) ===== */
+const WORDS = [
+  {pic:'market', word:'night market'},
+  {pic:'stall', word:'food stall'},
+  {pic:'seller', word:'food seller'},
+  {pic:'share', word:'sharing food'},
+  {pic:'spoon', word:'spoon and fork'},
+  {pic:'chop', word:'chopsticks'},
+  {pic:'local', word:'famous local food'},
+  {pic:'habits', word:'good eating habits'}
 ];
-const ECHO_RACE = {
+/* More words: students can hear them, but they do not need to remember them. */
+const MORE_WORDS = ['utensils', 'traditional food', 'local specialty', 'table manners'];
+const POINT_SAY = {
   steps: [
-    'Make 2 teams. Your teacher shows a market food picture and a price.',
-    'Team 1 says: "I’d like ___, please. How much is it?"',
-    'Team 2 answers: "It’s ___ baht."',
-    'Give 1 point for the right sentence and 1 point for the right price.',
-    'Last round: one student from each team does the whole customer and seller chat alone.'
+    'Work with a partner.',
+    'Partner A points to a picture.',
+    'Partner B says the word. Example: "night market".',
+    'Switch roles. Do all eight words.'
+  ]
+};
+const PIC_QUIZ = [
+  {pic:'chop', options:['spoon and fork', 'chopsticks', 'food stall'], correct:1},
+  {pic:'seller', options:['food seller', 'night market', 'sharing food'], correct:0},
+  {pic:'share', options:['good eating habits', 'food stall', 'sharing food'], correct:2},
+  {pic:'local', options:['famous local food', 'chopsticks', 'food seller'], correct:0}
+];
+
+/* ===== Learn: Grammar and Sentence Review ===== */
+const GRAMMAR = [
+  {pic:'share', head:'Sharing habits', say:'We usually share food with our family.'},
+  {pic:'spoon', head:'How we eat', say:'We eat rice with a spoon and fork.'},
+  {pic:'chop', head:'How we eat', say:'We eat noodles with chopsticks.'},
+  {pic:'market', head:'Because Bridge', say:'I prefer night markets because the food is fresh and cheap.'}
+];
+const USUALLY_RULE = {
+  parts: ['We', 'usually', 'share food.'],
+  labels: ['Subject', 'usually', 'verb'],
+  note: 'Usually goes before the verb.',
+  more: ['I usually eat at home.', 'We usually eat with our family.']
+};
+const FIX_FRAME = [
+  {wrong:'We share usually food.', options:['We usually share food.', 'Usually we food share.', 'We usually food share.'], correct:0, why:'Usually goes before the verb.'},
+  {wrong:'I eat rice with spoon.', options:['I eat rice a spoon with.', 'I eat rice with a spoon.', 'I eat with spoon rice.'], correct:1, why:'Say "a" before one thing: a spoon, a fork.'},
+  {wrong:'I prefer night markets because cheap.', options:['I prefer night markets because of cheap.', 'I prefer night markets cheap because.', 'I prefer night markets because the food is cheap.'], correct:2, why:'After because, say a full idea: the food is cheap.'}
+];
+
+/* ===== Practice: Guided Speaking and Because Bridge (my hometown food) ===== */
+const HOMETOWN = {
+  frames: [
+    {key:'food', frame:'A famous food in my hometown is ___.'},
+    {key:'where', frame:'I usually eat it at ___.'},
+    {key:'who', frame:'I usually eat it with ___.'},
+    {key:'why', frame:'I like it because ___.'}
+  ],
+  food: ['Hokkien noodles', 'tom yum goong', 'mango sticky rice', 'chicken rice', 'papaya salad'],
+  where: ['a night market', 'a food stall', 'home', 'a restaurant'],
+  who: ['my family', 'my friends'],
+  why: ['it is delicious', 'it is cheap', 'it is spicy', 'it is sweet', 'it is healthy'],
+  model: [
+    'A famous food in my hometown is Hokkien noodles.',
+    'I usually eat it at a food stall.',
+    'I usually eat it with my family.',
+    'I like it because it is delicious.'
   ]
 };
 
-/* ===== Section 6: Food Survey extras ===== */
-const SURVEY_STEPS = [
-  'Choose 3 questions. Press "Hear it" and say them.',
-  'Walk around. Ask 3 classmates. Write short notes, not sentences.',
-  'Tell a partner what you found.'
-];
-const SURVEY_REPORT = {
-  model: ['Mai likes mangoes.', 'She buys food at the market.', 'She wants to try sushi.'],
-  tip: 'For he or she, add -s: likes, buys, wants.'
-};
-
-/* ===== Section 8: Speaking Task, Market Role-Play ===== */
-const MARKET_TASK = {
-  steps: [
-    'Find a partner. One is the Customer, one is the Seller. Look at the price board, not at paper with sentences.',
-    'Every price is for one bag.',
-    'Customer: buy 3 different foods and stay under 200 baht. Say: "I’d like ___, please." "One bag, please." "How much is it?"',
-    'Seller: ask "How many?", say the price ("It’s ___ baht."), and ask "Anything else?" At the end, say the total.',
-    'Customer: say "No, thank you." and "Thank you." Then change roles and do it again.',
-    'This is the same as your video. Practice twice, then record.'
+/* ===== Practice: Listening, At the Night Market ===== */
+const MARKET_TALK = {
+  title:'At the Night Market',
+  who: {A:'Food seller', B:'Visitor'},
+  lines: [
+    {who:'A', text:'Hello! Welcome!'},
+    {who:'B', text:'Hello! What food do you have?'},
+    {who:'A', text:'We have fried rice, grilled chicken and mango sticky rice.'},
+    {who:'B', text:'What do you recommend?'},
+    {who:'A', text:'Mango sticky rice. It’s very famous. It’s sweet and delicious.'},
+    {who:'B', text:'How much is it?'},
+    {who:'A', text:'It’s sixty baht.'},
+    {who:'B', text:'Can I have one, please?'},
+    {who:'A', text:'Sure! Here you are. Anything else?'},
+    {who:'B', text:'Yes. Grilled chicken, please. How much is it?'},
+    {who:'A', text:'It’s forty baht. That’s one hundred baht in all.'},
+    {who:'B', text:'Here you are. Thank you!'},
+    {who:'A', text:'Thank you. Have a nice day!'}
+  ],
+  tasks: [
+    {q:'1. What does the seller recommend?', options:['Fried rice', 'Mango sticky rice', 'Grilled chicken'], correct:1},
+    {q:'2. Why is it good?', options:['It’s sweet and delicious.', 'It’s spicy.', 'It’s cheap.'], correct:0},
+    {q:'3. How much is the mango sticky rice?', options:['16 baht', '60 baht', '40 baht'], correct:1},
+    {q:'4. How much is it in all?', options:['100 baht', '60 baht', '140 baht'], correct:0}
   ]
 };
-const MARKET_MODEL = [
-  {who:'C', text:'Hello.'},
-  {who:'S', text:'Hello. Can I help you?'},
-  {who:'C', text:'I’d like mangoes, please.'},
-  {who:'S', text:'How many?'},
-  {who:'C', text:'One bag, please. How much is it?'},
-  {who:'S', text:'It’s sixty baht. Anything else?'},
-  {who:'C', text:'Yes. Bananas, please. One bag.'},
-  {who:'S', text:'It’s thirty baht. Anything else?'},
-  {who:'C', text:'Yes. Carrots, please. One bag.'},
-  {who:'S', text:'It’s twenty baht. Anything else?'},
-  {who:'C', text:'No, thank you.'},
-  {who:'S', text:'That’s one hundred ten baht in all.'},
-  {who:'C', text:'Thank you.'},
-  {who:'S', text:'Thank you. Have a nice day.'}
-];
-const PEER_CHECKLIST = [
-  'Bought 3 different foods: "I’d like ___, please."',
-  'Asked or said the price: "How much is it?" "It’s ___ baht."',
-  'Used "Anything else?" and "No, thank you."',
-  'Stayed under 200 baht. Said or understood the total.'
-];
+const VOICE = {A:{pitch:1.15}, B:{pitch:0.8}};
 
-/* ===== Section 9: Self-check ===== */
+/* ===== Model It: AVOID vs DO THIS (food fair talk) ===== */
+const MODEL_IT = {
+  avoid: [
+    {who:'A', text:'What is a famous food in your hometown?'},
+    {who:'B', text:'Noodles.'},
+    {who:'A', text:'Why do you like it?'},
+    {who:'B', text:'Good.'}
+  ],
+  good: [
+    {who:'A', text:'What is a famous food in your hometown?'},
+    {who:'B', text:'A famous food in my hometown is Hokkien noodles.'},
+    {who:'A', text:'Why do you like it?'},
+    {who:'B', text:'I like it because it is delicious. Would you like to try some?'},
+    {who:'A', text:'Yes, please! Thank you!'}
+  ],
+  cues: [
+    {head:'Full sentence', text:'A famous food in my hometown is ___.'},
+    {head:'Reason', text:'I like it because ___.'},
+    {head:'Share', text:'Would you like to try some?'},
+    {head:'Thank', text:'Yes, please! Thank you!'}
+  ],
+  pick: {q:'Which talk is clearer and friendlier?', options:['Talk 1: AVOID', 'Talk 2: DO THIS'], correct:1}
+};
+
+/* ===== Communicate: International Food Fair Mingle ===== */
+const MINGLE = {
+  mission: 'Welcome to the Food Fair! Find out about the hometown food of four classmates.',
+  questions: [
+    {q:'What is a famous food in your hometown?', frame:'A famous food in my hometown is ___.'},
+    {q:'Where do you usually eat it?', frame:'I usually eat it at ___.'},
+    {q:'Who do you usually eat with?', frame:'I usually eat with ___.'},
+    {q:'Why do you like it?', frame:'I like it because ___.'}
+  ],
+  steps: [
+    {ic:'find', head:'Find', text:'A classmate. Stand up.'},
+    {ic:'ask', head:'Ask', text:'Four questions. Listen.'},
+    {ic:'write', head:'Write', text:'Name, food, where, who, why'},
+    {ic:'thanks', head:'Say', text:'"Thank you!"'},
+    {ic:'move', head:'Move', text:'Find a new classmate'}
+  ],
+  demo: [
+    {who:'A', text:'What is a famous food in your hometown?'},
+    {who:'B', text:'A famous food in my hometown is tom yum goong.'},
+    {who:'A', text:'Where do you usually eat it?'},
+    {who:'B', text:'I usually eat it at home.'},
+    {who:'A', text:'Who do you usually eat with?'},
+    {who:'B', text:'I usually eat with my family.'},
+    {who:'A', text:'Why do you like it?'},
+    {who:'B', text:'I like it because it is spicy. Would you like to try some?'},
+    {who:'A', text:'Yes, please! Thank you!'}
+  ],
+  columns: ['Name', 'Food', 'Where', 'Who with', 'Why']
+};
+const SAFETY_NET = [
+  {ic:'ask', head:'Question', say:'What is a famous food in your hometown?'},
+  {ic:'bowl', head:'Answer', say:'A famous food in my hometown is ___.'},
+  {ic:'pin', head:'Where', say:'I usually eat it at ___.'},
+  {ic:'people', head:'Who', say:'I usually eat with ___.'},
+  {ic:'bridge', head:'Because Bridge', say:'I like it because ___.'},
+  {ic:'thanks', head:'Share', say:'Would you like to try some?'}
+];
+const MINGLE_HELP = ['Can you say that again, please?', 'Slowly, please.', 'Me too!', 'Really?', 'Thank you!'];
+
+/* ===== Communicate: Thai Market Role-Play ===== */
+const PRICE_BOARD = [
+  {pic:'rice', food:'fried rice', price:50},
+  {pic:'chicken', food:'grilled chicken', price:40},
+  {pic:'mango', food:'mango sticky rice', price:60},
+  {pic:'chop', food:'noodles', price:50}
+];
+const PRICE_RULE = 'Every price is for one bag.';
+const ROLES = {
+  customer: ['Hello! What food do you have?', 'How much is it?', 'Can I have one, please?', 'Thank you!'],
+  seller: ['We have fried rice and mango sticky rice.', 'It’s sixty baht.', 'Sure! Here you are.', 'Thank you. Have a nice day!']
+};
+const ROLEPLAY_MODEL = [
+  {who:'B', text:'Hello! What food do you have?'},
+  {who:'A', text:'We have fried rice and mango sticky rice.'},
+  {who:'B', text:'How much is the mango sticky rice?'},
+  {who:'A', text:'It’s sixty baht.'},
+  {who:'B', text:'Can I have one, please?'},
+  {who:'A', text:'Sure! Here you are.'},
+  {who:'B', text:'Thank you!'},
+  {who:'A', text:'Thank you. Have a nice day!'}
+];
+const ROLEPLAY_STEPS = [
+  'Work with a partner. A is the food seller. B is the customer.',
+  'Look at the price board. Do not read from paper.',
+  'Round 1: buy one food. Use the four sentences.',
+  'Switch roles. Both of you play the customer and the seller.'
+];
+/* Round 2 is the practice for the graded video (same task, not changed). */
+const ROUND2 = {
+  steps: [
+    'Buy 3 different foods. Stay under 200 baht.',
+    'Customer: "I’d like ___, please." "One bag, please." "How much is it?" "No, thank you."',
+    'Seller: "How many?" "Anything else?" "That’s ___ baht in all."',
+    'Switch roles. This is the same as your video.'
+  ],
+  link: '../../../assignments/comm-u7-market-roleplay/index.html'
+};
+
+/* ===== Reflect and Assess ===== */
+const FEEDBACK = {
+  steps: [
+    'Tell your partner about your hometown food. Use your four sentences.',
+    'Your partner gives you 1 Star and 1 Wish.',
+    'Then change roles.'
+  ],
+  star: ['You named a local food clearly.', 'You used usually: I usually eat it at ___.'],
+  wish: ['Next time, add a reason with because.', 'Try to speak more loudly.']
+};
 const CAN_DO = [
-  'I can buy 3 different foods: I’d like ___, please.',
-  'I can ask and say the price: How much is it? It’s ___ baht.',
-  'I can use Anything else? and No, thank you.',
-  'I can say or understand the total, under 200 baht.'
+  'I can say eight food culture words.',
+  'I can say how we eat: We usually share food.',
+  'I can talk about a famous food from my hometown with because.',
+  'I can buy food at a market as a customer and a food seller.'
 ];
 const SCALE = [
   {v:1, label:'Not yet'},
   {v:2, label:'Almost'},
   {v:3, label:'Yes!'}
 ];
-
-const PLURAL_FOOD = {apple:'apples', mango:'mangoes', banana:'bananas', pineapple:'pineapples', orange:'oranges', carrot:'carrots', tomato:'tomatoes', vegetables:'vegetables'};
-
-/* Exit ticket (shared component js/exit-ticket.js): 2 questions tied to the output, a confidence rating, and an optional note. */
+const EXTRA = {
+  note:'Practice more at home: buy 3 foods with a partner and record your video. Tap the button to open the unit assignment.',
+  label:'Open the assignment',
+  href:'../../../assignments/comm-u7-market-roleplay/index.html'
+};
 const EXIT_CFG = {
-  "outcome": "I can buy 3 foods at a market and ask the price.",
-  "questions": [
-    {
-      "q": "You want to know the price of mangoes. What do you ask?",
-      "options": [
-        "How much is it?",
-        "How many is it?",
-        "What is it?"
-      ],
-      "correct": 0
-    },
-    {
-      "q": "Mangoes are 60 baht. Bananas are 30 baht. What is the total?",
-      "options": [
-        "80 baht",
-        "90 baht",
-        "30 baht"
-      ],
-      "correct": 1
-    }
-  ]
+  outcome: 'I can talk about food culture and buy food at a market.',
+  words: ['Food culture word 1', 'Food culture word 2'],
+  sentence: {a:'I like eating at', b:'because'}
 };

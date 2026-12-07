@@ -78,7 +78,8 @@ const MODEL_CHAT = [
   {who:'A', text:'I like comedies.', role:'ADD'}
 ];
 const ROLE_LABEL = {ASK:'Ask', ANSWER:'Answer', ADD:'Add', ASKBACK:'Ask back', REACT:'React'};
-const VOICE = {A:{pitch:1.15}, B:{pitch:0.8}};
+/* C is Nok in the model video: a woman's voice (see js/efc-voice.js). On screen Nok stays speaker B. */
+const VOICE = {A:{pitch:1.15}, B:{pitch:0.8}, C:{pitch:1.05, as:'C'}};
 
 const QUESTION_BANK = [
   {head:'Yes or no?', items:[

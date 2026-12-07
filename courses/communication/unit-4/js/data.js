@@ -9,8 +9,8 @@
    Six places (teacher confirmed 2026-12-02): library, cafeteria, classroom, computer lab, sports field, gym.
    "Sports field" replaces "playground". "Gym" is the Gymnasium on the PKRU map (building 34).
    Pictures: library, cafeteria, classroom and sports field use the existing campus images. The computer lab
-   and gym are drawn placeholders (efc-u4-computerlab.jpg, efc-u4-gym.jpg). Replace the files with real
-   photos later, keep the same names. A1 American English, no dashes. */
+   and gym are realistic AI photos made on 2026-12-04 (efc-u4-computerlab.jpg, efc-u4-gym.jpg), not real
+   PKRU photos. To use real photos later, replace the files and keep the same names. A1 American English, no dashes. */
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},

@@ -552,30 +552,29 @@ const COURSE_CATALOG = [
       },
       {
         unitId: 'unit-7',
-        unit: 'Unit 7: Cultural Studies: Food Culture (Markets, Meals & Eating Habits)',
+        unit: 'Unit 7: Food Culture: Markets, Meals and Eating Habits',
         short: 'Unit 7',
         href: '/courses/communication/unit-7/index.html',
-        blurb: 'Cultural Studies: Food Culture (Markets, Meals &amp; Eating Habits). Find market foods, add up prices on a 200 baht budget, ask for food and prices, and role-play a market as customer and seller.',
+        blurb: 'Food Culture: Markets, Meals and Eating Habits. Night market or mall restaurant?, eight food culture words, usually and with a spoon or chopsticks, the Because Bridge, a night market listening, an International Food Fair mingle and a Thai Market role-play as customer and food seller.',
         locked: true,
         lockMsg: 'Unit 7 will open before its class session.',
         unlockAt: '2026-08-24T07:00:00+07:00', // Monday, next Communication class
         practice: {
           activities: [
-            { label:'Food Vocabulary', tab:'vocab', icon:'🔤' },
-            { label:'Food Culture', tab:'culture', icon:'🌏' },
-            { label:'Useful English', tab:'useful', icon:'✏️' },
-            { label:'Listening', tab:'listen', icon:'🎧' },
-            { label:'Speaking', tab:'speak', icon:'🗣️' },
-            { label:'Market English', tab:'market', icon:'🥭' },
-            { label:'Food Habits', tab:'habits', icon:'🍽️' },
-            { label:'Spot the Difference', tab:'diff', icon:'🔍' },
-            { label:'Basket and Budget', section:'s3', icon:'💰' },
-            { label:'Market Role-Play', section:'s8', icon:'📋' }
+            { label:'Night Market or Mall Restaurant?', section:'s1', icon:'🏮' },
+            { label:'Point & Say: Food Culture Words', section:'s2', icon:'🥢' },
+            { label:'Grammar and Sentence Review', section:'s3', icon:'✏️' },
+            { label:'Guided Speaking and Because Bridge', section:'s4', icon:'🌉' },
+            { label:'Listening: At the Night Market', section:'s5', icon:'🎧' },
+            { label:'International Food Fair Mingle', section:'s6', icon:'🍜' },
+            { label:'Thai Market Role-Play', section:'s6b', icon:'🥭' },
+            { label:'Peer Feedback: 1 Star and 1 Wish', section:'s7', icon:'⭐' }
           ]
         },
         downloads: {
           materials: [
-            { title:'Food Culture: Markets, Meals & Eating Habits', type:'Study Guide', file:'/assets/study-guide/Unit7-Food-Culture-Study-Guide.jpg', icon:'📄' }
+            { title:'Food Culture Student Pack', type:'Study Guide', file:'/assets/study-guide/Unit7-Food-Culture-Student-Pack.pdf', icon:'📄' },
+            { title:'Food Fair Mingle Worksheet and Role-Play Cards', type:'Worksheet', file:'/assets/study-guide/Unit7-Food-Fair-Mingle-and-Role-Play-Cards.pdf', icon:'📄' }
           ]
         },
         assignment: {
@@ -641,22 +640,29 @@ const COURSE_CATALOG = [
       },
       {
         unitId: 'unit-9',
-        unit: 'Unit 9: Sociology: Agree, Disagree & Discuss',
+        unit: 'Unit 9: Agree, Disagree and Discuss',
         short: 'Unit 9',
         href: '/courses/communication/unit-9/index.html',
-        blurb: 'Sociology: Agree, Disagree &amp; Discuss. Learn four opinion frames, discuss familiar statements, practice live agree-or-disagree chats, and finish with a graded pair video about a topic.',
+        blurb: 'Agree, Disagree and Discuss. Opinion Corners, six opinion words, three opinion frames with because, opinion chains, a class project listening, The Great Opinion Exchange and a Trend Talk with a partner.',
         locked: false,
         practice: {
           activities: [
-            { label:'Grammar Practice', section:'s1', icon:'🔤' },
-            { label:"Let's Discuss It", section:'s2', icon:'💬' },
-            { label:'Speaking Skill', section:'s3', icon:'🗣️' },
-            { label:'Listening Quiz', section:'s6', icon:'🎧' },
-            { label:'Agree or Disagree Chats', section:'s4', icon:'💬' },
-            { label:'Speaking Task', section:'s5', icon:'📋' }
+            { label:'Opinion Corners', section:'s1', icon:'👍' },
+            { label:'Point & Say: Opinion Words', section:'s2', icon:'💡' },
+            { label:'Grammar and Sentence Review', section:'s3', icon:'✏️' },
+            { label:'Opinion Chains and Because Bridge', section:'s4', icon:'🌉' },
+            { label:'Listening: Planning a Class Project', section:'s5', icon:'🎧' },
+            { label:'The Great Opinion Exchange', section:'s6', icon:'💬' },
+            { label:'Trend Talk', section:'s6b', icon:'📱' },
+            { label:'Peer Feedback: 1 Star and 1 Wish', section:'s7', icon:'⭐' }
           ]
         },
-        downloads: { materials: [] },
+        downloads: {
+          materials: [
+            { title:'Agree, Disagree and Discuss Student Pack', type:'Study Guide', file:'/assets/study-guide/Unit9-Agree-Disagree-Student-Pack.pdf', icon:'📄' },
+            { title:'Opinion Exchange Worksheet and Trend Talk Cards', type:'Worksheet', file:'/assets/study-guide/Unit9-Opinion-Exchange-and-Trend-Talk-Cards.pdf', icon:'📄' }
+          ]
+        },
         assignment: {
           id: 'a-comm-u9-agree-disagree-video',
           title: 'Agree or Disagree Video',
