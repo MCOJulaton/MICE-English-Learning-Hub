@@ -8,7 +8,11 @@
    Reflect and Assess 15 (Self-Check, Exit Ticket) = 120.
    Grammar focus: like / love / don't like + verb-ing, and because. "Hate" and the he/she report
    are not in the main lesson. A1 American English, no dashes.
-   Words and sentences have recorded voices (js/efc-voice.js). */
+   Words and sentences have recorded voices (js/efc-voice.js).
+   2026-12-09: the activities were changed so the lesson is not the same as the other units: Hobby Bingo and
+   Hobby Charades (Words), Sentence Train (Grammar), Two Truths and a Lie (Practice), Speed Circles (Expo).
+   The words, grammar, listening, output and exit ticket are the same. The old lesson is backed up in
+   _deliverables/EFC-Activity-Variety-Backups-2026-12-09/unit-3-before. */
 
 const SECTION_META = [
   {key:'cover', label:'Cover'},
@@ -232,6 +236,54 @@ const SAFETY_NET = [
   {ic:'back', head:'Ask back', say:'How about you?'}
 ];
 const MINGLE_HELP = ['Can you say that again, please?', 'Slowly, please.', 'Me too!', 'Really?', 'Thank you!'];
+
+
+/* ===== Added 2026-12-09: new class games so the lesson is not the same as other units ===== */
+/* Words: Hobby Bingo (listen, find, tap) and Hobby Charades (act it out, guess) */
+const CHARADES = {
+  guess: HOBBIES.map(h => `Is it ${h.word}?`),
+  answers: ['Yes, it is!', 'No, it isn’t.']
+};
+/* Grammar: Sentence Train (put the words in order) */
+const TRAIN1 = [
+  {id:'t1', text:'I like swimming.'},
+  {id:'t2', text:'I don’t like running.'},
+  {id:'t3', text:'I love playing games.'}
+];
+const TRAIN2 = [
+  {id:'t4', text:'I like cooking because it’s difficult.'},
+  {id:'t5', text:'I like watching movies because they’re fun.'}
+];
+/* Practice: Two Truths and a Lie */
+const TRUTHS = {
+  steps: [
+    'Look at your sentences on "Build your sentences".',
+    'Say three sentences about you. Two are true. One is a lie.',
+    'Your partner guesses the lie.',
+    'Then you say if it is true or a lie. Switch roles.'
+  ],
+  example: ['I like swimming.', 'I love playing games.', 'I don’t like running.'],
+  guess: ['I think number 1 is the lie.', 'I think number 2 is the lie.', 'I think number 3 is the lie.'],
+  reply: ['Yes! That’s the lie.', 'No, it’s true!']
+};
+/* Communicate: Speed Circles (inner circle and outer circle, new partner every round) */
+const CIRCLES = {
+  steps: [
+    'Make two circles. The inside circle looks out. The outside circle looks in.',
+    'Face one partner. Ask the question on the screen. Listen. Answer.',
+    'When you hear "Time to change partners!", the outside circle moves one step.',
+    'Write the names of four classmates.'
+  ]
+};
+const ROUNDS = [
+  {q:'What do you like doing?', a:'I like ___.'},
+  {q:'What don’t you like doing?', a:'I don’t like ___.'},
+  {q:'Why do you like it?', a:'I like ___ because it’s ___.'},
+  {q:'What do you love doing?', a:'I love ___.'},
+  {q:'What don’t you like doing? Why?', a:'I don’t like ___ because it’s ___.'},
+  {q:'Tell me about you.', a:'I like ___. I love ___. How about you?'}
+];
+const ROUND_SECS = 120;
 
 /* ===== Reflect and Assess ===== */
 const CAN_DO = [

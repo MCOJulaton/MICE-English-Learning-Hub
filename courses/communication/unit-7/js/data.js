@@ -272,6 +272,37 @@ const ROUND2 = {
   link: '../../../assignments/comm-u7-market-roleplay/index.html'
 };
 
+
+/* ===== Added 2026-12-09: new class games so the lesson is not the same as other units =====
+   Words: Zoom Guess. Grammar: Spot the Mistake. Communicate: Food Fair Stalls (stall owners and visitors,
+   timed rounds). The Night Market vs Mall choice, hometown food, listening, Model It, Thai Market Role-Play
+   and the graded video practice are the same as before.
+   The old lesson is backed up in _deliverables/EFC-Activity-Variety-Backups-2026-12-09/unit-7-before. */
+const SPOT = [
+  {id:'sp1', text:'We share usually food.', bad:2, fix:'We usually share food.'},
+  {id:'sp2', text:'I eat rice with spoon.', bad:4, fix:'I eat rice with a spoon.'},
+  {id:'sp3', text:'We usually eat noodles with chopsticks.', bad:-1, fix:'We usually eat noodles with chopsticks.'},
+  {id:'sp4', text:'I prefer night markets because cheap.', bad:5, fix:'I prefer night markets because the food is cheap.'},
+  {id:'sp5', text:'I usually eat it at home.', bad:-1, fix:'I usually eat it at home.'}
+];
+const ZOOM_STEPS = ['Look at the close-up photo.', 'Guess with your partner. Say: "I think it is ___."', 'Zoom out. Were you right?'];
+const STALLS = {
+  steps: [
+    'Half of the class are stall owners. Stand at your stall. Your food is your hometown food.',
+    'The other half are visitors. Walk to a stall. Ask the four questions. Write the answers.',
+    'When you hear "Time to change partners!", visitors go to a new stall.',
+    'Then switch jobs. Owners become visitors.'
+  ],
+  mission: 'Welcome to the Food Fair! Visit four stalls and find out about hometown food.'
+};
+const STALL_SECS = 180;
+const STALL_ROUNDS = [
+  {q:'Group B: visit the stalls.', a:'Group A: stay at your stall. Ask four questions, then say thank you.', mute:true},
+  {q:'Visit a new stall.', a:'Ask: What is a famous food in your hometown?', mute:true},
+  {q:'Switch jobs! Group B has the stalls.', a:'Group A: visit the stalls. Ask four questions.', mute:true},
+  {q:'Visit a new stall.', a:'Ask: Why do you like it?', mute:true}
+];
+
 /* ===== Reflect and Assess ===== */
 const FEEDBACK = {
   steps: [

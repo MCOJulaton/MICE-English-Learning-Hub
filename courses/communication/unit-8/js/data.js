@@ -228,6 +228,44 @@ const SAFETY_NET = [
 ];
 const MINGLE_HELP = ['Can you say that again, please?', 'Slowly, please.', 'Me too!', 'Really?', 'Thank you!'];
 
+
+/* ===== Added 2026-12-09: new class games so the lesson is not the same as other units =====
+   Words: What's Missing? Grammar: Travel Slot Machine. Communicate: Travel Agency (agents and customers
+   with secret customer cards, timed rounds). The Beach or Mountain choice, Because Bridge, travel plan
+   builder, booking listening and Model It are the same as before.
+   The old lesson is backed up in _deliverables/EFC-Activity-Variety-Backups-2026-12-09/unit-8-before. */
+const SLOT_REELS = [
+  {label:'Where', opts: PLAN.dest.map(d => d.word), line:'I want to visit {v}.'},
+  {label:'How', opts: PLAN.trans, line:'I want to go by {v}.'},
+  {label:'Why', opts: PLAN.why.map(becauseText), line:'I want to go there because {v}.'}
+];
+const SLOT_STEPS = ['Spin the machine.', 'Say the three sentences. Say them again with your own words.', 'Is it true for you? Tell your partner: "Me too!" or "Not me."'];
+const WISH_CARDS = [
+  {pic:'japan', word:'Japan | by plane | because I love the food'},
+  {pic:'phuket', word:'Phuket | by bus | because I want to relax'},
+  {pic:'chiangmai', word:'Chiang Mai | by car | because I like nature'},
+  {pic:'bangkok', word:'Bangkok | by train | because I like shopping'},
+  {pic:'singapore', word:'Singapore | by plane | because it’s beautiful'},
+  {pic:'korea', word:'South Korea | by plane | because I love the food'}
+];
+const AGENCY = {
+  mission: 'Welcome to Sunny Travel! Agents book dream vacations for customers.',
+  steps: [
+    'Half of the class are travel agents. Sit at your desk.',
+    'The other half are customers. Get a secret customer card. Hold the card to see it.',
+    'Agent: ask the three questions. Write the booking.',
+    'Customer: answer with your card. Do not read the card out loud.',
+    'Agent: say "Have a great trip!" Customers move to a new agent. Then switch jobs.'
+  ]
+};
+const AGENCY_SECS = 150;
+const AGENCY_ROUNDS = [
+  {q:'Group B: you are customers.', a:'Get your card. Group A: you are agents. Ask three questions.', mute:true},
+  {q:'Customers: find a new agent.', a:'Agents: ask the same three questions. Write the booking.', mute:true},
+  {q:'Switch jobs! Group A: you are customers.', a:'Get a new card. Group B: you are agents.', mute:true},
+  {q:'Customers: find a new agent.', a:'Agents: say "Have a great trip!"', mute:true}
+];
+
 /* ===== Reflect and Assess ===== */
 const FEEDBACK = {
   steps: [

@@ -6,6 +6,8 @@
    Learn 10 (Grammar and Sentence Review: to, in, at, on), Practice 15 (Guided Speaking and Because Bridge),
    Practice 15 (Listening and Model It), Communicate 30 (Campus Tour Mingle, four classmates or more),
    Reflect and Assess 15 (Self-Check, Exit Ticket) = 120.
+   2026-12-09: Memory Match, Word Sort, Schedule Swap and Find Someone Who replaced Point and Say, Match the
+   verb, Say it with a partner and the open mingle (see the block of new data near the end).
    Six places (teacher confirmed 2026-12-02): library, cafeteria, classroom, computer lab, sports field, gym.
    "Sports field" replaces "playground". "Gym" is the Gymnasium on the PKRU map (building 34).
    Pictures: library, cafeteria, classroom and sports field use the existing campus images. The computer lab
@@ -256,6 +258,54 @@ const SAFETY_NET = [
   {ic:'back', head:'Ask back', say:'How about you?'}
 ];
 const MINGLE_HELP = ['Can you say that again, please?', 'Slowly, please.', 'Me too!', 'Really?', 'Thank you!'];
+
+
+/* ===== Added 2026-12-09: new class games so the lesson is not the same as other units =====
+   Places: Memory Match. Grammar: Word Sort (TO, IN, AT, ON). Practice: Schedule Swap (information gap).
+   Tour: Find Someone Who. Words, grammar, listening, output and exit ticket are the same as before.
+   The old lesson is backed up in _deliverables/EFC-Activity-Variety-Backups-2026-12-09/unit-4-before. */
+const MEMORY_STEPS = ['Turn over two cards.', 'Find a photo and its word.', 'Say the word when you find a pair.'];
+/* Word Sort: the sentence without TO, IN, AT or ON. ans = the right box. */
+const SORT_BUCKETS = ['TO', 'IN', 'AT', 'ON'];
+const SORT_ITEMS = [
+  {id:'w1', text:'I go ___ the library.', ans:'TO'},
+  {id:'w2', text:'I study ___ the classroom.', ans:'IN'},
+  {id:'w3', text:'I eat ___ the cafeteria.', ans:'AT'},
+  {id:'w4', text:'I go to class ___ Mondays.', ans:'ON'},
+  {id:'w5', text:'I go ___ the computer lab.', ans:'TO'},
+  {id:'w6', text:'I study ___ the library.', ans:'IN'},
+  {id:'w7', text:'I play sports ___ the gym.', ans:'AT'},
+  {id:'w8', text:'I play sports ___ Fridays.', ans:'ON'}
+];
+/* Schedule Swap: A knows Monday and Wednesday. B knows Tuesday and Thursday. */
+const SCHEDULE = [
+  {day:'Mondays', place:'library', q:'Where do you go on Mondays?', a:'I go to the library on Mondays.'},
+  {day:'Tuesdays', place:'computer lab', q:'Where do you go on Tuesdays?', a:'I go to the computer lab on Tuesdays.'},
+  {day:'Wednesdays', place:'cafeteria', q:'Where do you go on Wednesdays?', a:'I go to the cafeteria on Wednesdays.'},
+  {day:'Thursdays', place:'gym', q:'Where do you go on Thursdays?', a:'I go to the gym on Thursdays.'}
+];
+const SWAP = {
+  steps: [
+    'Partner A holds the A card. Partner B holds the B card. Do not show your partner.',
+    'Ask your partner about a day you do not know.',
+    'Your partner looks at the card and answers.',
+    'Write the place. Then check: look at your partner’s card.',
+    'Change partners. Do it again with your real schedule.'
+  ],
+  cards: [
+    {label:'Partner A card', known:[0, 2], ask:[1, 3]},
+    {label:'Partner B card', known:[1, 3], ask:[0, 2]}
+  ]
+};
+/* Tour: Find Someone Who. One name for each square. Ask the Campus Tour questions. */
+const FIND_WHO = [
+  {who:'studies in the library', ask:'Where do you study?'},
+  {who:'eats lunch at the cafeteria', ask:'Where do you eat lunch?'},
+  {who:'plays sports at the gym', ask:'Where do you play sports?'},
+  {who:'meets friends at the sports field', ask:'Where do you meet your friends?'},
+  {who:'studies in the computer lab', ask:'Where do you study?'},
+  {who:'likes the library best', ask:'What is your favorite place on campus?'}
+];
 
 /* ===== Reflect and Assess ===== */
 const CAN_DO = [

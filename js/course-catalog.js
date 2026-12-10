@@ -416,17 +416,17 @@ const COURSE_CATALOG = [
         unit: 'Unit 3: Likes and Dislikes',
         short: 'Unit 3',
         href: '/courses/communication/unit-3/index.html',
-        blurb: 'Likes and Dislikes. Preference Movement, eight hobby words, like, love and don\'t like with verb-ing, the Because Bridge, Fix the Frame, two listening talks, and a Hobby Expo Mingle with four classmates.',
+        blurb: 'Likes and Dislikes. Preference Movement, Hobby Bingo and Charades, like, love and don\'t like with verb-ing, the Because Bridge, Sentence Train, Two Truths and a Lie, two listening talks, and Speed Circles with four classmates.',
         locked: false,
         practice: {
           activities: [
             { label:'Preference Movement', section:'s1', icon:'👍' },
-            { label:'Point & Say: Hobbies', section:'s2', icon:'🎨' },
-            { label:'Grammar Support: Fix the Frame', section:'s3', icon:'🛠️' },
-            { label:'Guided Speaking and Because Bridge', section:'s4', icon:'🌉' },
+            { label:'Hobby Bingo and Charades', section:'s2', icon:'🎨' },
+            { label:'Sentence Train', section:'s3', icon:'🛠️' },
+            { label:'Two Truths and a Lie', section:'s4', icon:'🌉' },
             { label:'Listening: Mai and Tom', section:'s5', icon:'🎧' },
             { label:'Model It', section:'s5b', icon:'🗣️' },
-            { label:'Hobby Expo Mingle', section:'s6', icon:'🤝' },
+            { label:'Speed Circles', section:'s6', icon:'🤝' },
             { label:'Check Yourself', section:'s7', icon:'✅' }
           ]
         },
@@ -443,17 +443,17 @@ const COURSE_CATALOG = [
         unit: 'Unit 4: My School',
         short: 'Unit 4',
         href: '/courses/communication/unit-4/index.html',
-        blurb: 'My School. Campus Photo Talk, six PKRU places, go to, in, at and on, Match the Verb, five sentence frames with the Because Bridge, a listening talk with Nok and Ben, and a Campus Tour Mingle with four classmates.',
+        blurb: 'My School. Campus Photo Talk, six PKRU places with Memory Match, go to, in, at and on with Word Sort, the Because Bridge, Schedule Swap, a listening talk with Nok and Ben, and Find Someone Who with four classmates.',
         locked: false,
         practice: {
           activities: [
             { label:'Campus Photo Talk', section:'s1', icon:'📸' },
-            { label:'Point & Say: Campus Places', section:'s2', icon:'🏫' },
-            { label:'Grammar Support: Match the Verb', section:'s3', icon:'🛠️' },
-            { label:'Guided Speaking and Because Bridge', section:'s4', icon:'🌉' },
+            { label:'Memory Match: Campus Places', section:'s2', icon:'🏫' },
+            { label:'Word Sort: to, in, at, on', section:'s3', icon:'🛠️' },
+            { label:'Schedule Swap', section:'s4', icon:'🌉' },
             { label:'Listening: Nok and Ben', section:'s5', icon:'🎧' },
             { label:'Model It', section:'s5b', icon:'🗣️' },
-            { label:'Campus Tour Mingle', section:'s6', icon:'🤝' },
+            { label:'Find Someone Who', section:'s6', icon:'🤝' },
             { label:'Check Yourself', section:'s7', icon:'✅' }
           ]
         },
@@ -511,18 +511,18 @@ const COURSE_CATALOG = [
         unit: 'Unit 6: Cultural Studies: Food & Eating',
         short: 'Unit 6',
         href: '/courses/communication/unit-6/index.html',
-        blurb: 'Cultural Studies: Food &amp; Eating. Say why you choose food, hear the waiter and the price, order politely, add up the bill, and order a whole meal in a group of 3.',
+        blurb: 'Cultural Studies: Food &amp; Eating. Spicy, Sweet or Healthy? corners, Odd One Out, Cafe Shelf (some and any), price listening and Menu Maths, a Build Your Order game, a Campus Cafe listening, and Cafe Rush with secret order slips in a group of 3.',
         locked: false,
         practice: {
           activities: [
-            { label:'Vocabulary', tab:'vocab', icon:'🔤' },
-            { label:'Restaurant Expressions', tab:'expr', icon:'🍽️' },
-            { label:'Listen & Choose', tab:'listen', icon:'🎧' },
-            { label:'Speak It', tab:'speak', icon:'🗣️' },
-            { label:'Partner Practice', tab:'partner', icon:'👥' },
-            { label:'Food and Culture', tab:'culture', icon:'🌏' },
-            { label:'At the Restaurant', section:'s3', icon:'👂' },
-            { label:'Sunny Café', section:'s6', icon:'📋' }
+            { label:'Spicy, Sweet or Healthy?', section:'s1', icon:'🌶️' },
+            { label:'Odd One Out: Food Words', section:'s2', icon:'🔍' },
+            { label:'Cafe Shelf and Menu Maths', section:'s3', icon:'🧮' },
+            { label:'Build Your Order', section:'s4', icon:'🍽️' },
+            { label:'Listening: Ordering at the Campus Cafe', section:'s5', icon:'🎧' },
+            { label:'Model It', section:'s5b', icon:'🗣️' },
+            { label:'Cafe Rush', section:'s6', icon:'☕' },
+            { label:'Peer Feedback: 1 Star and 1 Wish', section:'s7', icon:'⭐' }
           ]
         },
         downloads: {
@@ -555,18 +555,18 @@ const COURSE_CATALOG = [
         unit: 'Unit 7: Food Culture: Markets, Meals and Eating Habits',
         short: 'Unit 7',
         href: '/courses/communication/unit-7/index.html',
-        blurb: 'Food Culture: Markets, Meals and Eating Habits. Night market or mall restaurant?, eight food culture words, usually and with a spoon or chopsticks, the Because Bridge, a night market listening, an International Food Fair mingle and a Thai Market role-play as customer and food seller.',
+        blurb: 'Food Culture: Markets, Meals and Eating Habits. Night market or mall restaurant?, Zoom Guess with eight food culture words, usually and with a spoon or chopsticks (Spot the Mistake), the Because Bridge, a night market listening, Food Fair Stalls and a Thai Market role-play as customer and food seller.',
         locked: true,
         lockMsg: 'Unit 7 will open before its class session.',
         unlockAt: '2026-08-24T07:00:00+07:00', // Monday, next Communication class
         practice: {
           activities: [
             { label:'Night Market or Mall Restaurant?', section:'s1', icon:'🏮' },
-            { label:'Point & Say: Food Culture Words', section:'s2', icon:'🥢' },
-            { label:'Grammar and Sentence Review', section:'s3', icon:'✏️' },
+            { label:'Zoom Guess: Food Culture Words', section:'s2', icon:'🥢' },
+            { label:'Spot the Mistake', section:'s3', icon:'✏️' },
             { label:'Guided Speaking and Because Bridge', section:'s4', icon:'🌉' },
             { label:'Listening: At the Night Market', section:'s5', icon:'🎧' },
-            { label:'International Food Fair Mingle', section:'s6', icon:'🍜' },
+            { label:'Food Fair Stalls', section:'s6', icon:'🍜' },
             { label:'Thai Market Role-Play', section:'s6b', icon:'🥭' },
             { label:'Peer Feedback: 1 Star and 1 Wish', section:'s7', icon:'⭐' }
           ]
@@ -601,16 +601,16 @@ const COURSE_CATALOG = [
         unit: 'Unit 8: Free Time Activities: Travel and Vacations',
         short: 'Unit 8',
         href: '/courses/communication/unit-8/index.html',
-        blurb: 'Free Time Activities: Travel and Vacations. Beach or Mountain?, six travel words, visit and travel to, by plane, bus, train and car, the Because Bridge, a vacation booking listening, and a Dream Vacation Agent mingle with four classmates.',
+        blurb: 'Free Time Activities: Travel and Vacations. Beach or Mountain?, What’s Missing? with six travel words, visit and travel to, by plane, bus, train and car (Travel Slot Machine), the Because Bridge, a vacation booking listening, and a Travel Agency role-play with secret customer cards.',
         locked: false,
         practice: {
           activities: [
             { label:'Beach or Mountain?', section:'s1', icon:'🏖️' },
-            { label:'Point & Say: Travel Words', section:'s2', icon:'🧳' },
-            { label:'Grammar Support: Travel Plans', section:'s3', icon:'✈️' },
+            { label:'What’s Missing? Travel Words', section:'s2', icon:'🧳' },
+            { label:'Travel Slot Machine', section:'s3', icon:'✈️' },
             { label:'Guided Speaking and Because Bridge', section:'s4', icon:'🌉' },
             { label:'Listening: Booking a Vacation', section:'s5', icon:'🎧' },
-            { label:'Dream Vacation Agent Mingle', section:'s6', icon:'🗺️' },
+            { label:'Travel Agency', section:'s6', icon:'🗺️' },
             { label:'Peer Feedback: 1 Star and 1 Wish', section:'s7', icon:'⭐' }
           ]
         },
@@ -643,16 +643,16 @@ const COURSE_CATALOG = [
         unit: 'Unit 9: Agree, Disagree and Discuss',
         short: 'Unit 9',
         href: '/courses/communication/unit-9/index.html',
-        blurb: 'Agree, Disagree and Discuss. Opinion Corners, six opinion words, three opinion frames with because, opinion chains, a class project listening, The Great Opinion Exchange and a Trend Talk with a partner.',
+        blurb: 'Agree, Disagree and Discuss. Opinion Corners, a Listen and Tap Race with six opinion words, Good or Fix it?, opinion chains, a class project listening, the Opinion Line and a Trend Talk with a partner.',
         locked: false,
         practice: {
           activities: [
             { label:'Opinion Corners', section:'s1', icon:'👍' },
-            { label:'Point & Say: Opinion Words', section:'s2', icon:'💡' },
-            { label:'Grammar and Sentence Review', section:'s3', icon:'✏️' },
+            { label:'Listen and Tap Race', section:'s2', icon:'💡' },
+            { label:'Good or Fix it?', section:'s3', icon:'✏️' },
             { label:'Opinion Chains and Because Bridge', section:'s4', icon:'🌉' },
             { label:'Listening: Planning a Class Project', section:'s5', icon:'🎧' },
-            { label:'The Great Opinion Exchange', section:'s6', icon:'💬' },
+            { label:'The Opinion Line', section:'s6', icon:'💬' },
             { label:'Trend Talk', section:'s6b', icon:'📱' },
             { label:'Peer Feedback: 1 Star and 1 Wish', section:'s7', icon:'⭐' }
           ]
@@ -687,16 +687,20 @@ const COURSE_CATALOG = [
         unit: "Unit 10: Architecture: What Makes a Good Home?",
         short: 'Unit 10',
         href: '/courses/communication/unit-10/index.html',
-        blurb: 'Architecture: What Makes a Good Home? Be a home designer: learn rooms and home words, help Mina with a coin budget, then design your own dream home and present it.',
+        blurb: 'Architecture: What Makes a Good Home? Guess My Home, Furnish the House, Match the Home, Reason Roulette, an apartment listening, the Help a Client coin game, Home Design Studio with secret client cards, then tell a partner about My Perfect Home.',
         locked: false,
         practice: {
           activities: [
-            { label:'Rooms', section:'s2', icon:'🛏️' },
-            { label:'Home Features', section:'s3', icon:'🏠' },
-            { label:'I Like / I Want / Because', section:'s4', icon:'👍' },
-            { label:'Client: Mina', section:'s5', icon:'🪙' },
+            { label:'Guess My Home', section:'s1', icon:'🏠' },
+            { label:'How Many? Rooms', section:'s2', icon:'🛏️' },
+            { label:'Match the Home', section:'s3', icon:'🔊' },
+            { label:'Reason Roulette', section:'s4', icon:'🎡' },
+            { label:'Listening: Finding a New Apartment', section:'s6', icon:'🎧' },
+            { label:'Model It', section:'s6b', icon:'🗣️' },
+            { label:'Help a Client', section:'s5', icon:'🪙' },
             { label:'Design Your Home', section:'s7', icon:'🧱' },
-            { label:'Speaking Practice', section:'s9', icon:'🗣️' }
+            { label:'Home Design Studio', section:'s9', icon:'🎨' },
+            { label:'My Perfect Home', section:'s10', icon:'🗣️' }
           ]
         },
         downloads: { materials: [] },
@@ -707,18 +711,18 @@ const COURSE_CATALOG = [
         unit: 'Unit 11: Architecture: Design a Home',
         short: 'Unit 11',
         href: '/courses/communication/unit-11/index.html',
-        blurb: 'Architecture: Design a Home. A group project in simple English: say where things are, describe a neighborhood, agree and disagree politely, plan one home together, and give the final group presentation.',
+        blurb: 'Architecture: Design a Home. A group project in simple English: vote on home styles, find places, hold a design meeting with 15 coins, build one floor plan, and show your dream home at the Home Expo.',
         locked: false,
         practice: {
           activities: [
-            { label:'Review', section:'s1', icon:'🏠' },
-            { label:'Where Is It?', section:'s2', icon:'📍' },
-            { label:'Our Neighborhood', section:'s3', icon:'🗺️' },
-            { label:'Agree and Disagree', section:'s4', icon:'🤝' },
-            { label:'Plan Our Home', section:'s5', icon:'🪙' },
+            { label:'Style Vote', section:'s1', icon:'🏠' },
+            { label:'Pen and Book', section:'s2', icon:'📍' },
+            { label:'Mystery Place', section:'s3', icon:'🗺️' },
+            { label:'Idea Dice', section:'s4', icon:'🤝' },
+            { label:'Design Meeting', section:'s5', icon:'🪙' },
             { label:'Floor Plan', section:'s6', icon:'📐' },
             { label:'Our Script', section:'s7', icon:'🗣️' },
-            { label:'Final Presentation', section:'s8', icon:'🎤' }
+            { label:'Home Expo', section:'s8', icon:'🎤' }
           ]
         },
         downloads: { materials: [] },

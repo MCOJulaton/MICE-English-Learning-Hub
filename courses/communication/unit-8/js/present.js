@@ -44,8 +44,7 @@
     add(1, 'Tell a partner', `<div class="u8-two small">${CHOICE.places.map(p=>`<div class="u8-place static">${photo(p.pic)}<b>${h(p.label)}</b></div>`).join('')}</div><div class="u8-talk"><div>${chips(CHOICE.prompts)}</div><div>${chips(CHOICE.answers)}</div></div><div class="pr-row">${W.done('s1','We talked about it')}</div>`, {tight:true, cls:'two'});
 
     /* ===== Words: Point & Say ===== */
-    add(2, 'Point & Say: travel words', `<div class="u8-trip">${WORDS.map(w=>`<button type="button" class="pr-pic" data-say="${h(w.word)}">${photo(w.pic)}<span>${h(w.word)}</span></button>`).join('')}</div>`, {tight:true, cls:'pics'});
-    add(2, 'Point & Say: with a partner', `${W.list(POINT_SAY.steps)}<div class="u8-trip small">${WORDS.slice(0,3).map(w=>`<button type="button" class="pr-pic" data-say="${h(w.word)}">${photo(w.pic)}<span>${h(w.word)}</span></button>`).join('')}</div><div class="pr-row">${W.done('s2','We did Point & Say')}</div>`, {tight:true, cls:'pics'});
+    add(2, 'What’s Missing?', `${Games.missing('wm', WORDS.map(w => ({file:PIC[w.pic].file, alt:PIC[w.pic].alt, word:w.word})))}<div class="pr-row">${W.done('s2','We played What’s Missing?')}</div>`, {tight:true, cls:'missslide'});
     add(2, 'What is it?', quizPics('pq', PIC_QUIZ, q=>photo(q.pic), 'four') + W.reveal(), {tight:true});
 
     /* ===== Grammar Support ===== */
@@ -53,27 +52,23 @@
     add(3, 'visit or travel to?', `<div class="u8-vs"><div class="ok"><i>✓</i>${VISIT_RULE.good.map(s=>`<button type="button" data-say="${h(s)}">${h(s)}</button>`).join('')}<small>visit + place &nbsp;|&nbsp; travel to + place</small></div><div class="no"><i>✗</i><p>${h(VISIT_RULE.bad)}</p><small>${h(VISIT_RULE.note)}</small></div></div>`, {tight:true, cls:'vs'});
     add(3, 'Pattern 2: how?', `<div class="u8-trans">${PATTERN2.map(p=>`<button type="button" class="u8-tcard" data-say="${h(p.say)}">${photo(p.pic)}<b>${h(p.label)}</b><span>${h(p.say)}</span></button>`).join('')}</div><p class="pr-note">go by plane &nbsp; travel by bus &nbsp; (by + the way you travel)</p>`, {tight:true, cls:'trans'});
     add(3, 'Pattern 3: Because Bridge', `<div class="u8-brs">${PATTERN3.map(p=>`<button type="button" class="u8-br" data-say="${h(p.say)}"><span class="a">${h(p.main)}</span><span class="mid"><b>because</b>${bridgeArc}</span><span class="b">${h(p.because)}.</span></button>`).join('')}</div><p class="pr-note">"Because" is a bridge. It connects your choice to your reason.</p>`, {tight:true, cls:'brs'});
-    add(3, 'Fix the Frame', `${quizGrid('fx', FIX_FRAME, q=>q.wrong, 'u8-fix')}${W.reveal()}<div class="pr-row">${W.done('s3','We checked the grammar')}</div>`, {tight:true, cls:'fix'});
+    add(3, 'Travel Slot Machine', `${Games.slots('sm', SLOT_REELS)}${W.list(SLOT_STEPS)}<div class="pr-row">${W.done('s3','We practiced the sentences')}</div>`, {tight:true, cls:'slotslide'});
 
     /* ===== Plan: Guided Speaking and Because Bridge ===== */
-    add(4, 'Where to? Look and say', `<div class="u8-trip">${PLAN.dest.map(d=>`<button type="button" class="pr-pic" data-say="I want to visit ${h(d.word)}.">${photo(d.pic)}<span>${h(d.word)}</span></button>`).join('')}</div><p class="pr-note">Tap a place. Say: "I want to visit ___."</p>`, {tight:true, cls:'pics'});
     add(4, 'Build your travel plan', `<div class="u8-plan">${PLAN.frames.map(f=>`<div class="row" data-row="${f.key}"><p class="fr" data-frame="${f.key}">${h(f.frame)}</p><div class="opts">${(f.key === 'dest' ? PLAN.dest.map(d=>d.word) : PLAN[f.key]).map(o=>`<button type="button" class="pr-chip" data-plan="${f.key}" data-val="${h(o)}">${h(o)}</button>`).join('')}</div></div>`).join('')}</div><div class="pr-row"><button type="button" class="pr-btn" data-plansay>${icon('play',{size:22})} Hear my plan</button></div>`, {tight:true, cls:'plan'});
     add(4, 'Model plan: Japan', `<div class="u8-modelplan"><div class="pics">${photo('japan')}${photo('plane')}${photo('hotel')}</div>${frames(PLAN.model)}</div><div class="pr-row"><button type="button" class="pr-btn" data-planmodel>${icon('play',{size:22})} Hear the model</button></div><p class="pr-note">Now say your plan to a partner. Then switch.</p><div class="pr-row">${W.done('s4','We shared our plans')}</div>`, {tight:true, cls:'modelplan'});
 
     /* ===== Listen: Booking a Vacation, Model It ===== */
     add(5, BOOKING.title, `<div class="u8-agent"><span>${ICON.ask}</span><b>Customer and travel agent</b></div>${play('data-book="1"', 'Listen')}<p class="pr-big">Listen. Then answer three questions.</p><div class="pr-row"><button type="button" class="pr-btn ghost" data-book="2">${icon('play',{size:22})} Listen again</button></div>`, {tight:true, cls:'book'});
     add(5, 'Booking a Vacation: questions', quizGrid('bk', BOOKING.tasks, q=>q.q, 'u8-two3') + `<div class="pr-row"><button type="button" class="pr-btn ghost" data-book="2">${icon('play',{size:22})} Listen again</button><button type="button" class="pr-btn" data-reveal>Show answer</button></div>`, {tight:true});
-    add(5, 'Read the talk', `${bubbles(BOOKING.lines)}<p class="pr-note">Tap a line to hear it. Read with a partner.</p>`, {tight:true, cls:'chat'});
-    add(5, 'Model It: AVOID or DO THIS?', `<div class="u8-mi"><div class="avoid"><h3><i>✗</i> Talk 1: AVOID</h3>${bubbles(MODEL_IT.avoid, {A:'Agent', B:'Customer'})}</div><div class="good"><h3><i>✓</i> Talk 2: DO THIS</h3>${bubbles(MODEL_IT.good, {A:'Agent', B:'Customer'})}</div></div>`, {tight:true, cls:'mi'});
-    add(5, 'Model It: which is clearer?', `<p class="pr-big">${h(MODEL_IT.pick.q)}</p>${W.choices('mi0', MODEL_IT.pick.options.map(h), MODEL_IT.pick.correct, 'two')}${W.reveal()}<div class="u8-cues">${MODEL_IT.cues.map(c=>`<button type="button" data-say="${h(c.text)}"><b>${h(c.head)}</b><span>${h(c.text)}</span></button>`).join('')}</div>`, {tight:true, cls:'mi2'});
-
+    add(5, 'Model It: AVOID or DO THIS?', `<div class="u8-mi"><div class="avoid"><h3><i>✗</i> Talk 1: AVOID</h3>${bubbles(MODEL_IT.avoid, {A:'Agent', B:'Customer'})}</div><div class="good"><h3><i>✓</i> Talk 2: DO THIS</h3>${bubbles(MODEL_IT.good, {A:'Agent', B:'Customer'})}</div></div><div class="pr-row">${W.done('s5b','I can hear the difference')}</div>`, {tight:true, cls:'mi'});
     /* ===== Mingle: Dream Vacation Agent Mingle ===== */
-    add(6, 'Dream Vacation Agent Mingle', `<div class="pr-hero small">${photo('map')}</div><p class="pr-big">${h(MINGLE.mission)}</p><div class="u8-qs">${MINGLE.questions.map((q,i)=>`<button type="button" data-say="${h(q.q)}"><i>${i+1}</i><b>${h(q.q)}</b><span>${h(q.frame)}</span></button>`).join('')}</div>`, {tight:true, cls:'mission'});
-    add(6, 'Watch one talk', `${bubbles(MINGLE.demo, {A:'Agent', B:'Classmate'})}<p class="pr-note">Your teacher shows one talk. Then you try.</p>`, {tight:true, cls:'chat'});
-    add(6, 'How to mingle', `<div class="u8-flow">${MINGLE.steps.map((s,i)=>`<div class="u8-flowstep"><i>${i+1}</i>${ICON[s.ic]}<b>${h(s.head)}</b><span>${h(s.text)}</span></div>`).join('')}</div>${chips(MINGLE_HELP)}`, {tight:true, cls:'flow'});
+    add(6, 'Travel Agency', `<div class="pr-hero small">${photo('map')}</div><p class="pr-big">${h(AGENCY.mission)}</p><div class="u8-qs">${MINGLE.questions.map((q,i)=>`<button type="button" data-say="${h(q.q)}"><i>${i+1}</i><b>${h(q.q)}</b><span>${h(q.frame)}</span></button>`).join('')}</div>`, {tight:true, cls:'mission'});
+    add(6, 'How the Travel Agency works', `${W.list(AGENCY.steps)}${chips(MINGLE_HELP)}`, {tight:true, cls:'flow'});
     add(6, 'Your travel-planning sheet', `<table class="u8-ws"><thead><tr><th>#</th>${MINGLE.columns.map(c=>`<th>${h(c)}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4].map(n=>`<tr><td>${n}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table><p class="pr-note">Use the paper sheet. Write four classmates.</p>`, {tight:true, cls:'sheet'});
     add(6, 'Safety Net', `<div class="u8-sn">${SAFETY_NET.map(s=>`<button type="button" data-say="${h(s.say)}"><i>${ICON[s.ic]}</i><b>${h(s.head)}</b><span>${h(s.say)}</span></button>`).join('')}</div>`, {tight:true, cls:'sn'});
-    add(6, 'Mingle time', `<p class="pr-big">Stand up. Ask. Write. Move.</p>${W.clock(1800)}<div class="u8-sn mini">${SAFETY_NET.map(s=>`<button type="button" data-say="${h(s.say)}"><b>${h(s.head)}</b><span>${h(s.say)}</span></button>`).join('')}</div><div class="pr-row">${W.done('s6','I finished the mingle')}</div>`, {tight:true, cls:'sn2'});
+    add(6, 'Your customer card', `<div class="g-two">${Games.peek('wc', WISH_CARDS.map(c => ({file:PIC[c.pic].file, alt:PIC[c.pic].alt, word:c.word})), 'your customer card')}<div class="g-say"><p>Customer: hold the card. Do not show it. Answer the agent.</p>${chips(MINGLE.questions.map(q => q.q))}</div></div>`, {tight:true, cls:'wish'});
+    add(6, 'Travel Agency: go!', `${Games.rounds('ta', AGENCY_ROUNDS, AGENCY_SECS)}<div class="pr-row">${W.done('s6','I finished the Travel Agency')}</div>`, {tight:true, cls:'sn2'});
 
     /* ===== Reflect and Assess ===== */
     add(7, 'Peer Feedback: 1 Star and 1 Wish', `${W.list(FEEDBACK.steps)}<div class="u8-fb"><div class="star"><span>${ICON.star}</span><h3>1 Star</h3>${FEEDBACK.star.map(s=>`<button type="button" data-say="${h(s)}">${h(s)}</button>`).join('')}</div><div class="wish"><span>${ICON.wish}</span><h3>1 Wish</h3>${FEEDBACK.wish.map(s=>`<button type="button" data-say="${h(s)}">${h(s)}</button>`).join('')}</div></div><div class="pr-row">${W.done('s7','We gave feedback')}</div>`, {tight:true, cls:'fb'});
@@ -123,11 +118,11 @@
   function check(){
     const done = getS('done', []);
     if(done.includes('s1')) markActivityComplete('s1', {completionStatus:'reached'});
-    if(done.includes('s2') && allDone('pq', PIC_QUIZ)) markActivityComplete('s2', {score:`${rightCount('pq', PIC_QUIZ)}/${PIC_QUIZ.length}`});
-    if(done.includes('s3') && allDone('fx', FIX_FRAME)) markActivityComplete('s3', {score:`Fix the Frame ${rightCount('fx', FIX_FRAME)}/${FIX_FRAME.length}`});
+    if(done.includes('s2') && allDone('pq', PIC_QUIZ)) markActivityComplete('s2', {score:`Quiz ${rightCount('pq', PIC_QUIZ)}/${PIC_QUIZ.length}`});
+    if(done.includes('s3')) markActivityComplete('s3', {completionStatus:'completed'});
     if(done.includes('s4')) markActivityComplete('s4', {completionStatus:'completed'});
     if(allDone('bk', BOOKING.tasks)) markActivityComplete('s5', {score:`${rightCount('bk', BOOKING.tasks)}/${BOOKING.tasks.length}`});
-    if(LessonSlides.answer('mi0').done) markActivityComplete('s5b', {score:`${rightCount('mi', [MODEL_IT.pick])}/1`});
+    if(done.includes('s5b')) markActivityComplete('s5b', {completionStatus:'completed'});
     if(done.includes('s6')) markActivityComplete('s6', {completionStatus:'completed'});
     if(done.includes('s7')) markActivityComplete('s7', {completionStatus:'completed'});
     const can = Object.values(getS('can', {}));
@@ -155,6 +150,7 @@
     box.querySelectorAll('[data-plan]').forEach(b=> b.classList.toggle('sel', p[b.dataset.plan] === b.dataset.val));
   }
   function click(t, slide, deck){
+    if(Games.click(t, slide, deck)) return true;
     const d = t.dataset;
     if(d.vsay){ const i = d.vsay.indexOf('|'); speak(d.vsay.slice(i + 1), VOICE[d.vsay.slice(0, i)]); return true; }
     if(d.book !== undefined){ speakItems(BOOKING.lines.map(l=>({text:l.text, opts:VOICE[l.who]}))); return true; }
@@ -179,11 +175,12 @@
     const total = sl.querySelector('[data-total]');
     if(total){ const v = Object.values(getS('can', {})); total.textContent = v.length ? `Your score: ${v.reduce((a,b)=>a+b,0)} / ${CAN_DO.length*3}` : ''; }
     paintPlan(sl);
+    Games.paint(sl);
     exitPaint(sl);
   }
 
   window.Deck = LessonSlides.create({
-    key:'efc_u8', label:'Unit 8 slides', parts:PARTS, refreshPart:5, build, check, click, input, draw,
+    key:'efc_u8', label:'Unit 8 slides', parts:PARTS, refreshPart:5, build, check, click, input, draw, stop: Games.stop,
     sectionSlide: (key, s) => key === 'exit' ? s.title === 'Exit ticket' : key === 's8' ? s.title === 'Check yourself' : key === 's5b' ? s.title === 'Model It: AVOID or DO THIS?' : SECTION_PART[key] === s.part,
     end: sl => finishLesson(sl.querySelector('[data-endnote]')),
     hasExtras: part => !!EXTRAS[part],

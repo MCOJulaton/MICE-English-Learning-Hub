@@ -48,14 +48,13 @@
     add(1, 'On your wall: say why', `<div class="u9-two">${FRAMES.slice(1).map(f=>`<button type="button" class="u9-fcard ${f.key}" data-say="${h(f.say)}">${iconCard(f.key)}<b>${h(f.frame)}</b><span>${h(f.say)}</span></button>`).join('')}</div>${chips(CORNERS.answers)}<div class="pr-row">${W.done('s1','We said agree or disagree')}</div>`, {tight:true, cls:'onwall'});
 
     /* ===== Words: Point & Say ===== */
-    add(2, 'Point & Say: opinion words', `<div class="u9-icons">${WORDS.map(w=>`<button type="button" class="u9-icard" data-say="${h(w.word)}. ${h(w.ex)}">${iconCard(w.ic)}<b>${h(w.word)}</b><span>${h(w.ex)}</span></button>`).join('')}</div>`, {tight:true, cls:'icons'});
-    add(2, 'Point & Say: with a partner', `${W.list(POINT_SAY.steps)}<div class="u9-icons mini">${WORDS.map(w=>`<button type="button" class="u9-icard" data-say="${h(w.word)}">${iconCard(w.ic)}</button>`).join('')}</div><div class="pr-row">${W.done('s2','We did Point & Say')}</div>`, {tight:true});
+    add(2, 'Listen and Tap Race', `${Games.race('lr', WORDS.map(w => ({key:w.word, say:`${w.word}. ${w.ex}`, html:iconCard(w.ic)})))}<div class="pr-row">${W.done('s2','We played the race')}</div>`, {tight:true, cls:'raceslide'});
     add(2, 'What is it?', quizPics('pq', PIC_QUIZ, q=>iconCard(q.ic), 'four') + W.reveal(), {tight:true});
 
     /* ===== Grammar and Sentence Review ===== */
     add(3, 'Three opinion frames', `<div class="u9-frames">${FRAMES.map(f=>`<button type="button" class="u9-fcard ${f.key}" data-say="${h(f.say)}">${iconCard(f.key === 'think' ? 'opinion' : f.key)}<i>${h(f.head)}</i><b>${h(f.frame)}</b><span>${h(f.say)}</span></button>`).join('')}</div><button type="button" class="u9-polite" data-say="${h(POLITE.say)}"><i>More polite (optional)</i><b>${h(POLITE.frame)}</b></button>`, {tight:true, cls:'frames'});
     add(3, 'Where does is go?', `<div class="u9-order">${THINK_RULE.parts.map((p,i)=>`<div class="u9-part p${i}"><b>${h(p)}</b><small>${h(THINK_RULE.labels[i])}</small></div>`).join('<i>+</i>')}</div><p class="pr-big">${h(THINK_RULE.note)}</p>${chips(THINK_RULE.more)}<p class="pr-note">${h(THINK_RULE.agree)}</p>`, {tight:true, cls:'order'});
-    add(3, 'Fix the Frame', `${quizGrid('fx', FIX_FRAME, q=>q.wrong, 'u9-fix')}${W.reveal()}<div class="pr-row">${W.done('s3','We checked the grammar')}</div>`, {tight:true, cls:'fix'});
+    add(3, 'Good or Fix it?', `${Games.sort('gf', GOOD_ITEMS, GOOD_BUCKETS)}<div class="pr-row">${W.done('s3','We checked the sentences')}</div>`, {tight:true, cls:'sortslide'});
 
     /* ===== Speak: Opinion Chains and Because Bridge ===== */
     add(4, 'My opinion', `<div class="u9-plan">${OPINION.frames.map(f=>`<div class="row"><p class="fr" data-frame="${f.key}">${h(f.frame)}</p><div class="opts">${OPINION[f.key].map(o=>`<button type="button" class="pr-chip" data-op="${f.key}" data-val="${h(o)}">${h(o)}</button>`).join('')}</div></div>`).join('')}</div><p class="u9-opline" data-opline></p><div class="pr-row"><button type="button" class="pr-btn" data-opsay>${icon('play',{size:22})} Hear my opinion</button></div>`, {tight:true, cls:'plan'});
@@ -65,17 +64,14 @@
     /* ===== Listen: Planning a Class Project, Model It ===== */
     add(5, PROJECT_TALK.title, `<div class="pr-hero small">${photo('project')}</div>${play('data-talk="1"', 'Listen')}<p class="pr-big">Mai and Ken plan a project. Listen. Then answer four questions.</p><div class="pr-row"><button type="button" class="pr-btn ghost" data-talk="2">${icon('play',{size:22})} Listen again</button></div>`, {tight:true, cls:'talk'});
     add(5, 'Planning a Class Project: questions', quizGrid('lp', PROJECT_TALK.tasks, q=>q.q, 'four') + `<div class="pr-row"><button type="button" class="pr-btn ghost" data-talk="2">${icon('play',{size:22})} Listen again</button><button type="button" class="pr-btn" data-reveal>Show answer</button></div>`, {tight:true});
-    add(5, 'Read the talk', `${bubbles(PROJECT_TALK.lines, PROJECT_TALK.who)}<p class="pr-note">Tap a line to hear it. Find "I agree" and "I disagree". Read with a partner.</p>`, {tight:true, cls:'chat long'});
-    add(5, 'Model It: AVOID or DO THIS?', `<div class="u9-mi"><div class="avoid"><h3><i>✗</i> Talk 1: AVOID</h3>${bubbles(MODEL_IT.avoid, PAIR)}</div><div class="good"><h3><i>✓</i> Talk 2: DO THIS</h3>${bubbles(MODEL_IT.good, PAIR)}</div></div>`, {tight:true, cls:'mi'});
-    add(5, 'Model It: which is polite?', `<p class="pr-big">${h(MODEL_IT.pick.q)}</p>${W.choices('mi0', MODEL_IT.pick.options.map(h), MODEL_IT.pick.correct, 'two')}${W.reveal()}<div class="u9-cues">${MODEL_IT.cues.map(c=>`<button type="button" data-say="${h(c.text)}"><b>${h(c.head)}</b><span>${h(c.text)}</span></button>`).join('')}</div>`, {tight:true, cls:'mi2'});
-
+    add(5, 'Model It: AVOID or DO THIS?', `<div class="u9-mi"><div class="avoid"><h3><i>✗</i> Talk 1: AVOID</h3>${bubbles(MODEL_IT.avoid, PAIR)}</div><div class="good"><h3><i>✓</i> Talk 2: DO THIS</h3>${bubbles(MODEL_IT.good, PAIR)}</div></div><div class="pr-row">${W.done('s5b','I can hear the difference')}</div>`, {tight:true, cls:'mi'});
     /* ===== Mingle: The Great Opinion Exchange ===== */
-    add(6, 'The Great Opinion Exchange', `<p class="pr-big">${h(EXCHANGE.mission)}</p><div class="u9-topics">${EXCHANGE.topics.map((t,i)=>`<button type="button" data-say="${h(t.s)} What do you think?"><i>${i+1}</i><b>${h(t.t)}</b><span>${h(t.s)}</span></button>`).join('')}</div>`, {tight:true, cls:'mission'});
-    add(6, 'Watch one talk', `${bubbles(EXCHANGE.demo, PAIR)}<p class="pr-note">Your teacher shows one talk. Then you try.</p>`, {tight:true, cls:'chat long'});
-    add(6, 'How to mingle', `<div class="u9-flow">${EXCHANGE.steps.map((s,i)=>`<div class="u9-flowstep"><i>${i+1}</i>${ICON[s.ic]}<b>${h(s.head)}</b><span>${h(s.text)}</span></div>`).join('')}</div>${chips(EXCHANGE_HELP)}`, {tight:true, cls:'flow'});
+    add(6, 'The Opinion Line', `<p class="pr-big">${h(LINE.mission)}</p>${Games.spectrum(LINE_LABELS)}${W.list(LINE.steps.slice(0, 3))}`, {tight:true, cls:'oline'});
+    add(6, 'How to talk on the line', `${W.list(LINE.steps.slice(3))}${chips(EXCHANGE_HELP)}<div class="u9-sn mini">${SAFETY_NET.slice(0,4).map(s=>`<button type="button" data-say="${h(s.say)}"><b>${h(s.head)}</b><span>${h(s.say)}</span></button>`).join('')}</div>`, {tight:true, cls:'flow'});
+    add(6, 'Topic cards', `${Games.deck('td', TOPIC_DECK)}<p class="pr-note">Flip a card. Stand on the line. Then talk.</p>`, {tight:true, cls:'deckslide'});
     add(6, 'Your opinion sheet', `<table class="u9-ws"><thead><tr><th>#</th>${EXCHANGE.columns.map(c=>`<th>${h(c)}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4].map(n=>`<tr><td>${n}</td>${EXCHANGE.columns.map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table><p class="pr-note">Use the paper sheet. Write four classmates. Say "I agree" one time and "I disagree" one time.</p>`, {tight:true, cls:'sheet'});
     add(6, 'Safety Net', `<div class="u9-sn">${SAFETY_NET.map(s=>`<button type="button" data-say="${h(s.say)}">${iconCard(s.ic)}<b>${h(s.head)}</b><span>${h(s.say)}</span></button>`).join('')}</div>`, {tight:true, cls:'sn'});
-    add(6, 'Mingle time', `<p class="pr-big">Stand up. Ask. Agree or disagree. Write. Move.</p>${W.clock(1200)}<div class="u9-sn mini">${SAFETY_NET.map(s=>`<button type="button" data-say="${h(s.say)}"><b>${h(s.head)}</b><span>${h(s.say)}</span></button>`).join('')}</div><div class="pr-row">${W.done('s6','I finished the mingle')}</div>`, {tight:true, cls:'sn2'});
+    add(6, 'Opinion Line: go!', `${Games.rounds('ol', LINE_ROUNDS, LINE_SECS)}<div class="pr-row">${W.done('s6','I finished the Opinion Line')}</div>`, {tight:true, cls:'sn2'});
 
     /* ===== Trend: Trend Talk ===== */
     add(7, 'Trend Talk', `${trends()}<div class="u9-tsteps">${TREND_STEPS.map((s,i)=>`<button type="button" class="${s.who === 'A' ? 'a' : 'b'}" data-vsay="${s.who}|${h(s.text)}"><i>${i+1}</i><b>${h(s.head)}</b><span>${h(s.text)}</span></button>`).join('')}</div>`, {tight:true, cls:'trend'});
@@ -131,11 +127,11 @@
   function check(){
     const done = getS('done', []);
     if(done.includes('s1')) markActivityComplete('s1', {completionStatus:'reached'});
-    if(done.includes('s2') && allDone('pq', PIC_QUIZ)) markActivityComplete('s2', {score:`${rightCount('pq', PIC_QUIZ)}/${PIC_QUIZ.length}`});
-    if(done.includes('s3') && allDone('fx', FIX_FRAME)) markActivityComplete('s3', {score:`Fix the Frame ${rightCount('fx', FIX_FRAME)}/${FIX_FRAME.length}`});
+    if(done.includes('s2') && allDone('pq', PIC_QUIZ)) markActivityComplete('s2', {score:`Quiz ${rightCount('pq', PIC_QUIZ)}/${PIC_QUIZ.length}`});
+    if(done.includes('s3')) markActivityComplete('s3', {score:`Good or Fix it ${Games.sortCount(GOOD_ITEMS.map(x => x.id))}/${GOOD_ITEMS.length}`});
     if(done.includes('s4')) markActivityComplete('s4', {completionStatus:'completed'});
     if(allDone('lp', PROJECT_TALK.tasks)) markActivityComplete('s5', {score:`${rightCount('lp', PROJECT_TALK.tasks)}/${PROJECT_TALK.tasks.length}`});
-    if(LessonSlides.answer('mi0').done) markActivityComplete('s5b', {score:`${rightCount('mi', [MODEL_IT.pick])}/1`});
+    if(done.includes('s5b')) markActivityComplete('s5b', {completionStatus:'completed'});
     if(done.includes('s6')) markActivityComplete('s6', {completionStatus:'completed'});
     if(done.includes('s6b')) markActivityComplete('s6b', {completionStatus:'completed'});
     if(done.includes('s7')) markActivityComplete('s7', {completionStatus:'completed'});
@@ -164,6 +160,7 @@
   }
   const talk = lines => speakItems(lines.map(l=>({text:l.text, opts:VOICE[l.who]})));
   function click(t, slide, deck){
+    if(Games.click(t, slide, deck)) return true;
     const d = t.dataset;
     if(d.vsay){ const i = d.vsay.indexOf('|'); speak(d.vsay.slice(i + 1), VOICE[d.vsay.slice(0, i)]); return true; }
     if(d.talk !== undefined){ talk(PROJECT_TALK.lines); return true; }
@@ -190,11 +187,12 @@
     if(total){ const v = Object.values(getS('can', {})); total.textContent = v.length ? `Your score: ${v.reduce((a,b)=>a+b,0)} / ${CAN_DO.length*3}` : ''; }
     paintStmt(sl);
     paintOp(sl);
+    Games.paint(sl);
     exitPaint(sl);
   }
 
   window.Deck = LessonSlides.create({
-    key:'efc_u9', label:'Unit 9 slides', parts:PARTS, refreshPart:5, build, check, click, input, draw,
+    key:'efc_u9', label:'Unit 9 slides', parts:PARTS, refreshPart:5, build, check, click, input, draw, stop: Games.stop,
     sectionSlide: (key, s) => key === 'exit' ? s.title === 'Exit ticket' : key === 's8' ? s.title === 'Check yourself' : key === 's5b' ? s.title === 'Model It: AVOID or DO THIS?' : SECTION_PART[key] === s.part,
     end: sl => finishLesson(sl.querySelector('[data-endnote]')),
     hasExtras: part => !!EXTRAS[part],

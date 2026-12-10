@@ -275,6 +275,39 @@ const ROUND2 = {
   link: '../../../assignments/comm-u9-agree-disagree-video/index.html'
 };
 
+
+/* ===== Added 2026-12-09: new class games so the lesson is not the same as other units =====
+   Words: Listen and Tap Race. Grammar: Good or Fix it? Communicate: Opinion Line (stand on a line from
+   "I strongly agree" to "I strongly disagree", fold the line, talk with someone who thinks differently).
+   Opinion Corners, opinion chains, listening, Model It, Trend Talk and the graded video practice are
+   the same as before. The old lesson is backed up in
+   _deliverables/EFC-Activity-Variety-Backups-2026-12-09/unit-9-before. */
+const RACE_STEPS = ['Tap Start. Listen to the word and the sentence.', 'Tap the picture. Finish all six fast.'];
+/* Good or Fix it?: put each sentence in a box. Fix it = something is wrong or not polite. */
+const GOOD_BUCKETS = ['GOOD', 'FIX IT'];
+const GOOD_ITEMS = [
+  {id:'g1', text:'I agree because it is fun.', ans:'GOOD'},
+  {id:'g2', text:'I am agree with you.', ans:'FIX IT', fix:'I agree with you.', mute:true},
+  {id:'g3', text:'I see your point, but I disagree because I like to work alone.', ans:'GOOD'},
+  {id:'g4', text:'You are wrong! No!', ans:'FIX IT', fix:'I disagree because I have a different opinion.', mute:true},
+  {id:'g5', text:'I disagree because it is hard.', ans:'GOOD'},
+  {id:'g6', text:'I think teamwork good.', ans:'FIX IT', fix:'I think teamwork is good.', mute:true}
+];
+const LINE_LABELS = ['I strongly agree', 'I agree', 'I’m not sure', 'I disagree', 'I strongly disagree'];
+const LINE = {
+  steps: [
+    'Read the topic. Think about it. Where do you stand?',
+    'Stand on the line. Left = agree. Right = disagree. The middle = not sure.',
+    'Fold the line. Face the person across from you.',
+    'Say your opinion with because. Listen. Say "I agree because ___." or "I disagree because ___."',
+    'Say "Thank you!" Then a new topic. Find a new partner.'
+  ],
+  mission: 'Stand on the Opinion Line. Talk with someone who thinks differently.'
+};
+const LINE_SECS = 180;
+const LINE_ROUNDS = EXCHANGE.topics.filter(t => ['Coffee or tea?', 'Teamwork or alone?', 'Online shopping', 'Food delivery apps'].includes(t.t)).map(t => ({q:t.s, a:'Stand on the line. Fold the line. Ask: What do you think?', say:`${t.s} What do you think?`}));
+const TOPIC_DECK = EXCHANGE.topics.map(t => ({title:t.t, text:t.s, say:`${t.s} What do you think?`}));
+
 /* ===== Reflect and Assess ===== */
 const FEEDBACK = {
   steps: [

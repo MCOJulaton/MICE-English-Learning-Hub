@@ -49,8 +49,7 @@
     add(1, 'Tell a partner', `<div class="u4-talk"><div>${chips(PHOTO_TALK.partner.ask)}</div><div>${chips(PHOTO_TALK.partner.say)}</div></div><p class="pr-note">Ask your partner. Answer with a place. Say "Me too!" if it is the same.</p><div class="pr-row">${W.done('s1','We talked about it')}</div>`, {tight:true, cls:'two'});
 
     /* ===== Places: Point & Say ===== */
-    add(2, 'Point & Say: campus places', placeGrid(PLACES, w => w.word), {tight:true, cls:'pics'});
-    add(2, 'Point & Say: with a partner', `${W.list(POINT_SAY.steps)}${placeGrid(PLACES.slice(0,3), w => w.word, 'small')}<div class="pr-row">${W.done('s2','We did Point & Say')}</div>`, {tight:true, cls:'pics'});
+    add(2, 'Memory Match', `${Games.memory('mm', PLACES.map(p => ({file:PIC[p.pic].file, alt:PIC[p.pic].alt, word:p.word})))}<div class="pr-row">${W.done('s2','We played Memory Match')}</div>`, {tight:true, cls:'memory'});
     add(2, 'What is it?', quizPics('pq', PIC_QUIZ, q=>photo(q.pic), 'four') + W.reveal(), {tight:true});
 
     /* ===== Grammar and Sentence Review ===== */
@@ -59,32 +58,28 @@
     add(3, 'Pattern 3: days with on', `<div class="u4-pat">${PATTERN3.map(p=>`<button type="button" class="u4-patcard" data-say="${h(p.say)}">${photo(p.pic)}<span>${h(p.a)} <mark>${h(p.day)}</mark>.</span></button>`).join('')}</div><div class="u4-formula"><em>on</em> + day</div><p class="pr-note">We say "go to class", not "go to the class".</p>`, {tight:true, cls:'pat'});
     add(3, 'Pattern 4: Because Bridge', `<div class="u4-brs">${PATTERN4.map(p=>`<button type="button" class="u4-br" data-say="${h(p.say)}"><span class="a">${h(p.main)}</span><span class="mid"><b>because</b>${bridgeArc}</span><span class="b">${h(p.because)}.</span></button>`).join('')}</div><p class="pr-note">"Because" is a bridge. It connects your place to your reason.</p>`, {tight:true, cls:'brs'});
     add(3, 'To, in, at, on', `<div class="u4-tiao">${TIAO.map(t=>`<div class="u4-tiaocard"><span class="ic">${ICON[t.ic]}</span><b>${h(t.word)}</b><small>${h(t.head)}</small>${t.ex.map(e=>`<button type="button" data-say="${h(e)}">${h(e)}</button>`).join('')}</div>`).join('')}</div>`, {tight:true, cls:'tiao'});
-    add(3, 'Match the verb', `${quizGrid('vm', VERB_MATCH, q=>q.verb + ' ...', 'u4-five')}${W.reveal()}<div class="pr-row">${W.done('s3','We matched the verbs')}</div>`, {tight:true, cls:'fix'});
+    add(3, 'Word Sort: TO, IN, AT, ON', `${Games.sort('ws', SORT_ITEMS, SORT_BUCKETS)}<div class="pr-row">${W.done('s3','We sorted the sentences')}</div>`, {tight:true, cls:'sortslide'});
 
     /* ===== Practice: Guided Speaking and Because Bridge ===== */
-    add(4, 'Five sentence frames', `<div class="u4-fr5">${FRAME5.map(f=>`<button type="button" class="u4-f5" data-say="${h(f.say)}"><i>${f.pic ? photo(f.pic) : ICON[f.ic]}</i><b>${h(f.frame)}</b><span>${h(f.say)}</span></button>`).join('')}</div><p class="pr-note">Tap a card to hear an example.</p>`, {tight:true, cls:'fr5'});
     add(4, 'Build your sentences', `<div class="u4-plan">${BUILD.frames.map(f=>{
         const groups = f.key === 'fav'
           ? `<div class="opts">${BUILD.opts.fav.map(o=>`<button type="button" class="pr-chip" data-build="fav" data-val="${h(o)}">${h(o)}</button>`).join('')}</div><div class="opts why">${BUILD.opts.why.map(o=>`<button type="button" class="pr-chip" data-build="why" data-val="${h(o)}">${h(o)}</button>`).join('')}</div>`
           : `<div class="opts">${BUILD.opts[f.key].map(o=>`<button type="button" class="pr-chip" data-build="${f.key}" data-val="${h(o)}">${h(o)}</button>`).join('')}</div>`;
         return `<div class="row" data-row="${f.key}"><p class="fr" data-frame="${f.key}">${h(f.frame)}</p><div class="optwrap">${groups}</div></div>`;
       }).join('')}</div><div class="pr-row"><button type="button" class="pr-btn" data-buildsay>${icon('play',{size:22})} Hear my sentences</button></div>`, {tight:true, cls:'plan'});
-    add(4, 'Say it with a partner', `<div class="u4-modelplan">${frames(BUILD.model)}</div><div class="pr-row"><button type="button" class="pr-btn" data-buildmodel>${icon('play',{size:22})} Hear the model</button></div>${W.list(BUILD_STEPS)}<div class="pr-row">${W.done('s4','We shared our sentences')}</div>`, {tight:true, cls:'modelplan'});
+    const sched = n => `<table><tbody>${SCHEDULE.map((r,i)=>`<tr><td>${h(r.day)}</td><td>${SWAP.cards[n].known.includes(i) ? h(r.place) : '<span class="q">? ? ?</span>'}</td></tr>`).join('')}</tbody></table>`;
+    add(4, 'Schedule Swap', `<div class="g-two"><div class="g-say">${W.list(SWAP.steps)}</div><div class="g-say">${Games.hold('ss', SWAP.cards.map((c,n)=>({label:c.label, html:sched(n)})))}</div></div>`, {tight:true, cls:'swap'});
+    add(4, 'Schedule Swap: say it', `<div class="g-say wideSay"><p>Ask:</p>${chips(SCHEDULE.map(r=>r.q))}<p>Answer:</p>${chips(SCHEDULE.map(r=>r.a))}</div><div class="pr-row">${W.done('s4','We swapped schedules')}</div>`, {tight:true, cls:'swap2'});
 
     /* ===== Practice: Listening and Model It ===== */
     add(5, `Listen: ${talk.name}`, `<div class="u4-agent"><span>${ICON.ear}</span><b>Listen to Nok and Ben. Where do they go on campus?</b></div>${play(`data-talk="${talk.key}"`, 'Listen')}<p class="pr-big">Then answer four questions.</p><div class="pr-row"><button type="button" class="pr-btn ghost" data-talk="${talk.key}">${icon('play',{size:22})} Listen again</button></div>`, {tight:true, cls:'book'});
     add(5, 'Nok and Ben: questions', quizGrid(talk.key, talk.tasks, q=>q.q, 'u4-two3 u4-four') + `<div class="pr-row"><button type="button" class="pr-btn ghost" data-talk="${talk.key}">${icon('play',{size:22})} Listen again</button><button type="button" class="pr-btn" data-reveal>Show answer</button></div>`, {tight:true});
-    add(5, 'Read the talk', `${bubbles(talk.lines, SPEAKERS)}<p class="pr-note">Tap a line to hear it. Read with a partner.</p>`, {tight:true, cls:'chat'});
-    add(5, 'Model It: AVOID or DO THIS?', `<div class="u4-mi"><div class="avoid"><h3><i>✗</i> Talk 1: AVOID</h3>${bubbles(MODEL_IT.avoid, {A:'Ask', B:'Answer'})}</div><div class="good"><h3><i>✓</i> Talk 2: DO THIS</h3>${bubbles(MODEL_IT.good, {A:'Ask', B:'Answer'})}</div></div>`, {tight:true, cls:'mi'});
-    add(5, 'Model It: which is clearer?', `<p class="pr-big">${h(MODEL_IT.pick.q)}</p>${W.choices('mi0', MODEL_IT.pick.options.map(h), MODEL_IT.pick.correct, 'two')}${W.reveal()}<div class="u4-cues">${MODEL_IT.cues.map(c=>`<button type="button" data-say="${h(c.text)}"><b>${h(c.head)}</b><span>${h(c.text)}</span></button>`).join('')}</div>`, {tight:true, cls:'mi2'});
-
+    add(5, 'Model It: AVOID or DO THIS?', `<div class="u4-mi"><div class="avoid"><h3><i>✗</i> Talk 1: AVOID</h3>${bubbles(MODEL_IT.avoid, {A:'Ask', B:'Answer'})}</div><div class="good"><h3><i>✓</i> Talk 2: DO THIS</h3>${bubbles(MODEL_IT.good, {A:'Ask', B:'Answer'})}</div></div><div class="pr-row">${W.done('s5b','I can hear the difference')}</div>`, {tight:true, cls:'mi'});
     /* ===== Communicate: Campus Tour Mingle ===== */
     add(6, 'Campus Tour Mingle', `<div class="pr-hero small">${photo('cover')}</div><p class="pr-big">${h(MINGLE.mission)}</p><div class="u4-qs">${MINGLE.questions.map((q,i)=>`<button type="button" data-say="${h(q.q)}"><i>${i+1}</i><b>${h(q.q)}</b><span>${h(q.frame)}</span></button>`).join('')}</div>`, {tight:true, cls:'mission'});
-    add(6, 'Watch one talk', `${bubbles(MINGLE.demo, {A:'You', B:'Classmate'})}<p class="pr-note">Your teacher shows one talk. Then you try.</p>`, {tight:true, cls:'chat'});
-    add(6, 'How to mingle', `<div class="u4-flow">${MINGLE.steps.map((s,i)=>`<div class="u4-flowstep"><i>${i+1}</i>${ICON[s.ic]}<b>${h(s.head)}</b><span>${h(s.text)}</span></div>`).join('')}</div>${chips(MINGLE_HELP)}`, {tight:true, cls:'flow'});
-    add(6, 'Your Campus Tour sheet', `<table class="u4-ws"><thead><tr><th>#</th>${MINGLE.columns.map(c=>`<th>${h(c)}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4,5].map(n=>`<tr><td>${n}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table><p class="pr-note">Use the paper sheet. Write key words. Talk to ${MINGLE_MIN} classmates or more.</p>`, {tight:true, cls:'sheet'});
+    add(6, 'Find Someone Who', `<div class="g-fsw">${FIND_WHO.map(f=>`<div><b>Find someone who ${h(f.who)}.</b><span>Ask: ${h(f.ask)}</span></div>`).join('')}</div><p class="pr-note">Ask the question. If the answer fits, write the name. One name for each square.</p>`, {tight:true, cls:'fsw'});
     add(6, 'Safety Net', `<div class="u4-sn">${SAFETY_NET.map(s=>`<button type="button" data-say="${h(s.say)}"><i>${ICON[s.ic]}</i><b>${h(s.head)}</b><span>${h(s.say)}</span></button>`).join('')}</div>`, {tight:true, cls:'sn'});
-    add(6, 'Mingle time', `<p class="pr-big">Stand up. Ask. Write. Move.</p>${W.clock(1800)}<p class="pr-note">Write the names of ${MINGLE_MIN} classmates you talked to.</p><div class="u4-names">${[0,1,2,3].map(i=>W.field(`mingle.n${i}`, `Classmate ${i+1}`, 'name', 24)).join('')}</div><div class="pr-row">${W.done('s6','I finished the mingle')}</div>`, {tight:true, cls:'sn2'});
+    add(6, 'Find Someone Who: go!', `<p class="pr-big">Stand up. Ask. Write. Move.</p>${W.clock(1800)}<p class="pr-note">Write the names of ${MINGLE_MIN} classmates you talked to.</p><div class="u4-names">${[0,1,2,3].map(i=>W.field(`mingle.n${i}`, `Classmate ${i+1}`, 'name', 24)).join('')}</div><div class="pr-row">${W.done('s6','I finished the mingle')}</div>`, {tight:true, cls:'sn2'});
 
     /* ===== Reflect and Assess ===== */
     add(7, 'Check yourself', `<p class="pr-note top">Be honest. Choose one for each sentence.</p>${W.rate('can', CAN_DO, SCALE)}<p class="pr-big" data-total></p>`, {tight:true});
@@ -133,12 +128,12 @@
   function check(){
     const done = getS('done', []);
     if(done.includes('s1')) markActivityComplete('s1', {completionStatus:'reached'});
-    if(done.includes('s2') && allDone('pq', PIC_QUIZ)) markActivityComplete('s2', {score:`${rightCount('pq', PIC_QUIZ)}/${PIC_QUIZ.length}`});
-    if(done.includes('s3') && allDone('vm', VERB_MATCH)) markActivityComplete('s3', {score:`Verb match ${rightCount('vm', VERB_MATCH)}/${VERB_MATCH.length}`});
+    if(done.includes('s2') && allDone('pq', PIC_QUIZ)) markActivityComplete('s2', {score:`Quiz ${rightCount('pq', PIC_QUIZ)}/${PIC_QUIZ.length}`});
+    if(done.includes('s3')) markActivityComplete('s3', {score:`Word Sort ${Games.sortCount(SORT_ITEMS.map(x => x.id))}/${SORT_ITEMS.length}`});
     if(done.includes('s4')) markActivityComplete('s4', {completionStatus:'completed'});
     const t = TALKS[0];
     if(allDone(t.key, t.tasks)) markActivityComplete('s5', {score:`${rightCount(t.key, t.tasks)}/${t.tasks.length}`});
-    if(LessonSlides.answer('mi0').done) markActivityComplete('s5b', {score:`${rightCount('mi', [MODEL_IT.pick])}/1`});
+    if(done.includes('s5b')) markActivityComplete('s5b', {completionStatus:'completed'});
     if(done.includes('s6')) markActivityComplete('s6', {score:`${mingleNames()} classmates`, completionStatus: mingleNames() >= MINGLE_MIN ? 'completed' : 'partial'});
     const can = Object.values(getS('can', {}));
     if(can.length >= CAN_DO.length) markActivityComplete('s7', {score:`${can.reduce((a,b)=>a+b,0)}/${CAN_DO.length*3}`});
@@ -174,6 +169,7 @@
     box.querySelectorAll('[data-build]').forEach(x=> x.classList.toggle('sel', b[x.dataset.build] === x.dataset.val));
   }
   function click(t, slide, deck){
+    if(Games.click(t, slide, deck)) return true;
     const d = t.dataset;
     if(d.vsay){ const i = d.vsay.indexOf('|'); speak(d.vsay.slice(i + 1), VOICE[d.vsay.slice(0, i)]); return true; }
     if(d.talk){ const talk = TALKS.find(x=>x.key === d.talk); speakItems(talk.lines.map(l=>({text:l.text, opts:VOICE[l.who]}))); return true; }
@@ -197,11 +193,12 @@
     const total = sl.querySelector('[data-total]');
     if(total){ const v = Object.values(getS('can', {})); total.textContent = v.length ? `Your score: ${v.reduce((a,b)=>a+b,0)} / ${CAN_DO.length*3}` : ''; }
     paintBuild(sl);
+    Games.paint(sl);
     exitPaint(sl);
   }
 
   window.Deck = LessonSlides.create({
-    key:'efc_u4', label:'Unit 4 slides', parts:PARTS, refreshPart:5, build, check, click, input, draw,
+    key:'efc_u4', label:'Unit 4 slides', parts:PARTS, refreshPart:5, build, check, click, input, draw, stop: Games.stop,
     sectionSlide: (key, s) => key === 'exit' ? s.title === 'Exit ticket' : key === 's7' ? s.title === 'Check yourself' : key === 's5b' ? s.title === 'Model It: AVOID or DO THIS?' : SECTION_PART[key] === s.part,
     end: sl => finishLesson(sl.querySelector('[data-endnote]')),
     hasExtras: part => !!EXTRAS[part],
