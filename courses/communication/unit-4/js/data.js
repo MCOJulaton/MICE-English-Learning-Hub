@@ -46,10 +46,10 @@ const PIC = {
   cafeteria: {file:'efc-u4-canteen.jpg',  alt:'Students eating lunch at tables in a cafeteria'},
   classroom: {file:'efc-u4-classes.jpg',  alt:'A classroom building with open walkways'},
   main:      {file:'efc-u4-mgmt.jpg',     alt:'A tall main building with a glass front'},
-  office:    {file:'efc-u4-office.jpg',   alt:'A staff member with a headset and papers at an office desk'},
+  office:    {file:'efc-u4-office-desk.jpg', alt:'A student talks to a staff member at the desk of a university office'},
   parking:   {file:'efc-u4-parking.jpg',  alt:'A parking lot with cars and motorcycles'},
   field:     {file:'efc-u4-field.jpg',    alt:'A sports field and running track'},
-  restroom:  {file:'loc-restrooms.jpg',   alt:'A restroom sign on a wall'},
+  restroom:  {file:'efc-u4-restroom.jpg', alt:'A restroom sign next to the doors and sinks of a restroom'},
   cover:     {file:'efc-u4-cover.jpg',    alt:'Students walking on campus'}
 };
 

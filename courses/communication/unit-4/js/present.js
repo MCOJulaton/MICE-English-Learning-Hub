@@ -69,6 +69,23 @@
   /* ----- What you can say now: one more step on each of these slides ----- */
   const ladderSlide = (W, n) => `<div class="u4-two">${campus({walker:false, cls:'mini', on:n === 1 ? ['library','cafeteria','classroom','office'] : ['library','cafeteria']})}<div class="u4-side"><ol class="u4-ladder">${LADDER.slice(0, n).map((r, i) => `<li class="${i === n - 1 ? 'new' : ''}"><b>${r.step}</b><div>${r.lines.map(l=>`<button type="button" data-vsay="${l.who}|${h(l.text)}">${h(l.text)}</button>`).join('')}</div></li>`).join('')}</ol><p class="u4-try"><b>Try it now:</b> ${h(LADDER[n - 1].try)}</p></div></div>`;
 
+  /* ----- Big photo: tap a place card to see it large. It sits inside the slide, so changing slides
+     also removes it. showModal puts it above the scaled slide, in full screen too. ----- */
+  function zoomClose(d){ d.close(); d.remove(); }
+  function zoomOpen(slide, key){
+    const d = document.createElement('dialog'), word = place(key).word;
+    d.className = 'u4-zoom';
+    d.setAttribute('aria-label', word);
+    d.innerHTML = `<button type="button" class="u4-zoompic" data-zoomclose aria-label="Close the photo">${photo(key)}</button>
+      <div class="u4-zoombar"><b>${h(word)}</b><button type="button" class="pr-btn" data-say="${h(word)}">${icon('play',{size:22})} Listen</button><button type="button" class="pr-btn ghost" data-zoomclose>Close</button></div>`;
+    d.addEventListener('click', e => { if(e.target === d) zoomClose(d); });
+    d.addEventListener('cancel', () => zoomClose(d));   /* the Esc key */
+    d.addEventListener('close', () => d.remove());
+    slide.querySelectorAll('.u4-zoom').forEach(zoomClose);
+    slide.appendChild(d);
+    d.showModal();
+  }
+
   /* ----- Spot the difference: tap a change in either picture ----- */
   const spotXY = d => { if(!d.place) return d; const b = placesAt('beach')[d.place]; return {x:b.x + b.w / 2 + d.dx, y:b.y + d.dy}; };
   const spotMap = (letter, diff) => `<figure><figcaption>${SCHOOLS.beach.name}: Picture ${letter}</figcaption><div class="u4-mapwrap"><div class="u4-map">${MapArt([], {diff, school:'beach'})}${SPOT.map((d,i)=>`<button type="button" class="u4-diff" style="left:${pct(spotXY(d).x, MAP.w)};top:${pct(spotXY(d).y, MAP.h)}" data-diff="${i}" aria-label="Difference ${i + 1}"></button>`).join('')}</div></div></figure>`;
@@ -182,7 +199,7 @@
     add(0, 'Let’s help Nok', `<p class="pr-note top">Nok is a first-year Management student. She does not know her way around campus.</p><div class="u4-scene"><img src="/assets/images/efc-u4-nok-scene.jpg" alt="Nok holds a campus map and asks another student for help"><span class="u4-name a">Nok</span><span class="u4-name b">Student</span>${GOAL_TALK.map((l,i)=>`<button type="button" class="u4-say s${i + 1} ${l.who === 'A' ? 'a' : 'b'}" data-who="${l.who === 'A' ? 'Nok' : 'Student'}" data-vsay="${l.who === 'A' ? 'A' : 'N'}|${h(l.text)}">${h(l.text)}</button>`).join('')}</div>`, {tight:true, cls:'story'});
 
     /* ===== 1. Places ===== */
-    add(1, 'Places on campus', bridge('What places are here?') + `<div class="u4-places">${PLACES.map(p=>`<button type="button" class="pr-pic" data-say="${h(p.word)}">${photo(p.key)}<span>${h(p.word)}</span></button>`).join('')}</div><p class="pr-note">Listen. Say it. Do we have this place at our school?</p>`, {tight:true, cls:'places'});
+    add(1, 'Places on campus', bridge('What places are here?') + `<div class="u4-places">${PLACES.map(p=>`<button type="button" class="pr-pic" data-zoom="${p.key}" aria-haspopup="dialog">${photo(p.key)}<span>${h(p.word)}</span></button>`).join('')}</div><p class="pr-note">Tap a photo to make it big. Say it. Do we have this place at our school?</p>`, {tight:true, cls:'places'});
     add(1, 'Match the words and photos', `${Games.columns('mm', PLACES.map(p => ({file:PIC[p.key].file, alt:PIC[p.key].alt, word:p.word})))}<div class="pr-row">${W.done('s2','We matched the words')}</div>`, {tight:true, cls:'memory u4-match'});
     add(1, 'Now you can: say the places', `<p class="pr-note top">Listen to your teacher. Answer together.</p><div class="u4-askme">${[['library','Where do you read books?'],['cafeteria','Where do you eat lunch?'],['classroom','Where do you study with your class?'],['field','Where do you play soccer?'],['parking','Where do you park your motorcycle?'],['restroom','Where do you wash your hands?'],['office','Where do you get help with papers?'],['main','What is the big building at our school?']].map(([k, q])=>`<button type="button" data-askme="${k}"><span>${h(q)}</span><b>${h(place(k).word)}</b></button>`).join('')}</div><p class="pr-note">Tap to show the answer.</p>`, {tight:true, cls:'askme'});
 
@@ -282,6 +299,8 @@
   function click(t, slide, deck){
     if(Games.click(t, slide, deck)) return true;
     const d = t.dataset;
+    if(d.zoom !== undefined){ zoomOpen(slide, d.zoom); speak(place(d.zoom).word); return true; }
+    if(d.zoomclose !== undefined){ zoomClose(t.closest('dialog')); return true; }
     const find = t.closest('[data-findbox]');
     if(find && findClick(t, find)) return true;
     if(d.diff !== undefined){ spotFound(slide, [+d.diff]); speak(SPOT[+d.diff].say); return true; }

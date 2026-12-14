@@ -1804,3 +1804,15 @@ main#app .u4-screen .u4-vlog b{font-size:clamp(17px,1.8vw,24px);}
 .pr.wide .pr-slide .pr-hero img{max-height:470px;}
 .pr.wide .pr-slide.spot .u4-spot figure{width:650px;}
 .pr.wide .pr-slide.u4-match .g-cp{aspect-ratio:13/10;}
+
+/* Big photo window (slide "Places on campus") */
+.u4-places .pr-pic{cursor:zoom-in;}
+.u4-zoom{border:0;border-radius:24px;padding:14px;background:#fff;color:var(--navy);width:min(92vw,calc(78vh * 1.4));max-width:92vw;max-height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.u4-zoom[open]{display:flex;flex-direction:column;gap:12px;animation:u4-zoomin .22s ease-out;}
+.u4-zoom::backdrop{background:rgba(13,27,62,.82);}
+.u4-zoompic{border:0;padding:0;background:none;cursor:zoom-out;min-height:0;}
+.u4-zoompic img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:14px;}
+.u4-zoombar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;}
+.u4-zoombar b{font-family:var(--font-display);font-size:clamp(30px,6vmin,72px);line-height:1.1;}
+@keyframes u4-zoomin{from{transform:scale(.6);opacity:0;}to{transform:scale(1);opacity:1;}}
+@media (prefers-reduced-motion:reduce){.u4-zoom[open]{animation:none;}}
