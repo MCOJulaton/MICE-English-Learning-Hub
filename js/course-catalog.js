@@ -443,24 +443,25 @@ const COURSE_CATALOG = [
         unit: 'Unit 4: My School',
         short: 'Unit 4',
         href: '/courses/communication/unit-4/index.html',
-        blurb: 'My School. Campus Photo Talk, six PKRU places with Memory Match, go to, in, at and on with Word Sort, the Because Bridge, Schedule Swap, a listening talk with Nok and Ben, and Find Someone Who with four classmates.',
+        blurb: 'My School: places around campus and giving directions. Spot the difference, match eight places with their photos, ask where a place is and how to get there, go straight, turn left and turn right, follow routes on a campus map, listen to Nok and Ben, then draw a school map and guide a visitor.',
         locked: false,
         practice: {
           activities: [
-            { label:'Campus Photo Talk', section:'s1', icon:'📸' },
-            { label:'Memory Match: Campus Places', section:'s2', icon:'🏫' },
-            { label:'Word Sort: to, in, at, on', section:'s3', icon:'🛠️' },
-            { label:'Schedule Swap', section:'s4', icon:'🌉' },
+            { label:'Warm-Up: Spot the Difference', section:'s1', icon:'🔍' },
+            { label:'Places Around Campus', section:'s2', icon:'🏫' },
+            { label:'Asking for Directions', section:'s3', icon:'❓' },
+            { label:'Giving Directions', section:'s4', icon:'🧭' },
             { label:'Listening: Nok and Ben', section:'s5', icon:'🎧' },
             { label:'Model It', section:'s5b', icon:'🗣️' },
-            { label:'Find Someone Who', section:'s6', icon:'🤝' },
+            { label:'Our School Map', section:'s6', icon:'🗺️' },
             { label:'Check Yourself', section:'s7', icon:'✅' }
           ]
         },
         downloads: {
           materials: [
             { title:'My School Student Pack', type:'Study Guide', file:'/assets/study-guide/Unit4-My-School-Student-Pack.pdf', icon:'📄' },
-            { title:'Campus Tour Mingle Worksheet and Cards', type:'Worksheet', file:'/assets/study-guide/Unit4-Campus-Tour-Mingle-Worksheet-and-Cards.pdf', icon:'📄' }
+            { title:'School Map Template and Role Cards', type:'Worksheet', file:'/assets/study-guide/Unit4-School-Map-and-Role-Cards.pdf', icon:'📄' },
+            { title:'My Ideal University Project Guide', type:'Study Guide', file:'/assets/study-guide/Unit4-My-Ideal-University-Project-Guide.pdf', icon:'📄' }
           ]
         },
         assignment: null

@@ -346,9 +346,13 @@ function chipRow(items){
 function sayList(lines){ return `<div class="u4-saylist">${lines.map(l=>`<button type="button" class="u4-sayline" data-say="${esc(l)}">${esc(l)}</button>`).join('')}</div>`; }
 /* Part number on the slides -> optional screens for that part. */
 const EXTRAS = {
-  2: [{
+  1: [{
     title: 'More campus talk',
-    body: ()=> `<p class="u4-screen-hint">Tap a sentence. Hear it. Say it with a partner.</p><div class="u4-vlog"><div><b>I go to the</b>${sayList(PLACES.map(x=>'I go to the ' + x.word + '.'))}</div><div><b>My favorite place</b>${sayList(PLACES.map(x=>'My favorite place is the ' + x.word + '.'))}</div></div>`
+    body: ()=> `<p class="u4-screen-hint">Tap a sentence. Hear it. Say it with a partner.</p><div class="u4-vlog"><div><b>Where is it?</b>${sayList(PLACES.map(x=>'Excuse me, where is the ' + x.word + '?'))}</div><div><b>How can I get there?</b>${sayList(PLACES.map(x=>'How can I get to the ' + x.word + '?'))}</div></div>`
+  }],
+  3: [{
+    title: 'More directions',
+    body: ()=> `<p class="u4-screen-hint">Tap a sentence. Hear it. Say it with a partner.</p><div class="u4-vlog"><div><b>To the library</b>${sayList(ROUTES.library.map(x=>x[0]))}</div><div><b>To the sports field</b>${sayList(ROUTES.field.map(x=>x[0]))}</div></div>`
   }]
 };
 

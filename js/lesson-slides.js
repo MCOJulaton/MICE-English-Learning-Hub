@@ -108,6 +108,8 @@
       stage.innerHTML = `<section class="pr-slide${s.tight ? ' tight' : ''}${s.cls ? ' ' + s.cls : ''}" aria-labelledby="prTitle"><h2 id="prTitle">${h(s.title)}</h2>${s.body}</section>`;
       stage.scrollTop = 0;
       if(document.activeElement && root.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) document.activeElement.blur();
+      /* A unit with cfg.startOver gets a small "Start over" word on the first slide, for the next class. */
+      if(index === 0 && cfg.startOver) stage.querySelector('.pr-slide').insertAdjacentHTML('beforeend', '<div class="pr-startover"><button type="button" class="pr-link" data-nav="startover">↻ Start over</button></div>');
       paint();
       fit();
       root.querySelector('.pr-count').textContent = `Slide ${index + 1} / ${slides.length}`;
@@ -172,6 +174,7 @@
         if(d.nav === 'next') return show(index + 1);
         if(d.nav === 'full') return fullScreen();
         if(d.nav === 'refresh') return clearPart();
+        if(d.nav === 'startover') return startOver();
         if(d.nav === 'extra'){ hide(); return cfg.openExtras(slides[index].part); }
         if(d.nav === 'checkin' || d.nav === 'switch'){ stopAll(); return cfg.askCheckin(d.nav === 'switch'); }
         return;
@@ -283,6 +286,16 @@
       const b = root.querySelector('[data-nav="refresh"]');
       b.textContent = 'Refreshed ✓';
       saidTimer = setTimeout(()=>{ b.innerHTML = REFRESH; }, 1500);
+    }
+
+    /* The unit clears everything saved on this device (answers, check-in, slide). Records already sent stay. */
+    function startOver(){
+      cfg.startOver();
+      try{ sessionStorage.removeItem(slideKey); }catch(e){}
+      who(); show(0);
+      const b = root.querySelector('[data-nav="startover"]');
+      b.textContent = 'Cleared ✓';
+      setTimeout(()=>{ b.textContent = '↻ Start over'; }, 2000);
     }
 
     /* A unit that offers two versions of a part makes the slides again and stays on this slide. */

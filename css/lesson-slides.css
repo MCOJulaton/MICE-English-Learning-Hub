@@ -155,3 +155,9 @@ button.pr-choice{font-family:inherit;color:var(--navy);line-height:1.3;cursor:po
   .pr-bridge .pr-field{grid-template-columns:1fr;text-align:left;}
 }
 @media (max-height:500px){ .pr-choices.stack{grid-template-columns:1fr;} }
+
+/* "Start over" on the first slide */
+.pr-startover{text-align:center;margin-top:8px;}
+.pr-startover .pr-link{font-size:15px;}
+.pr.wide .pr-slide .pr-startover{position:absolute;top:8px;right:16px;margin:0;}
+.pr.wide .pr-slide .pr-startover .pr-link{font-size:26px;}

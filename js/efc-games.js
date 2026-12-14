@@ -184,12 +184,42 @@
     return true;
   }
 
+  /* ---------- Match Columns: words in column A, photos in column B. Tap one, then its partner ---------- */
+  /* pairs: [{file, alt, word}] */
+  G.columns = (id, pairs) => {
+    const pics = shuffle(pairs.map((p, k) => ({k, p})));
+    return `<div class="g-cols" data-gcols="${id}" data-pairs="${pairs.length}" data-found="0">
+      <div class="g-ca"><p class="g-chead">A. Words</p>${pairs.map((p, k) => `<button type="button" class="g-cw" data-gck="${k}" aria-pressed="false"><i>${k + 1}</i><b>${h(p.word)}</b></button>`).join('')}</div>
+      <div class="g-cb"><p class="g-chead">B. Photos</p><div class="g-cpics">${pics.map((c, i) => `<button type="button" class="g-cp" data-gck="${c.k}" aria-pressed="false"><i>${String.fromCharCode(65 + i)}</i><img src="${IMG}${c.p.file}" alt="${h(c.p.alt || '')}"><span></span></button>`).join('')}</div></div>
+      <p class="g-mnote" data-gcnote aria-live="polite">Tap a word. Then tap its photo.</p></div>`;
+  };
+  function colsClick(t, box){
+    const c = t.closest('.g-cw, .g-cp'); if(!c || c.classList.contains('hit')) return true;
+    const note = box.querySelector('[data-gcnote]'), mine = c.classList.contains('g-cw') ? '.g-cw' : '.g-cp', other = mine === '.g-cw' ? '.g-cp' : '.g-cw';
+    const pick = (x, on) => { x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on); };
+    box.querySelectorAll(mine + '.sel').forEach(x => pick(x, false));
+    const first = box.querySelector(other + '.sel');
+    if(!first){ pick(c, true); note.textContent = mine === '.g-cw' ? 'Now tap the photo.' : 'Now tap the word.'; return true; }
+    if(first.dataset.gck === c.dataset.gck){
+      const word = mine === '.g-cw' ? c : first, pic = mine === '.g-cw' ? first : c;
+      [word, pic].forEach(x => { pick(x, false); x.classList.add('hit'); });
+      const name = word.querySelector('b').textContent; say(name);
+      pic.querySelector('span').innerHTML = `${word.querySelector('i').textContent}<em>. ${h(name)}</em>`;
+      box.dataset.found = +box.dataset.found + 1;
+      note.textContent = +box.dataset.found >= +box.dataset.pairs ? `All ${box.dataset.pairs} are correct. Well done!` : `Yes! ${name}. ${box.dataset.found} of ${box.dataset.pairs}.`;
+    } else {
+      pick(first, false); [first, c].forEach(x => { x.classList.add('bad'); setTimeout(() => x.classList.remove('bad'), 700); });
+      note.textContent = 'Not a match. Try again.';
+    }
+    return true;
+  }
+
   /* ---------- Word Sort: put each sentence in the right box (TO, IN, AT, ON) ---------- */
   /* items: [{id, text with ___, ans}]  buckets: ['TO','IN','AT','ON'] */
-  G.sort = (id, items, buckets) => `<div class="g-sort" data-gsort="${id}" data-buckets="${J(buckets)}">
+  G.sort = (id, items, buckets, opts) => `<div class="g-sort" data-gsort="${id}" data-buckets="${J(buckets)}" data-wrong="${h((opts && opts.wrong) || 'Not that one. Try another word.')}">
     <div class="g-sbank">${items.map(it => `<button type="button" class="g-scard" data-gsid="${it.id}" data-gsans="${h(it.ans)}" data-gstext="${h(it.text)}"${it.fix ? ` data-gsfix="${h(it.fix)}"` : ''}${it.mute ? ' data-gsmute="1"' : ''}>${h(it.text)}</button>`).join('')}</div>
     <div class="g-sbuckets" style="grid-template-columns:repeat(${buckets.length},minmax(0,1fr))">${buckets.map(b => `<div class="g-sb" data-gsb="${h(b)}"><button type="button" class="g-sbh" data-gsbucket="${h(b)}">${h(b)}</button><div class="g-sbl"></div></div>`).join('')}</div>
-    <p class="g-mnote" data-gsnote aria-live="polite">Tap a sentence. Then tap the word that fits.</p></div>`;
+    <p class="g-mnote" data-gsnote aria-live="polite">${h((opts && opts.hint) || 'Tap a sentence. Then tap the word that fits.')}</p></div>`;
   function sortClick(t, box, deck){
     const note = box.querySelector('[data-gsnote]');
     const card = t.closest('.g-scard'), head = t.closest('[data-gsbucket]');
@@ -202,7 +232,7 @@
         if(!sel.dataset.gsmute) say(sel.dataset.gstext.replace('___', head.dataset.gsbucket.toLowerCase()));
         const left = box.querySelectorAll('.g-sbank .g-scard').length;
         note.textContent = left ? `Good! ${left} to go.` : 'All sorted. Well done!'; if(deck && deck.check) deck.check(); }
-      else { col.classList.add('bad'); setTimeout(() => col.classList.remove('bad'), 600); note.textContent = 'Not that one. Try another word.'; }
+      else { col.classList.add('bad'); setTimeout(() => col.classList.remove('bad'), 600); note.textContent = box.dataset.wrong; }
       return true;
     }
     return false;
@@ -419,6 +449,7 @@
     if((el = t.closest('[data-grounds]'))) return roundsClick(t, el);
     if((el = t.closest('.g-trow'))) return trainClick(t, el, deck);
     if((el = t.closest('[data-gmem]'))) return memClick(t, el);
+    if((el = t.closest('[data-gcols]'))) return colsClick(t, el);
     if((el = t.closest('[data-gsort]'))) return sortClick(t, el, deck);
     if((el = t.closest('[data-gzoom]'))) return zoomClick(t, el);
     if((el = t.closest('[data-grace]'))) return raceClick(t, el);
